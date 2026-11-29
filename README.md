@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.115<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.116<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->631<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->636<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 20.478 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 20.683 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,13 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.116 – 2026-11-29
+
+**Tilføjet**
+- **205 nye spørgsmål og kort** fordelt på: ordlav (16), cifvine (15), ordsplit (12), riddle_en (10), Dystre valg (10), ordkaede (10), stavboks (10), staveling (10), Græker eller sygdom (10), Dansk fodbold (10), mus70 (10), mus90 (10), mus10 (10), mgp (10), gamingquiz (10), cifcol (9), film80 (9), who_en (8), film10 (8), harry (8).
+- Nye spørgsmål: 205
+- Nye spørgsmål: 191
+
 ### 0.2.115 – 2026-11-29
 
 **Tilføjet**
@@ -296,12 +303,6 @@ en kop kaffe:
 **Tilføjet**
 - **113 nye spørgsmål og kort** fordelt på: langst (20), riddle_en (10), taboo_en (10), Dystre valg (10), cifcol (10), ordkaede (10), Græker eller sygdom (10), film10 (10), who_en (9), ordsplit (8), musma (6).
 - Nye spørgsmål: 113
-
-### 0.2.108 – 2026-11-27
-
-**Tilføjet**
-- **188 nye spørgsmål og kort** fordelt på: cifsym (17), who_en (10), taboo_en (10), deep_en (10), rather_en (10), never_en (10), likely_en (10), cifvine (10), cifspjl (10), ordtrappe (10), stavboks (10), staveling (10), mus90 (10), harry (10), gamingquiz (10), odd_en (9), Destination (9), mus70 (9), riddle_en (4).
-- Nye spørgsmål: 188
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
