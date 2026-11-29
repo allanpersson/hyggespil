@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.117 – 2026-11-29
+
+### Tilføjet
+- **16 nye spørgsmål og kort** fordelt på: film00 (10), disney (6).
+- Nye spørgsmål: 16
+
 ## 0.2.116 – 2026-11-29
 
 ### Tilføjet

@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.116<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.117<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->636<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->641<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 20.683 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 20.699 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.117 – 2026-11-29
+
+**Tilføjet**
+- **16 nye spørgsmål og kort** fordelt på: film00 (10), disney (6).
+- Nye spørgsmål: 16
+
 ### 0.2.116 – 2026-11-29
 
 **Tilføjet**
@@ -297,12 +303,6 @@ en kop kaffe:
 - **Ordjagt accepterer nu også de ord, du selv finder.** Ud over de skjulte ord godkendes en stor filtreret dansk/engelsk ordliste, så fx «by» og «le» tæller. Korte ord giver 1 point, mellemlange 2 og lange 5. En forkert markering giver en tydelig besked i stedet for at forsvinde.
 - **Ordjagtens ordliste er krediteret** (FrequencyWords, CC BY-SA 4.0) i tredjepartsnoterne og under «Om».
 - Solo og større ordbank
-
-### 0.2.109 – 2026-11-27
-
-**Tilføjet**
-- **113 nye spørgsmål og kort** fordelt på: langst (20), riddle_en (10), taboo_en (10), Dystre valg (10), cifcol (10), ordkaede (10), Græker eller sygdom (10), film10 (10), who_en (9), ordsplit (8), musma (6).
-- Nye spørgsmål: 113
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->

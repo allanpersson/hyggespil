@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 20683,
+ "spoergsmaal": 20699,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -95,13 +95,13 @@
   "musma": 109,
   "film80": 112,
   "film90": 114,
-  "film00": 104,
+  "film00": 114,
   "film10": 111,
   "filmdk": 108,
   "harry": 109,
   "kpop": 5,
   "serier": 114,
-  "disney": 104,
+  "disney": 110,
   "roller": 105,
   "julequiz": 104,
   "julekalender": 107,
@@ -136,7 +136,7 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 19597
+   "spoergsmaal": 19613
   },
   "en": {
    "puljer": 11,
