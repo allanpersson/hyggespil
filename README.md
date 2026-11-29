@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.113<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.114<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->611<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->629<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 20.284 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 20.287 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.114 – 2026-11-29
+
+**Tilføjet**
+- **3 nye spørgsmål og kort** fordelt på: zip (3).
+- Nye spørgsmål: 3
+
 ### 0.2.113 – 2026-11-28
 
 **Tilføjet**
@@ -298,12 +304,6 @@ en kop kaffe:
 - **Mere tilfældig rækkefølge i hver pulje.** Spørgsmålene trækkes nu i en tilfældig rækkefølge pr. pulje (shuffle-bag), så det ikke er de samme, der kommer først hver gang. Trækket gentager heller ikke et spørgsmål, før puljen er brugt.
 - **Historikken kommer med i sikkerhedskopien**, så den ikke forsvinder, når man flytter spillet til en ny telefon.
 - Spillerhistorik og tilfældig rækkefølge
-
-### 0.2.106 – 2026-11-27
-
-**Rettet**
-- **Ordhjulet**: bynavnene vises nu med deres officielle navn fra postnummerlisten – fx **Svenstrup J**, **København K** og **Viby J**. Kun rigtige bynavne bruges; posthuse, pakkecentre og beskrivelser er sorteret fra. Det officielle navn holdes på én linje, også når det slutter med et distriktsbogstav.
-- Officielle bynavne i Ordhjulet
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
