@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.117<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.118<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->641<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->655<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 20.699 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 20.702 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.118 – 2026-11-30
+
+**Tilføjet**
+- **3 nye spørgsmål og kort** fordelt på: zip (3).
+- Nye spørgsmål: 3
+
 ### 0.2.117 – 2026-11-29
 
 **Tilføjet**
@@ -294,15 +300,6 @@ en kop kaffe:
 **Tilføjet**
 - **6 nye spørgsmål og kort** fordelt på: zip (6).
 - Nye spørgsmål: 6
-
-### 0.2.110 – 2026-11-27
-
-**Rettet**
-- **Tydelig besked, når et spil kræver flere spillere.** Kortet viser nu «Kræver 2 spillere», og når man prøver at åbne spillet, kommer der en dialog med knappen «Tilføj spiller» – i stedet for en lille besked, der let blev overset.
-- **Færre spil kræver unødvendigt to spillere.** Quiz, danske love & regler, postnumre, færdselsloven, mysterier, dilemmaer, «Hellere end», Dalgona, Lotería, Yut, Shagai og Inuit-legene kan nu spilles alene. Kun spil, hvor roller eller afstemning er selve pointen, kræver stadig flere.
-- **Ordjagt accepterer nu også de ord, du selv finder.** Ud over de skjulte ord godkendes en stor filtreret dansk/engelsk ordliste, så fx «by» og «le» tæller. Korte ord giver 1 point, mellemlange 2 og lange 5. En forkert markering giver en tydelig besked i stedet for at forsvinde.
-- **Ordjagtens ordliste er krediteret** (FrequencyWords, CC BY-SA 4.0) i tredjepartsnoterne og under «Om».
-- Solo og større ordbank
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
