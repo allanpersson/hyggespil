@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.122 – 2026-11-30
+
+### Tilføjet
+- **12 nye spørgsmål og kort** fordelt på: musdk (12).
+- Nye spørgsmål: 12
+
 ## 0.2.121 – 2026-11-30
 
 ### Tilføjet

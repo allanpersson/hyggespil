@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 21366,
+ "spoergsmaal": 21378,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -89,7 +89,7 @@
   "mus90": 121,
   "mus00": 118,
   "mus10": 113,
-  "musdk": 122,
+  "musdk": 134,
   "mgp": 114,
   "bmgp": 114,
   "musma": 119,
@@ -136,7 +136,7 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 20193
+   "spoergsmaal": 20205
   },
   "en": {
    "puljer": 11,

@@ -153,7 +153,7 @@
   "mus90": 121,
   "mus00": 118,
   "mus10": 113,
-  "musdk": 122,
+  "musdk": 134,
   "mgp": 114,
   "bmgp": 114,
   "musma": 119,
@@ -193,5 +193,5 @@
  "over200": false,
  "over300": false,
  "spil": 99,
- "spoergsmaal": 21366
+ "spoergsmaal": 21378
 }
