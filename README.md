@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.126<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.127<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->692<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->697<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 21.959 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 22.173 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.127 – 2026-12-01
+
+**Tilføjet**
+- **214 nye spørgsmål og kort** fordelt på: mus10 (20), gaminghistorie (19), stavboks (18), ordsplit (12), riddle_en (10), Dystre valg (10), ordkaede (10), langst (10), staveling (10), Græker eller sygdom (10), Dansk fodbold (10), mus80 (10), mus90 (10), mgp (10), film80 (10), Skøre rekorder (10), cifcol (9), num_en (8), cult (8).
+- Nye spørgsmål: 214
+
 ### 0.2.126 – 2026-12-01
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **216 nye spørgsmål og kort** fordelt på: Ordsprog (20), ftl_fod (18), deep_en (10), rather_en (10), never_en (10), Dalgona (10), Hvem i familien? (10), cifbrl (10), International fodbold (10), Dansk reality (10), mus60 (10), mus00 (10), musma (10), filmdk (10), harry (10), julekalender (10), julesjov (10), gamingleg (10), tf_en (9), cifsym (9).
 - Nye spørgsmål: 216
-
-### 0.2.119 – 2026-11-30
-
-**Tilføjet**
-- **213 nye spørgsmål og kort** fordelt på: ftl_cykel (22), julefilm (20), ftl_bil (20), odd_en (10), taboo_en (10), Stormester (10), cifmors (10), cifked (10), omvendt (10), roller (10), julekalender (10), spilnavn (10), Skøre rekorder (10), Love & regler (10), gaminghistorie (9), num_en (8), rim (8), julequiz (8), cult (8).
-- Nye spørgsmål: 213
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
