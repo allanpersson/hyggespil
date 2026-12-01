@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.124 – 2026-12-01
+
+### Tilføjet
+- **192 nye spørgsmål og kort** fordelt på: spilnavn (12), tf_en (10), odd_en (10), taboo_en (10), deep_en (10), Dalgona (10), Stormester (10), cifsym (10), cifvine (10), cifbrl (10), cifmors (10), cifked (10), ordlav (10), omvendt (10), rim (10), roller (10), julesjov (10), gamingleg (10), Love & regler (10).
+- Nye spørgsmål: 192
+
 ## 0.2.123 – 2026-11-30
 
 ### Tilføjet

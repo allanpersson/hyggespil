@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.123<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.124<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->688<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->689<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 21.577 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 21.769 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.124 – 2026-12-01
+
+**Tilføjet**
+- **192 nye spørgsmål og kort** fordelt på: spilnavn (12), tf_en (10), odd_en (10), taboo_en (10), deep_en (10), Dalgona (10), Stormester (10), cifsym (10), cifvine (10), cifbrl (10), cifmors (10), cifked (10), ordlav (10), omvendt (10), rim (10), roller (10), julesjov (10), gamingleg (10), Love & regler (10).
+- Nye spørgsmål: 192
+
 ### 0.2.123 – 2026-11-30
 
 **Tilføjet**
@@ -293,13 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **16 nye spørgsmål og kort** fordelt på: film00 (10), disney (6).
 - Nye spørgsmål: 16
-
-### 0.2.116 – 2026-11-29
-
-**Tilføjet**
-- **205 nye spørgsmål og kort** fordelt på: ordlav (16), cifvine (15), ordsplit (12), riddle_en (10), Dystre valg (10), ordkaede (10), stavboks (10), staveling (10), Græker eller sygdom (10), Dansk fodbold (10), mus70 (10), mus90 (10), mus10 (10), mgp (10), gamingquiz (10), cifcol (9), film80 (9), who_en (8), film10 (8), harry (8).
-- Nye spørgsmål: 205
-- Nye spørgsmål: 191
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
