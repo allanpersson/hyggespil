@@ -3,6 +3,16 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.129 – 2026-12-01
+
+### Tilføjet
+- **175 nye spørgsmål og kort** fordelt på: julekalender (25), filmdk (20), tf_en (10), deep_en (10), Dalgona (10), Ordsprog (10), cifbrl (10), ordlav (10), International fodbold (10), mus60 (10), mus00 (10), julesjov (10), spilnavn (10), gamingleg (10), ftl_fod (10).
+- Encrypt daily question pool ex_daily.js
+- Sync README and docs with release 0.2.128
+- Nye spørgsmål: 175
+- Nye spørgsmål: 175
+- Nye spørgsmål: 175
+
 ## 0.2.128 – 2026-12-01
 
 ### Tilføjet
