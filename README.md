@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.125<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.126<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->690<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->692<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 21.774 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 21.959 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.126 – 2026-12-01
+
+**Tilføjet**
+- **185 nye spørgsmål og kort** fordelt på: who_en (10), rather_en (10), never_en (10), likely_en (10), Hvem i familien? (10), Destination (10), cifspjl (10), ordtrappe (10), International fodbold (10), Dansk reality (10), mus60 (10), mus70 (10), mus00 (10), musma (10), julesange (10), cifcaes (9), filmdk (9), harry (9), film10 (8).
+- Nye spørgsmål: 185
+
 ### 0.2.125 – 2026-12-01
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **213 nye spørgsmål og kort** fordelt på: ftl_cykel (22), julefilm (20), ftl_bil (20), odd_en (10), taboo_en (10), Stormester (10), cifmors (10), cifked (10), omvendt (10), roller (10), julekalender (10), spilnavn (10), Skøre rekorder (10), Love & regler (10), gaminghistorie (9), num_en (8), rim (8), julequiz (8), cult (8).
 - Nye spørgsmål: 213
-
-### 0.2.118 – 2026-11-30
-
-**Tilføjet**
-- **3 nye spørgsmål og kort** fordelt på: zip (3).
-- Nye spørgsmål: 3
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
