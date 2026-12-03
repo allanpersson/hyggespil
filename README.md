@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.136<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.137<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->763<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->768<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 25.073 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 25.631 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.137 – 2026-12-03
+
+**Tilføjet**
+- **558 nye spørgsmål og kort** fordelt på: Hvad ville du helst? (børn) (81), t1rak (78), Sandt eller falsk (børn) (63), t1tal (60), t1proc (54), Børnegåder (52), Hvad hører ikke til? (38), Tæl og gæt (30), Hvilket dyr er jeg? (29), t1bog (27), t1reg (25), Børnequiz (21).
+- Nye spørgsmål: 558
+
 ### 0.2.136 – 2026-12-03
 
 **Tilføjet**
@@ -293,16 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **4 nye spørgsmål og kort** fordelt på: zip (4).
 - Nye spørgsmål: 4
-
-### 0.2.129 – 2026-12-01
-
-**Tilføjet**
-- **175 nye spørgsmål og kort** fordelt på: julekalender (25), filmdk (20), tf_en (10), deep_en (10), Dalgona (10), Ordsprog (10), cifbrl (10), ordlav (10), International fodbold (10), mus60 (10), mus00 (10), julesjov (10), spilnavn (10), gamingleg (10), ftl_fod (10).
-- Encrypt daily question pool ex_daily.js
-- Sync README and docs with release 0.2.128
-- Nye spørgsmål: 175
-- Nye spørgsmål: 175
-- Nye spørgsmål: 175
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
