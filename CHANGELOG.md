@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.135 – 2026-12-03
+
+### Tilføjet
+- **51 nye spørgsmål og kort** fordelt på: Børnegåder (26), Hvad hører ikke til? (18), Sandt eller falsk (børn) (7).
+- Nye spørgsmål: 51
+
 ## 0.2.134 – 2026-12-03
 
 ### Tilføjet

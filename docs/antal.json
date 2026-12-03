@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 24532,
+ "spoergsmaal": 24583,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -41,13 +41,13 @@
   "sqmarb": 1,
   "kwho": 600,
   "kmove": 228,
-  "kriddle": 618,
+  "kriddle": 644,
   "kquiz": 588,
   "kchar": 242,
   "kword": 223,
   "krather": 539,
-  "ktf": 588,
-  "kodd": 617,
+  "ktf": 595,
+  "kodd": 635,
   "kest": 562,
   "klik": 223,
   "prov": 138,
@@ -136,7 +136,7 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 23191
+   "spoergsmaal": 23242
   },
   "en": {
    "puljer": 11,

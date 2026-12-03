@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.134<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.135<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->748<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->753<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 24.532 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 24.583 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.135 – 2026-12-03
+
+**Tilføjet**
+- **51 nye spørgsmål og kort** fordelt på: Børnegåder (26), Hvad hører ikke til? (18), Sandt eller falsk (børn) (7).
+- Nye spørgsmål: 51
+
 ### 0.2.134 – 2026-12-03
 
 **Tilføjet**
@@ -297,12 +303,6 @@ en kop kaffe:
 **Tilføjet**
 - **237 nye spørgsmål og kort** fordelt på: Love & regler (22), odd_en (20), bmgp (20), ftl_bil (20), taboo_en (10), Stormester (10), cifvine (10), cifmors (10), cifked (10), ordlav (10), rim (10), mgp (10), film90 (10), roller (10), julefilm (10), ftl_fod (10), omvendt (9), film00 (9), serier (9), cifsym (8).
 - Nye spørgsmål: 237
-
-### 0.2.127 – 2026-12-01
-
-**Tilføjet**
-- **214 nye spørgsmål og kort** fordelt på: mus10 (20), gaminghistorie (19), stavboks (18), ordsplit (12), riddle_en (10), Dystre valg (10), ordkaede (10), langst (10), staveling (10), Græker eller sygdom (10), Dansk fodbold (10), mus80 (10), mus90 (10), mgp (10), film80 (10), Skøre rekorder (10), cifcol (9), num_en (8), cult (8).
-- Nye spørgsmål: 214
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
