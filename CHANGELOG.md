@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.133 – 2026-12-03
+
+### Tilføjet
+- **224 nye spørgsmål og kort** fordelt på: t1ur (81), t1est (54), t1reg (31), t1rak (27), t1proc (27), zip (4).
+- Nye spørgsmål: 224
+
 ## 0.2.132 – 2026-12-02
 
 ### Tilføjet

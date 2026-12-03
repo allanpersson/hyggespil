@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.132<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.133<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->737<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->742<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 23.557 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 23.781 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.133 – 2026-12-03
+
+**Tilføjet**
+- **224 nye spørgsmål og kort** fordelt på: t1ur (81), t1est (54), t1reg (31), t1rak (27), t1proc (27), zip (4).
+- Nye spørgsmål: 224
+
 ### 0.2.132 – 2026-12-02
 
 **Tilføjet**
@@ -297,12 +303,6 @@ en kop kaffe:
 **Tilføjet**
 - **185 nye spørgsmål og kort** fordelt på: who_en (10), rather_en (10), never_en (10), likely_en (10), Hvem i familien? (10), Destination (10), cifspjl (10), ordtrappe (10), International fodbold (10), Dansk reality (10), mus60 (10), mus70 (10), mus00 (10), musma (10), julesange (10), cifcaes (9), filmdk (9), harry (9), film10 (8).
 - Nye spørgsmål: 185
-
-### 0.2.125 – 2026-12-01
-
-**Tilføjet**
-- **5 nye spørgsmål og kort** fordelt på: zip (5).
-- Nye spørgsmål: 5
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->

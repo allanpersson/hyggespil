@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 23557,
+ "spoergsmaal": 23781,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -18,7 +18,7 @@
   "tl": 133,
   "city": 329,
   "geo": 290,
-  "zip": 562,
+  "zip": 566,
   "weird": 173,
   "lang": 228,
   "tf_en": 138,
@@ -72,12 +72,12 @@
   "stavboks": 140,
   "staveling": 132,
   "t1tal": 400,
-  "t1reg": 367,
-  "t1rak": 417,
-  "t1est": 291,
-  "t1proc": 353,
+  "t1reg": 398,
+  "t1rak": 444,
+  "t1est": 345,
+  "t1proc": 380,
   "t1sans": 336,
-  "t1ur": 270,
+  "t1ur": 351,
   "t1bog": 382,
   "grsyg": 133,
   "fb_int": 138,
@@ -136,7 +136,7 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 22216
+   "spoergsmaal": 22440
   },
   "en": {
    "puljer": 11,
