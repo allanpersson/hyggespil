@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.141<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.142<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->797<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->800<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 26.785 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 27.160 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.142 – 2026-12-04
+
+**Tilføjet**
+- **375 nye spørgsmål og kort** fordelt på: t1tal (55), t1sans (54), t1bog (54), Hvad hører ikke til? (47), Hvilket dyr er jeg? (41), t1proc (28), Hvad ville du helst? (børn) (27), t1reg (27), Børnegåder (26), Børnequiz (12), Sandt eller falsk (børn) (2), Tæl og gæt (2).
+- Nye spørgsmål: 375
+
 ### 0.2.141 – 2026-12-04
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **51 nye spørgsmål og kort** fordelt på: Børnegåder (26), Hvad hører ikke til? (18), Sandt eller falsk (børn) (7).
 - Nye spørgsmål: 51
-
-### 0.2.134 – 2026-12-03
-
-**Tilføjet**
-- **751 nye spørgsmål og kort** fordelt på: t1sans (108), t1tal (107), Hvad ville du helst? (børn) (81), t1bog (81), t1rak (72), Børnequiz (59), t1est (54), t1proc (54), Børnegåder (52), t1reg (35), t1ur (27), Sandt eller falsk (børn) (15), Tæl og gæt (6).
-- Nye spørgsmål: 751
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
