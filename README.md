@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.138<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.139<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->770<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->780<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 25.851 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 26.468 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.139 – 2026-12-04
+
+**Tilføjet**
+- **617 nye spørgsmål og kort** fordelt på: t1bog (108), Hvad ville du helst? (børn) (81), t1sans (81), t1tal (80), t1rak (78), Tæl og gæt (30), t1est (27), t1proc (27), t1ur (27), t1reg (26), Hvilket dyr er jeg? (23), Børnequiz (22), Sandt eller falsk (børn) (7).
+- Nye spørgsmål: 617
+
 ### 0.2.138 – 2026-12-04
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **451 nye spørgsmål og kort** fordelt på: Børnegåder (106), t1tal (75), Hvad hører ikke til? (53), Sandt eller falsk (børn) (50), Hvilket dyr er jeg? (48), Børnequiz (30), t1rak (28), Hvad ville du helst? (børn) (27), t1proc (27), Tæl og gæt (7).
 - Nye spørgsmål: 451
-
-### 0.2.131 – 2026-12-02
-
-**Tilføjet**
-- **517 nye spørgsmål og kort** fordelt på: t1bog (140), t1sans (108), t1rak (75), t1est (54), t1proc (54), t1tal (27), t1ur (27), Hellere end (3), Jeg har aldrig (3), Mest sandsynlig (3), Udfordringer (3), Gæt og vis (3), Dybe samtaler (3), Gør som dyret (2), Børnegåder (2), Hvad ville du helst? (børn) (2), Mest sandsynlig (børn) (2), Stormester (2), Dalgona (1), Dystre valg (1), Hvem i familien? (1), Ord og rim (1).
-- Nye spørgsmål: 517
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
