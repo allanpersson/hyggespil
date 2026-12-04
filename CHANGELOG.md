@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.140 – 2026-12-04
+
+### Tilføjet
+- **53 nye spørgsmål og kort** fordelt på: t1rak (27), Hvilket dyr er jeg? (26).
+- Nye spørgsmål: 53
+
 ## 0.2.139 – 2026-12-04
 
 ### Tilføjet
