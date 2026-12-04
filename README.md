@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.137<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.138<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->768<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->770<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 25.631 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 25.851 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.138 – 2026-12-04
+
+**Tilføjet**
+- **220 nye spørgsmål og kort** fordelt på: t1ur (81), t1est (54), t1proc (27), t1sans (27), t1reg (26), zip (5).
+- Nye spørgsmål: 220
+
 ### 0.2.137 – 2026-12-03
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **517 nye spørgsmål og kort** fordelt på: t1bog (140), t1sans (108), t1rak (75), t1est (54), t1proc (54), t1tal (27), t1ur (27), Hellere end (3), Jeg har aldrig (3), Mest sandsynlig (3), Udfordringer (3), Gæt og vis (3), Dybe samtaler (3), Gør som dyret (2), Børnegåder (2), Hvad ville du helst? (børn) (2), Mest sandsynlig (børn) (2), Stormester (2), Dalgona (1), Dystre valg (1), Hvem i familien? (1), Ord og rim (1).
 - Nye spørgsmål: 517
-
-### 0.2.130 – 2026-12-02
-
-**Tilføjet**
-- **4 nye spørgsmål og kort** fordelt på: zip (4).
-- Nye spørgsmål: 4
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
