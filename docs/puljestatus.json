@@ -60,7 +60,7 @@
   "kodd:3-5": 185,
   "kodd:6-8": 186,
   "kodd:9-11": 190,
-  "kodd:12-14": 183,
+  "kodd:12-14": 197,
   "kest:3-5": 151,
   "kest:6-8": 167,
   "kest:9-11": 178,
@@ -193,5 +193,5 @@
  "over200": false,
  "over300": false,
  "spil": 99,
- "spoergsmaal": 27906
+ "spoergsmaal": 27920
 }

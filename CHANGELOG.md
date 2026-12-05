@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.145 – 2026-12-05
+
+### Tilføjet
+- **14 nye spørgsmål og kort** fordelt på: Hvad hører ikke til? (14).
+- Nye spørgsmål: 14
+
 ## 0.2.144 – 2026-12-05
 
 ### Tilføjet
