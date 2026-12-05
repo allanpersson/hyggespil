@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.142<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.143<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->800<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->802<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 27.160 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 27.277 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.143 – 2026-12-05
+
+**Tilføjet**
+- **117 nye spørgsmål og kort** fordelt på: t1est (28), t1ur (27), Sandt eller falsk (børn) (25), Hvad hører ikke til? (24), Tæl og gæt (10), zip (3).
+- Nye spørgsmål: 117
+
 ### 0.2.142 – 2026-12-04
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **490 nye spørgsmål og kort** fordelt på: t1est (81), t1sans (81), t1ur (81), t1bog (81), t1proc (54), t1reg (48), t1tal (27), t1rak (24), Udfordringer (3), Tæl og gæt (3), Forbudte ord (2), Gør som dyret (2), Hvad ville du helst? (børn) (2), Dystre valg (1).
 - Nye spørgsmål: 490
-
-### 0.2.135 – 2026-12-03
-
-**Tilføjet**
-- **51 nye spørgsmål og kort** fordelt på: Børnegåder (26), Hvad hører ikke til? (18), Sandt eller falsk (børn) (7).
-- Nye spørgsmål: 51
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->

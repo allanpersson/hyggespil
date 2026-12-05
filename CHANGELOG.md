@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.143 – 2026-12-05
+
+### Tilføjet
+- **117 nye spørgsmål og kort** fordelt på: t1est (28), t1ur (27), Sandt eller falsk (børn) (25), Hvad hører ikke til? (24), Tæl og gæt (10), zip (3).
+- Nye spørgsmål: 117
+
 ## 0.2.142 – 2026-12-04
 
 ### Tilføjet
