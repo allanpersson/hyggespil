@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.145<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.146<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->819<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->831<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 27.920 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 28.108 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.146 – 2026-12-05
+
+**Tilføjet**
+- **188 nye spørgsmål og kort** fordelt på: Børnequiz (30), t1reg (28), t1est (27), t1proc (27), t1sans (27), t1ur (27), Tæl og gæt (5), Jeg har aldrig (3), Mest sandsynlig (3), Dybe samtaler (3), Børnegåder (2), Sandt eller falsk (børn) (2), Forbudte ord (1), Dalgona (1), Dystre valg (1), Ord og rim (1).
+- Nye spørgsmål: 188
+
 ### 0.2.145 – 2026-12-05
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **617 nye spørgsmål og kort** fordelt på: t1bog (108), Hvad ville du helst? (børn) (81), t1sans (81), t1tal (80), t1rak (78), Tæl og gæt (30), t1est (27), t1proc (27), t1ur (27), t1reg (26), Hvilket dyr er jeg? (23), Børnequiz (22), Sandt eller falsk (børn) (7).
 - Nye spørgsmål: 617
-
-### 0.2.138 – 2026-12-04
-
-**Tilføjet**
-- **220 nye spørgsmål og kort** fordelt på: t1ur (81), t1est (54), t1proc (27), t1sans (27), t1reg (26), zip (5).
-- Nye spørgsmål: 220
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
