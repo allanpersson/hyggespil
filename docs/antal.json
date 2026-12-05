@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 28108,
+ "spoergsmaal": 28341,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -39,16 +39,16 @@
   "sqrl": 1,
   "sqglass": 1,
   "sqmarb": 1,
-  "kwho": 757,
+  "kwho": 811,
   "kmove": 230,
-  "kriddle": 807,
-  "kquiz": 705,
+  "kriddle": 834,
+  "kquiz": 723,
   "kchar": 242,
   "kword": 224,
-  "krather": 786,
-  "ktf": 732,
-  "kodd": 758,
-  "kest": 666,
+  "krather": 813,
+  "ktf": 757,
+  "kodd": 804,
+  "kest": 675,
   "klik": 223,
   "prov": 138,
   "provw": 132,
@@ -73,7 +73,7 @@
   "staveling": 132,
   "t1tal": 755,
   "t1reg": 639,
-  "t1rak": 799,
+  "t1rak": 826,
   "t1est": 751,
   "t1proc": 732,
   "t1sans": 769,
@@ -136,7 +136,7 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 26767
+   "spoergsmaal": 27000
   },
   "en": {
    "puljer": 11,
