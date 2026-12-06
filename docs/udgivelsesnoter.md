@@ -1,2 +1,0 @@
-### Tilføjet
-- **132 nye spørgsmål og kort** fordelt på: t1est (27), t1proc (27), t1reg (25), Børnequiz (12), Sandt eller falsk (børn) (7), Hellere end (3), Jeg har aldrig (3), Mest sandsynlig (3), Udfordringer (3), Gæt og vis (3), Dybe samtaler (3), Gør som dyret (2), Hvad ville du helst? (børn) (2), Tæl og gæt (2), Mest sandsynlig (børn) (2), Stormester (2), Forbudte ord (1), Dalgona (1), Dystre valg (1), Hvem i familien? (1), Børnegåder (1), Ord og rim (1).
