@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 28341,
+ "spoergsmaal": 28343,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -18,7 +18,7 @@
   "tl": 133,
   "city": 329,
   "geo": 290,
-  "zip": 574,
+  "zip": 576,
   "weird": 173,
   "lang": 228,
   "tf_en": 138,
@@ -136,7 +136,7 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 27000
+   "spoergsmaal": 27002
   },
   "en": {
    "puljer": 11,
