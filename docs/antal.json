@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 29382,
+ "spoergsmaal": 29462,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -45,9 +45,9 @@
   "kquiz": 782,
   "kchar": 242,
   "kword": 225,
-  "krather": 842,
+  "krather": 869,
   "ktf": 816,
-  "kodd": 822,
+  "kodd": 840,
   "kest": 684,
   "klik": 225,
   "prov": 138,
@@ -73,12 +73,12 @@
   "staveling": 132,
   "t1tal": 834,
   "t1reg": 742,
-  "t1rak": 883,
+  "t1rak": 909,
   "t1est": 886,
   "t1proc": 840,
   "t1sans": 877,
   "t1ur": 891,
-  "t1bog": 868,
+  "t1bog": 877,
   "grsyg": 133,
   "fb_int": 138,
   "fb_dk": 134,
@@ -136,7 +136,7 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 28041
+   "spoergsmaal": 28121
   },
   "en": {
    "puljer": 11,
