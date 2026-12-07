@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.154 – 2026-12-07
+
+### Tilføjet
+- **27 nye spørgsmål og kort** fordelt på: Børnequiz (10), Tæl og gæt (5), Udfordringer (3), Forbudte ord (3), Gæt og vis (3), Børnegåder (2), Hvem i familien? (1).
+- Nye spørgsmål: 27
+
 ## 0.2.153 – 2026-12-07
 
 ### Tilføjet
