@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.151<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.152<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->866<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->875<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 28.877 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 29.382 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.152 – 2026-12-07
+
+**Tilføjet**
+- **505 nye spørgsmål og kort** fordelt på: t1ur (108), t1est (81), t1rak (57), t1tal (54), t1proc (54), Børnequiz (42), Sandt eller falsk (børn) (37), t1reg (31), t1bog (27), Hvad hører ikke til? (9), Tæl og gæt (5).
+- Nye spørgsmål: 505
+
 ### 0.2.151 – 2026-12-07
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **14 nye spørgsmål og kort** fordelt på: Hvad hører ikke til? (14).
 - Nye spørgsmål: 14
-
-### 0.2.144 – 2026-12-05
-
-**Tilføjet**
-- **629 nye spørgsmål og kort** fordelt på: Børnegåder (82), t1est (81), t1ur (81), Hvad ville du helst? (børn) (54), t1proc (54), t1bog (54), t1rak (53), Hvilket dyr er jeg? (38), Sandt eller falsk (børn) (38), t1sans (27), t1tal (26), Børnequiz (23), Tæl og gæt (18).
-- Nye spørgsmål: 629
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
