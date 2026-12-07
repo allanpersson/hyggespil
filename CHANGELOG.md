@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.151 – 2026-12-07
+
+### Tilføjet
+- **30 nye spørgsmål og kort** fordelt på: t1reg (22), zip (6), Tæl og gæt (2).
+- Nye spørgsmål: 30
+
 ## 0.2.150 – 2026-12-06
 
 ### Tilføjet
