@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.155 – 2026-12-07
+
+### Tilføjet
+- **230 nye spørgsmål og kort** fordelt på: Børnegåder (81), Sandt eller falsk (børn) (59), Hvad ville du helst? (børn) (54), Hvad hører ikke til? (32), Børnequiz (4).
+- Nye spørgsmål: 230
+
 ## 0.2.154 – 2026-12-07
 
 ### Tilføjet

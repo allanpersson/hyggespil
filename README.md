@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.154<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.155<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->894<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->897<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 29.489 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 29.719 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.155 – 2026-12-07
+
+**Tilføjet**
+- **230 nye spørgsmål og kort** fordelt på: Børnegåder (81), Sandt eller falsk (børn) (59), Hvad ville du helst? (børn) (54), Hvad hører ikke til? (32), Børnequiz (4).
+- Nye spørgsmål: 230
+
 ### 0.2.154 – 2026-12-07
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **2 nye spørgsmål og kort** fordelt på: zip (2).
 - Nye spørgsmål: 2
-
-### 0.2.147 – 2026-12-05
-
-**Tilføjet**
-- **233 nye spørgsmål og kort** fordelt på: Hvilket dyr er jeg? (54), Hvad hører ikke til? (46), Børnegåder (27), Hvad ville du helst? (børn) (27), t1rak (27), Sandt eller falsk (børn) (25), Børnequiz (18), Tæl og gæt (9).
-- Nye spørgsmål: 233
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
