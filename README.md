@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.157<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.158<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->912<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->921<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 29.760 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 29.939 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.158 – 2026-12-08
+
+**Tilføjet**
+- **179 nye spørgsmål og kort** fordelt på: t1reg (38), Tæl og gæt (35), Hvad hører ikke til? (28), t1tal (28), t1proc (27), Hvilket dyr er jeg? (16), Sandt eller falsk (børn) (7).
+- Nye spørgsmål: 179
+
 ### 0.2.157 – 2026-12-08
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **30 nye spørgsmål og kort** fordelt på: t1reg (22), zip (6), Tæl og gæt (2).
 - Nye spørgsmål: 30
-
-### 0.2.150 – 2026-12-06
-
-**Tilføjet**
-- **372 nye spørgsmål og kort** fordelt på: t1sans (108), t1bog (54), Hvilket dyr er jeg? (50), Hvad ville du helst? (børn) (27), t1est (27), t1proc (27), t1tal (25), t1reg (25), Sandt eller falsk (børn) (15), Hvad hører ikke til? (9), Børnequiz (5).
-- Nye spørgsmål: 372
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
