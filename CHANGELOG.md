@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.161 – 2026-12-09
+
+### Tilføjet
+- **2 nye spørgsmål og kort** fordelt på: Børnequiz (2).
+- Nye spørgsmål: 2
+
 ## 0.2.160 – 2026-12-09
 
 ### Tilføjet

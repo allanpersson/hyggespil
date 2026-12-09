@@ -45,7 +45,7 @@
   "kriddle:12-14": 235,
   "kquiz:3-5": 220,
   "kquiz:6-8": 201,
-  "kquiz:9-11": 206,
+  "kquiz:9-11": 208,
   "kquiz:12-14": 223,
   "kchar": 242,
   "kword": 226,
@@ -193,5 +193,5 @@
  "over200": false,
  "over300": false,
  "spil": 99,
- "spoergsmaal": 30077
+ "spoergsmaal": 30079
 }
