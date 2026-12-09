@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.160 – 2026-12-09
+
+### Tilføjet
+- **59 nye spørgsmål og kort** fordelt på: Børnequiz (33), Hvad hører ikke til? (26).
+- Nye spørgsmål: 59
+
 ## 0.2.159 – 2026-12-09
 
 ### Tilføjet

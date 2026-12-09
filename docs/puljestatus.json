@@ -45,8 +45,8 @@
   "kriddle:12-14": 235,
   "kquiz:3-5": 220,
   "kquiz:6-8": 201,
-  "kquiz:9-11": 195,
-  "kquiz:12-14": 201,
+  "kquiz:9-11": 206,
+  "kquiz:12-14": 223,
   "kchar": 242,
   "kword": 226,
   "krather:3-5": 239,
@@ -57,7 +57,7 @@
   "ktf:6-8": 207,
   "ktf:9-11": 218,
   "ktf:12-14": 218,
-  "kodd:3-5": 215,
+  "kodd:3-5": 241,
   "kodd:6-8": 220,
   "kodd:9-11": 232,
   "kodd:12-14": 233,
@@ -193,5 +193,5 @@
  "over200": false,
  "over300": false,
  "spil": 99,
- "spoergsmaal": 30018
+ "spoergsmaal": 30077
 }

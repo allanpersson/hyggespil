@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller ekst
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.159<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.160<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->925<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->927<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 30.018 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 30.077 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -252,6 +252,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.160 – 2026-12-09
+
+**Tilføjet**
+- **59 nye spørgsmål og kort** fordelt på: Børnequiz (33), Hvad hører ikke til? (26).
+- Nye spørgsmål: 59
+
 ### 0.2.159 – 2026-12-09
 
 **Tilføjet**
@@ -293,12 +299,6 @@ en kop kaffe:
 **Tilføjet**
 - **80 nye spørgsmål og kort** fordelt på: Hvad ville du helst? (børn) (27), t1rak (26), Hvad hører ikke til? (18), t1bog (9).
 - Nye spørgsmål: 80
-
-### 0.2.152 – 2026-12-07
-
-**Tilføjet**
-- **505 nye spørgsmål og kort** fordelt på: t1ur (108), t1est (81), t1rak (57), t1tal (54), t1proc (54), Børnequiz (42), Sandt eller falsk (børn) (37), t1reg (31), t1bog (27), Hvad hører ikke til? (9), Tæl og gæt (5).
-- Nye spørgsmål: 505
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
