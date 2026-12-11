@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.163 – 2026-12-11
+
+### Tilføjet
+- **1 nye spørgsmål og kort** fordelt på: zip (1).
+- Nye spørgsmål: 1
+
 ## 0.2.162 – 2026-12-10
 
 ### Tilføjet
