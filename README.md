@@ -9,9 +9,9 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.163<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.164<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->964<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->988<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
@@ -259,6 +259,13 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.164 – 2026-12-11
+
+- Spørgsmålspuljerne ligger nu som ren, læsbar JavaScript i spillets filer i stedet for krypterede blobs. Ingen `eval`-indlæser og ingen hemmelige nøgler i browseren; indholdet er det samme som før.
+- Udgivelsen indeholder ikke længere backup-filerne `ex_daily.js.bak2` og `ledger.json.bak2`.
+- README og PRIVACY.md nævner nu ntfy.sh til den valgfrie tilstand med fælles spil fra hver sin telefon (krypteret med rumkoden).
+- Puljer som ren JavaScript uden kryptering og eval
+
 ### 0.2.163 – 2026-12-11
 
 **Tilføjet**
@@ -300,12 +307,6 @@ en kop kaffe:
 **Tilføjet**
 - **39 nye spørgsmål og kort** fordelt på: Gæt og vis (4), Hellere end (3), Jeg har aldrig (3), Mest sandsynlig (3), Udfordringer (3), Forbudte ord (3), Dybe samtaler (3), t1reg (3), Gør som dyret (2), Børnegåder (2), Hvad ville du helst? (børn) (2), Mest sandsynlig (børn) (2), Stormester (2), Dalgona (1), Dystre valg (1), Hvem i familien? (1), Ord og rim (1).
 - Nye spørgsmål: 39
-
-### 0.2.156 – 2026-12-08
-
-**Tilføjet**
-- **2 nye spørgsmål og kort** fordelt på: zip (2).
-- Nye spørgsmål: 2
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
