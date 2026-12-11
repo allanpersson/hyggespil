@@ -156,7 +156,6 @@ jobs:
         run: |
           node tools/tjek_hemmeligheder.js --head
           python tools/tjek_manifest.py
-          node tools/krypt.js --tjek
           node tools/build.js check
           python tools/verify_integration.py
           python tools/tjek_installation.py

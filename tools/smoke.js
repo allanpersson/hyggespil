@@ -1,9 +1,9 @@
 /* Røgtest af spillets indhold uden browser.
  *
- * Læser de krypterede puljer, kører kerne-scriptet og ext.js i en lille VM og
- * kontrollerer, at alle spil har det, de skal bruge: en pulje, en renderer og
- * gyldige fler-svars-opgaver. Fanger blandt andet tomme puljer, ukendte
- * spillertyper og dobbelte svarmuligheder.
+ * Læser puljefilerne (ren JavaScript), kører kerne-scriptet og ext.js i en
+ * lille VM og kontrollerer, at alle spil har det, de skal bruge: en pulje, en
+ * renderer og gyldige fler-svars-opgaver. Fanger blandt andet tomme puljer,
+ * ukendte spillertyper og dobbelte svarmuligheder.
  *
  * Kør: node tools/smoke.js
  */
@@ -11,17 +11,6 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROD = path.join(__dirname, '..');
 const WWW = path.join(ROD, 'custom_components', 'hyggespil', 'www');
 
-const krypto = fs.readFileSync(path.join(WWW, 'hs-krypto.js'), 'utf8');
-const nøgle = [...krypto.match(/const K = \[([\s\S]*?)\]\.join/)[1].matchAll(/'([^']+)'/g)].map(x => x[1]).join('');
-function rc4(key, str) {
-  const s = new Uint8Array(256);
-  for (let i = 0; i < 256; i++) s[i] = i;
-  let j = 0;
-  for (let i = 0; i < 256; i++) { j = (j + s[i] + key.charCodeAt(i % key.length)) & 255; const t = s[i]; s[i] = s[j]; s[j] = t; }
-  let i = 0; j = 0, ud = '';
-  for (let n = 0; n < str.length; n++) { i = (i + 1) & 255; j = (j + s[i]) & 255; const t = s[i]; s[i] = s[j]; s[j] = t; ud += String.fromCharCode(str.charCodeAt(n) ^ s[(s[i] + s[j]) & 255]); }
-  return ud;
-}
 const tomt = () => ({ style: {}, classList: { add() {}, remove() {} }, appendChild() {}, remove() {}, setAttribute() {}, querySelector: () => null, textContent: '', innerHTML: '' });
 const stille = { log() {}, warn() {}, error() {}, info() {} };
 const ctx = {
@@ -39,16 +28,11 @@ ctx.window = ctx; ctx.globalThis = ctx; ctx.self = ctx;
 vm.createContext(ctx);
 
 function kør(fil) {
-  let s = fs.readFileSync(path.join(WWW, fil), 'utf8');
-  const blob = s.match(/hsKrypt\("([^"]+)","([^"]+)"(?:,"(u8)")?\)/);
-  if (blob) {
-    const bin = rc4(nøgle + '|' + blob[1], Buffer.from(blob[2], 'base64').toString('binary'));
-    s = blob[3] === 'u8' ? Buffer.from(bin, 'binary').toString('utf8') : bin;
-  }
+  const s = fs.readFileSync(path.join(WWW, fil), 'utf8');
   vm.runInContext(s, ctx, { filename: fil });
 }
 
-['hs-krypto.js', 'data.js', 'data2.js', 'data3.js'].forEach(kør);
+['data.js', 'data2.js', 'data3.js'].forEach(kør);
 const html = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');
 vm.runInContext(html.split('<script>')[1].split('</script>')[0], ctx, { filename: 'index-inline.js' });
 const skrevet = [];

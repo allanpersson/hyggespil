@@ -1,2 +1,65 @@
-/* Krypteret pulje – se tools/krypt.js */
-hsKrypt("gaming.js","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","u8");
+/* Gaming-spil: quiz, konsoller, gæt spillet, historie og sjove udfordringer. */
+DATA.gamingquiz = [
+  ["Hvilket firma står bag Mario og Zelda?", ["Nintendo", "Sony", "Microsoft", "Sega"], 0, "Nintendo har skabt begge serier."],
+  ["Hvad hedder Nintendos hybridkonsol fra 2017?", ["Switch", "Wii U", "3DS", "GameCube"], 0, "Nintendo Switch kom i 2017."],
+  ["Hvad står RPG for i spillenes verden?", ["Role-Playing Game", "Real Playing Game", "Rapid Puzzle Game", "Racing Power Game"], 0, "RPG betyder role-playing game."],
+  ["Hvilket dansk firma står bag Hitman-serien?", ["IO Interactive", "Unity", "Remedy", "Avalanche"], 0, "IO Interactive ligger i København."],
+  ["Hvem er hovedpersonen i The Legend of Zelda?", ["Link", "Zelda", "Ganon", "Mario"], 0, "Link er spilleren; Zelda er prinsessen."],
+  ["Hvilket år kom den første PlayStation på markedet i Japan?", ["1994", "1990", "1998", "2000"], 0, "PlayStation kom i Japan i 1994."],
+  ["Hvad hedder det mest kendte verdensrum-spil med Master Chief?", ["Halo", "Destiny", "Starfield", "Doom"], 0, "Master Chief er hovedperson i Halo."],
+  ["Hvilket spil handler om at bygge og overleve med blokke?", ["Minecraft", "Terraria", "Roblox", "Fortnite"], 0, "Minecraft er bygget op af blokke."],
+  ["Hvad hedder EA's moderne fodboldspil efter FIFA-navnet?", ["EA Sports FC", "FIFA 24", "Pro Evolution Soccer", "Football Manager"], 0, "EA skiftede navn til EA Sports FC i 2023."],
+  ["Hvor mange spillere er der typisk i en battle royale-kamp i Fortnite?", ["100", "32", "64", "12"], 0, "Fortnite starter med op til 100 spillere."]
+];
+
+DATA.konsolquiz = [
+  ["Hvilket år kom Xbox 360?", ["2005", "2001", "2008", "2010"], 0, "Xbox 360 kom i 2005."],
+  ["Hvilket år kom PlayStation 5?", ["2020", "2018", "2021", "2016"], 0, "PS5 kom i 2020."],
+  ["Hvilket år kom Nintendo 64?", ["1996", "1993", "1999", "2001"], 0, "Nintendo 64 kom i 1996."],
+  ["Hvilket år kom den første Game Boy?", ["1989", "1985", "1992", "1996"], 0, "Game Boy kom i 1989."],
+  ["Hvilket år kom Nintendo Wii?", ["2006", "2004", "2008", "2010"], 0, "Wii kom i 2006."],
+  ["Hvilket år kom den første Xbox?", ["2001", "1999", "2003", "2005"], 0, "Xbox kom i 2001."],
+  ["Hvilket år kom Sega Mega Drive i Europa?", ["1990", "1986", "1993", "1995"], 0, "Mega Drive kom til Europa i 1990."],
+  ["Hvilket år kom NES i Japan?", ["1983", "1980", "1986", "1989"], 0, "NES hed Famicom i Japan og kom i 1983."],
+  ["Hvilket år kom PlayStation 2?", ["2000", "1998", "2002", "2004"], 0, "PS2 kom i 2000."],
+  ["Hvilket år kom Nintendo DS?", ["2004", "2002", "2006", "2008"], 0, "Nintendo DS kom i 2004."]
+];
+
+DATA.spilnavn = [
+  ["Hvilket spil? Du bygger med blokke og overlever om natten.", ["Minecraft", "Terraria", "Roblox", "The Sims"], 0, "Minecraft."],
+  ["Hvilket spil? Du kører gokart og kaster skaller.", ["Mario Kart", "Forza", "Gran Turismo", "Need for Speed"], 0, "Mario Kart."],
+  ["Hvilket spil? Battle royale med byggeri og 100 spillere.", ["Fortnite", "PUBG", "Apex Legends", "Warzone"], 0, "Fortnite."],
+  ["Hvilket spil? Cowboys og åben verden i westernmiljø.", ["Red Dead Redemption 2", "GTA V", "Fallout", "Far Cry"], 0, "Red Dead Redemption 2."],
+  ["Hvilket spil? Ellie og Joel i en verden præget af svamp.", ["The Last of Us", "Days Gone", "Resident Evil", "Metro"], 0, "The Last of Us."],
+  ["Hvilket spil? Moderne krigsførelse med årlige udgivelser.", ["Call of Duty", "Battlefield", "Halo", "Arma"], 0, "Call of Duty."],
+  ["Hvilket spil? Du fanger væsener og kæmper mod trænere.", ["Pokémon", "Digimon", "Monster Hunter", "Temtem"], 0, "Pokémon."],
+  ["Hvilket spil? Du er snigmorder i historiske byer.", ["Assassin's Creed", "Hitman", "Dishonored", "Thief"], 0, "Assassin's Creed."],
+  ["Hvilket spil? Du bygger og styrer en by med indbyggere.", ["SimCity", "Cities: Skylines", "Anno", "Age of Empires"], 0, "Cities: Skylines."],
+  ["Hvilket spil? Du spiller som en kat, der skubber ting ned.", ["Stray", "Untitled Goose Game", "Cat Quest", "Little Kitty"], 0, "Stray."]
+];
+
+DATA.gaminghistorie = [
+  ["Hvilket år kom Pong?", ["1972", "1968", "1976", "1980"], 0, "Pong kom i 1972."],
+  ["Hvem skabte Tetris?", ["Alexey Pajitnov", "Shigeru Miyamoto", "John Carmack", "Hideo Kojima"], 0, "Pajitnov skabte Tetris i 1984."],
+  ["Hvilket år udkom Minecraft i fuld version?", ["2011", "2009", "2013", "2015"], 0, "Minecraft 1.0 kom i 2011."],
+  ["Hvilket år udkom World of Warcraft?", ["2004", "2002", "2006", "2008"], 0, "WoW kom i 2004."],
+  ["Hvilket år blev Steam lanceret?", ["2003", "2001", "2005", "2007"], 0, "Steam kom i 2003."],
+  ["Hvilket år udkom Fortnite Battle Royale?", ["2017", "2015", "2019", "2016"], 0, "Battle Royale kom i 2017."],
+  ["Hvilket år udkom Atari 2600?", ["1977", "1975", "1979", "1981"], 0, "Atari 2600 kom i 1977."],
+  ["Hvilket spil introducerede Mario for første gang?", ["Donkey Kong", "Super Mario Bros.", "Mario Bros.", "Kart"], 0, "Mario debuterede i Donkey Kong i 1981."],
+  ["Hvilket år udkom Half-Life?", ["1998", "1996", "2000", "2002"], 0, "Half-Life kom i 1998."],
+  ["Hvilket år udkom The Legend of Zelda: Ocarina of Time?", ["1998", "1996", "2000", "2002"], 0, "Ocarina of Time kom i 1998."]
+];
+
+DATA.gamingleg = [
+  "Efterlign en NPC, der går ind i en væg – 15 sekunder.",
+  "Lav en boss-fight-intro med dine hænder.",
+  "Sig en sætning som en tutorial-stemme.",
+  "Lav lyden af en game over-skærm.",
+  "Forklar et spil uden at sige dets navn – de andre gætter.",
+  "Lav en victory-dans som en spilfigur.",
+  "Efterlign en spiller, der taber forbindelsen.",
+  "Lav en reklame for et spil, der ikke findes.",
+  "Gæt, hvem der er mest «tryhard» – peg på én.",
+  "Lav en speedrun-lyd med munden."
+];

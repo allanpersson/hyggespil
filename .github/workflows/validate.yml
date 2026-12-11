@@ -88,8 +88,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Puljerne kan dekrypteres
-        run: node tools/krypt.js --tjek
       - name: Røgtest af alle spil og puljer
         run: node tools/smoke.js
       - name: Kvalitetsrapport for spørgsmål og svar

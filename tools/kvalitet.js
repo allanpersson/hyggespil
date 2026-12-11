@@ -1,4 +1,4 @@
-// Kvalitetskontrol af spørgsmålspuljerne (krypterede filer dekrypteres i hukommelsen).
+// Kvalitetskontrol af spørgsmålspuljerne (ren JavaScript).
 // Tjekker: tomme/korte tekster, dubletter, svar der står i spørgsmålet, dobbelt mellemrum,
 // manglende stort begyndelsesbogstav, skæve anførselstegn/parenteser, "??"-pladsholdere,
 // HTML-rester og tal-svar uden for rimelige grænser.
@@ -9,29 +9,9 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROD = path.join(__dirname, '..');
 const WWW = path.join(ROD, 'custom_components', 'hyggespil', 'www');
-const KRYPTO = path.join(WWW, 'hs-krypto.js');
 
-const nøgle = (() => {
-  const k = fs.readFileSync(KRYPTO, 'utf8');
-  const m = k.match(/const K = \[([\s\S]*?)\]\.join/);
-  if (!m) throw new Error('kunne ikke finde nøglen');
-  return [...m[1].matchAll(/'([^']+)'/g)].map(x => x[1]).join('');
-})();
-function rc4(key, str) {
-  const s = new Uint8Array(256);
-  for (let i = 0; i < 256; i++) s[i] = i;
-  let j = 0;
-  for (let i = 0; i < 256; i++) { j = (j + s[i] + key.charCodeAt(i % key.length)) & 255; const t = s[i]; s[i] = s[j]; s[j] = t; }
-  let i = 0; j = 0, ud = '';
-  for (let n = 0; n < str.length; n++) { i = (i + 1) & 255; j = (j + s[i]) & 255; const t = s[i]; s[i] = s[j]; s[j] = t; ud += String.fromCharCode(str.charCodeAt(n) ^ s[(s[i] + s[j]) & 255]); }
-  return ud;
-}
-function klart(fil) {
-  const tekst = fs.readFileSync(path.join(WWW, fil), 'utf8');
-  const m = tekst.match(/hsKrypt\("([^"]+)","([^"]+)"(?:,"(u8)")?\)/);
-  if (!m) return tekst;
-  const bin = rc4(nøgle + '|' + m[1], Buffer.from(m[2], 'base64').toString('binary'));
-  return m[3] === 'u8' ? Buffer.from(bin, 'binary').toString('utf8') : bin;
+function læs(fil) {
+  return fs.readFileSync(path.join(WWW, fil), 'utf8');
 }
 
 const DATA = {};
@@ -40,7 +20,7 @@ sandkasse.window = sandkasse;          // som i browseren: window.DATA og DATA e
 sandkasse.globalThis = sandkasse;
 vm.createContext(sandkasse);
 for (const f of ['data.js', 'data2.js', 'data3.js', 'ex_daily.js', 'gs.js', 'fb.js', 'reality.js', 'musik.js', 'film.js', 'en.js']) {
-  try { new vm.Script(klart(f), { filename: f }).runInContext(sandkasse); }
+  try { new vm.Script(læs(f), { filename: f }).runInContext(sandkasse); }
   catch (e) { console.error('kunne ikke læse ' + f + ': ' + e.message); }
 }
 const pools = sandkasse.DATA;

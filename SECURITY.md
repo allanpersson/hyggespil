@@ -13,7 +13,7 @@ Alt gemmes i browserens lokale lager (`localStorage`) på den enhed, der spilles
 | 🔞-koden (kun som saltet SHA-256-kontrolsum) | Nej |
 | Feedback-tekst og fejllog | Kun hvis du selv trykker «Åbn sag på GitHub» eller kopierer teksten |
 
-Spillet henter ingen eksterne ressourcer og har ingen statistik eller sporing.
+Spillet henter ingen eksterne ressourcer og har ingen statistik eller sporing. Den valgfrie tilstand med fælles spil fra hver sin telefon forbinder til beskedtjenesten ntfy.sh (indholdet er krypteret med rumkoden) – se [PRIVACY.md](PRIVACY.md).
 
 ## Hvad integrationen gør i Home Assistant
 

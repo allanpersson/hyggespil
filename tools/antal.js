@@ -1,9 +1,9 @@
 /* Tæller spil og spørgsmål i det, brugeren faktisk får at se.
  *
- * Metoden er den samme som i browseren: puljefilerne (krypterede blobs) læses,
- * afkodes med nøglen fra www/hs-krypto.js og køres i en lille sandkasse sammen
- * med kerne-scriptet fra index.html og ext.js. Derefter køres HS_FINISH(), som
- * folder pakkerne ud og frasorterer dubletter/ugyldige kort – præcis som i spillet.
+ * Metoden er den samme som i browseren: puljefilerne (ren JavaScript) læses
+ * og køres i en lille sandkasse sammen med kerne-scriptet fra index.html og
+ * ext.js. Derefter køres HS_FINISH(), som folder pakkerne ud og frasorterer
+ * dubletter/ugyldige kort – præcis som i spillet.
  *
  * Kør:
  *   node tools/antal.js            # skriv docs/antal.json og udskriv tallene
@@ -16,29 +16,6 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROD = path.join(__dirname, '..');
 const WWW = path.join(ROD, 'custom_components', 'hyggespil', 'www');
 const UD = path.join(ROD, 'docs', 'antal.json');
-
-/* ---- nøgle + rc4 (samme som tools/krypt.js) ---- */
-const krypto = fs.readFileSync(path.join(WWW, 'hs-krypto.js'), 'utf8');
-const m = krypto.match(/const K = \[([\s\S]*?)\]\.join/);
-if (!m) throw new Error('kunne ikke finde nøglen i hs-krypto.js');
-const nøgle = [...m[1].matchAll(/'([^']+)'/g)].map(x => x[1]).join('');
-
-function rc4(key, str) {
-  const s = new Uint8Array(256);
-  for (let i = 0; i < 256; i++) s[i] = i;
-  let j = 0;
-  for (let i = 0; i < 256; i++) {
-    j = (j + s[i] + key.charCodeAt(i % key.length)) & 255;
-    const t = s[i]; s[i] = s[j]; s[j] = t;
-  }
-  let i = 0; j = 0, ud = '';
-  for (let n = 0; n < str.length; n++) {
-    i = (i + 1) & 255; j = (j + s[i]) & 255;
-    const t = s[i]; s[i] = s[j]; s[j] = t;
-    ud += String.fromCharCode(str.charCodeAt(n) ^ s[(s[i] + s[j]) & 255]);
-  }
-  return ud;
-}
 
 /* ---- lille DOM-sandkasse: nok til at ext.js kan køre uden browser ---- */
 const skrevet = [];
@@ -76,16 +53,11 @@ vm.createContext(ctx);
 
 function kør(fil) {
   const p = path.join(WWW, fil);
-  let s = fs.readFileSync(p, 'utf8');
-  const blob = s.match(/hsKrypt\("([^"]+)","([^"]+)"(?:,"(u8)")?\)/);
-  if (blob) {
-    const bin = rc4(nøgle + '|' + blob[1], Buffer.from(blob[2], 'base64').toString('binary'));
-    s = blob[3] === 'u8' ? Buffer.from(bin, 'binary').toString('utf8') : bin;
-  }
+  const s = fs.readFileSync(p, 'utf8');
   vm.runInContext(s, ctx, { filename: fil });
 }
 
-['hs-krypto.js', 'data.js', 'data2.js', 'data3.js', 'en.js'].forEach(kør);
+['data.js', 'data2.js', 'data3.js', 'en.js'].forEach(kør);
 
 const html = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');
 const kerne = html.split('<script>')[1].split('</script>')[0];

@@ -31,8 +31,7 @@ node tools/kvalitet.js          # skriv rapport
 node tools/kvalitet.js --fejl   # returnér fejlkode ved alvorlige fejl
 ```
 
-Filerne er krypterede, så værktøjet dekrypterer dem i hukommelsen – det skriver aldrig klartekst til
-disken.
+Puljefilerne er ren JavaScript, så værktøjet læser og kører dem direkte i en lille sandkasse.
 
 ## Sprog og grammatik
 

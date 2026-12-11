@@ -1,0 +1,3 @@
+- Spørgsmålspuljerne ligger nu som ren, læsbar JavaScript i spillets filer i stedet for krypterede blobs. Ingen `eval`-indlæser og ingen hemmelige nøgler i browseren; indholdet er det samme som før.
+- Udgivelsen indeholder ikke længere backup-filerne `ex_daily.js.bak2` og `ledger.json.bak2`.
+- README og PRIVACY.md nævner nu ntfy.sh til den valgfrie tilstand med fælles spil fra hver sin telefon (krypteret med rumkoden).

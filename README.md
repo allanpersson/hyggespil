@@ -1,7 +1,7 @@
 # 🃏 Hygge Games
 
 Danske selskabsspil til Home Assistant: quiz, gåder, lege og udfordringer til én fælles skærm – tablet, tv eller telefon.
-Spillet kører lokalt i din Home Assistant og bruger ingen konto, sky eller eksterne tjenester.
+Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den valgfrie tilstand med fælles spil fra hver sin telefon går gennem beskedtjenesten ntfy.sh – se «Privatliv» nedenfor.
 
 **Hygge** er den danske tradition for at være sammen i et roligt tempo – uden præstationspres, med tid til hinanden, noget godt at spise og plads til at grine. Det handler ikke om at vinde, men om at være sammen.
 
@@ -114,6 +114,12 @@ Alt går gennem Home Assistants egen forbindelse – ingen ekstern server, ingen
 egne automatiseringer. Tjenesten `hyggespil.rum` kan også kaldes manuelt (`opret`, `deltag`, `forlad`,
 `buzz`, `ryd`, `luk`, `start`, `svar`, `naeste`, `afslut`).
 
+**Fra hver sin telefon uden Home Assistant:** Tilstanden med fælles spil fra hver sin telefon
+(`rum-online.js`) forbinder telefonerne via den åbne beskedtjeneste **ntfy.sh**. Det sker kun, når
+du selv opretter eller deltager i et rum; indholdet krypteres med rumkoden, så ntfy.sh kun ser
+krypteret tekst, og der sendes kun kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller
+telefonnummer. Uden et rum sendes intet, og almindeligt spil på én skærm virker helt lokalt.
+
 **Fælles quiz med egen skærm (beta):** værten vælger en pulje og trykker **Start runde**. Så får alle
 deltagere spørgsmålet på deres egen telefon, og turen går på omgang:
 
@@ -214,7 +220,8 @@ udviklerens eget spil – ingen navne, point, svarede spørgsmål eller gemte sp
 - Spillernavne, aldre, point, grupper og egne spørgsmål gemmes kun i browseren på den enhed, I spiller på. Der er ingen konto og ingen server ud over din egen Home Assistant.
 - Spændingsmusik gemmes også kun på enheden (i browserens IndexedDB) og uploades ikke.
 - Spillets tilstand (spil, sekunder, puls) sendes kun til din egen Home Assistant via tjenesten `hyggespil.status` – aldrig ud af huset.
-- Spillet henter intet fra internettet: ingen skrifttyper, statistik eller reklamer.
+- **Undtagelsen er fælles spil fra hver sin telefon:** Når du selv opretter eller deltager i et online-rum (fx fra Android-appen), går små beskeder gennem den åbne beskedtjeneste **ntfy.sh**. Indholdet krypteres med rumkoden, så ntfy.sh kun ser krypteret tekst, og der sendes kun kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller telefonnummer. Uden et rum sendes intet.
+- Under almindeligt spil henter spillet intet fra internettet: ingen skrifttyper, statistik eller reklamer.
 - Spillets filer ligger på `/hyggespil_files/` i din Home Assistant og kan – ligesom filer i `/local/` – læses uden login af dem, der kan nå din Home Assistant. Filerne indeholder kun selve spillet, ingen oplysninger om jer.
 
 Mere i [SECURITY.md](SECURITY.md).
@@ -303,24 +310,15 @@ en kop kaffe:
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
 
-## 🔒 Krypterede spørgsmålspuljer
+## Spørgsmålspuljer som ren JavaScript
 
-Spørgsmål, svar og forklaringer ligger **ikke som læsbar tekst** i repositoryet eller i `www/`.
-Hver puljefil er en base64-blob, der først dekrypteres, når spillet starter i browseren
-(`www/hs-krypto.js`), og først derefter lægges ind i `DATA`. Det gør det ikke trivielt at snuse
-svarene op fra GitHub eller fra «vis kilde» i browseren, og det gør det besværligt at kopiere hele
-puljen ind i en anden app.
-
-**Vær opmærksom på:** nøglen skal ligge i browseren, for at spillet kan køre uden en server. En
-besluttet person kan derfor stadig trække nøglen ud og dekryptere indholdet. Det her er **anti-snyd
-og kopibeskyttelse i praksis**, ikke kryptografisk hemmeligholdelse.
+Spørgsmål, svar og forklaringer ligger som **ren, læsbar JavaScript** i repositoryet (`www/*.js`) og
+indlæses som almindelige scripts – uden kryptering, obfuskering eller `eval`. Det er bevidst:
+alt, der installeres af Marketplace/HACS, skal kunne læses direkte i repositoryet.
 
 Kilder og forklaringer kan stadig læses i [`docs/`](docs/) — fx
 [kilder til fodboldquizzerne](docs/kilder-fodbold.md) og
 [kilder til græker/sygdom](docs/kilder-graeker-sygdom.md).
-
-Værktøj til vedligeholdelse: `node tools/krypt.js laas` (krypter), `laas-op` (dekrypter til
-`hyggespil-tools/klart/` til redigering) og `--tjek` (CI-kontrol af at alt kan dekrypteres).
 
 ## Udvikling
 
