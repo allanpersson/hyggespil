@@ -1,9 +1,9 @@
 # Privatlivspolitik for Hyggespil
 
 **Gælder for:** Hyggespil til Home Assistant (HACS/Marketplace), Android-appen og kommende iOS-app.
-**Sidst opdateret:** 2. december 2026
+**Sidst opdateret:** 23. november 2026
 
-Hyggespil er et selskabsspil, der kører på din egen enhed. Der er ingen konto, ingen reklamer, ingen sporing og ingen statistik. Spillet sender ikke oplysninger til udvikleren. Den eneste undtagelse er den valgfrie tilstand med fælles spil fra hver sin telefon, hvor små krypterede beskeder går gennem ntfy.sh (se afsnit 3) – og kun når du selv opretter eller deltager i et rum.
+Hyggespil er et selskabsspil, der kører på din egen enhed. Der er ingen konto, ingen reklamer, ingen sporing og ingen statistik. Spillet sender ikke oplysninger til udvikleren eller til tredjeparter.
 
 ## 1. Dataansvarlig
 
@@ -27,7 +27,7 @@ Der indsamles **ingen** navne, e-mailadresser, telefonnumre, IP-adresser, placer
 
 ## 3. Netværk
 
-- **Home Assistant-udgaven** henter kun spillets egne filer fra din egen Home Assistant-installation. Almindeligt spil på én skærm bruger intet netværk ud over din egen Home Assistant; oplæsning kan valgfrit bruge Home Assistants lokale TTS-tjeneste. Den valgfrie tilstand med fælles spil fra hver sin telefon (`rum-online`) bruger derimod ntfy.sh: når du selv opretter eller deltager i et online-rum, sendes små, krypterede beskeder gennem den åbne beskedtjeneste ntfy.sh. Indholdet krypteres med rumkoden, og der sendes kun et kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller telefonnummer. Uden et rum sendes intet.
+- **Home Assistant-udgaven** henter kun spillets egne filer fra din egen Home Assistant-installation. Oplæsning kan valgfrit bruge Home Assistants lokale TTS-tjeneste.
 - **Android- og iOS-appen** henter spillets filer fra appen og virker helt uden internet. Appen har kun netværkstilladelse til **fælles spil fra hver sin telefon**: når du selv opretter eller deltager i et rum, sendes små, krypterede beskeder gennem den åbne beskedtjeneste ntfy.sh. Indholdet krypteres med rumkoden, og der sendes kun et kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller telefonnummer. Uden et rum sendes intet.
 - Eksterne links (fx GitHub) åbnes først i telefonens browser, når du selv trykker på dem.
 - Spillet bruger ikke internettet til at hente spørgsmål, musik eller opdateringer under spil.

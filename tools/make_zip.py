@@ -32,7 +32,7 @@ def build(dest: str = ROOT) -> str:
     for base, mapper, filer in os.walk(COMP):
         mapper[:] = sorted(m for m in mapper if m != "__pycache__")
         for f in sorted(filer):
-            if f.endswith(".pyc") or f in UNDGÅ or f.endswith((".bak", ".bak2")) or f.endswith("~"):
+            if f.endswith(".pyc") or f in UNDGÅ:
                 continue
             fuld = os.path.join(base, f)
             with open(fuld, "rb") as h:

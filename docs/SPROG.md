@@ -10,7 +10,7 @@ Hygge Games har dansk som standardsprog og engelsk som første ekstra sprog. Spi
 | Spillenes navne og beskrivelser | `www/i18n.js` (`GAME.en`) | engelske titler og beskrivelser pr. spil-id |
 | Danske spil der skjules på andre sprog | `www/i18n.js` (`KUN_DA`) | fx postnummer, færdselsloven, dansk reality |
 | Hvilke spil der har engelsk indhold | `www/i18n.js` (`EN_KAN`) | udvides, når puljerne vokser |
-| Puljer pr. sprog | `www/en.js` | `DATA.tf_en`, `DATA.deep_en` … |
+| Puljer pr. sprog | `www/en.js` (krypteret) | `DATA.tf_en`, `DATA.deep_en` … |
 | Tælling pr. sprog | `tools/antal.js` → `docs/antal.json.sprog` | `da` og `en` hver for sig |
 
 Sproget gemmes i `localStorage` som `hs_lang` og vælges med **DA/EN**-knappen øverst. Der findes ingen cookies og ingen server.
@@ -22,7 +22,13 @@ Sproget gemmes i `localStorage` som `hs_lang` og vælges med **DA/EN**-knappen �
 
 `pool(key)` i `index.html` slår automatisk det rigtige suffiks op. Et spil uden engelsk pulje skjules på engelsk, indtil der er indhold nok – det er bedre end at vise dansk tekst til engelske spillere.
 
-Puljerne ligger som ren JavaScript direkte i `www/` (fx `www/en.js`) og indlæses som almindelige scripts sammen med de øvrige puljer. CI kontrollerer dem som de øvrige puljer via `tools/smoke.js`, `tools/kvalitet.js` og `tools/antal.js`.
+Kryptering: `en.js` ligger som klartekst i `hyggespil-tools/klart/` (uden for repoet) og krypteres til `www/en.js` med:
+
+```bash
+node tools/krypt.js fra-klart en.js
+```
+
+Den er med i `tools/krypt.js`-listen, så `--tjek` og CI kontrollerer den som de øvrige puljer.
 
 ## Udvidelse – altid færrest først
 
@@ -42,7 +48,7 @@ Sproglisten i `i18n.js` har allerede `de` og `fr` med `klar:false`. For at åbne
 
 1. Sæt `klar:true` og tilføj UI-teksterne i `T.de` / `T.fr`.
 2. Tilføj spillets navne/beskrivelser i `GAME.de` / `GAME.fr` (kan starte som maskinoversat udkast, men skal gennemgås).
-3. Opret `www/de.js` / `www/fr.js` med `DATA.*_de` / `DATA.*_fr` som ren JavaScript.
+3. Opret `www/de.js` / `www/fr.js` med `DATA.*_de` / `DATA.*_fr` og krypter dem.
 4. Tilføj sproget til `EN_KAN`-ækvivalenten (fx `DE_KAN`) og til `tools/antal.js`-mønstret (`_de`, `_fr`).
 5. Kør den samme «mindste pulje først»-udvidelse for det nye sprog.
 
