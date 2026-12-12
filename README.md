@@ -9,9 +9,9 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.165<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.166<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->993<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.000<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
@@ -259,6 +259,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.166 – 2026-12-12
+
+**Rettet**
+- **Ordjagt er strammet op.** Tilfældige korte bogstavrækker som PI, EG, BH, AL, NE og PO giver ikke længere point, og personnavne og forkortelser er også sorteret fra. Ekstraord skal nu som hovedregel være på mindst 4 bogstaver. Få rigtige korte indholdsord tæller stadig – fx BY, LE, SE, ØL, ÅL og ABE – og de skjulte ord i gitteret tæller som før.
+- Stram Ordjagt op
+
 ### 0.2.165 – 2026-12-12
 
 **Tilføjet**
@@ -301,12 +307,6 @@ en kop kaffe:
 **Tilføjet**
 - **79 nye spørgsmål og kort** fordelt på: t1rak (41), Børnequiz (21), Hvilket dyr er jeg? (13), zip (4).
 - Nye spørgsmål: 79
-
-### 0.2.158 – 2026-12-08
-
-**Tilføjet**
-- **179 nye spørgsmål og kort** fordelt på: t1reg (38), Tæl og gæt (35), Hvad hører ikke til? (28), t1tal (28), t1proc (27), Hvilket dyr er jeg? (16), Sandt eller falsk (børn) (7).
-- Nye spørgsmål: 179
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
