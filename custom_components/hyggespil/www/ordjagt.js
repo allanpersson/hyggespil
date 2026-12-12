@@ -18,6 +18,12 @@
   const navn = i => EN()
     ? ['Easy', 'Medium', 'Hard', 'Extreme'][i]
     : ['Let', 'Mellem', 'Svær', 'Ekstrem'][i];
+  /* Ekstraord skal normalt være på mindst 4 bogstaver, så tilfældige
+     bogstavrækker (PI, EG, BH, AL ...) ikke kan give point. Få rigtige korte
+     indholdsord tæller stadig, ligesom spillets skjulte ord. Listen skal
+     matche KORTE_DA/KORTE_EN i tools/ordjagt_liste.js. */
+  const EKSTRA_KORT_DA = new Set(['BY','LE','SE','ØL','ÅL','SØ','ÅR','RO','HØ','ABE','AND','ARM','BÅD','BEN','DØR','DYR','FÅR','GUD','GUL','HÅB','HAT','HAV','HED','HUL','HØJ','ILD','JOB','JUL','KOP','LAM','LER','LIM','LIV','LOV','MAD','MAJ','MUR','NØD','PAR','PIL','RAV','REB','ROD','RUG','RUM','RYG','RØD','RÆV','SAG','SKE','SKO','SUR','SÆK','SØD','SØN','TAG','TAL','TOG','TOM','TOP','TRO','TUR','TØJ','ULV','UNG','VEJ','VEN','VIN','VÅD','VÆG','ØRE','ØJE','ØST','ÅND','ÆRE']);
+  const EKSTRA_KORT_EN = new Set(['OX','AX','FOX','BAT','BEE','ANT','EEL','OWL','RAT','HEN','KEY','NET','SKY','SEA','TEA','MAP','PEN','POT']);
 
   const stil = document.createElement('style');
   stil.textContent = '.ojgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;margin:12px auto;max-width:min(94vw,560px);touch-action:manipulation}'
@@ -127,6 +133,16 @@
       oj.msg = EN() ? 'That is not a word in the list – try another' : 'Det ord står ikke i ordlisten – prøv et andet';
       return;
     }
+    const skjult = (oj.skjulte || []).includes(ord);
+    const niveauOrd = ord.length < 4 && NIVEAU.some(n => (bank()[n.k] || []).includes(ord));
+    const kortOk = ord.length >= 4 || skjult || niveauOrd || (EN() ? EKSTRA_KORT_EN.has(ord) : EKSTRA_KORT_DA.has(ord));
+    if (!kortOk) {
+      oj.sel = [[r, c]];
+      oj.msg = EN()
+        ? 'Short extra words do not count – at least 4 letters (hidden words still count)'
+        : 'Korte ekstraord tæller ikke – mindst 4 bogstaver (skjulte ord tæller stadig)';
+      return;
+    }
     if (oj.fundne.has(ord)) {
       oj.sel = [[r, c]];
       oj.msg = EN() ? 'Already found' : 'Allerede fundet';
@@ -165,8 +181,8 @@
         + '</div>'
         + '<div class="ojlvl">' + [0, 1, 2, 3].map(knap).join('') + '</div>'
         + '<p class="hint">' + (EN()
-          ? 'Find words in the grid – across, down or diagonally. Tap the first and the last letter. The hidden words are not shown – other real words count too (1/2/5 points by length).'
-          : 'Find ord i gitteret – vandret, lodret eller diagonalt. Tryk på det første og det sidste bogstav. De skjulte ord vises ikke – andre rigtige ord tæller også (1/2/5 point efter længde).') + '</p>'
+          ? 'Find words in the grid – across, down or diagonally. Tap the first and the last letter. The hidden words are not shown – other real words of at least 4 letters count too (1/2/5 points by length).'
+          : 'Find ord i gitteret – vandret, lodret eller diagonalt. Tryk på det første og det sidste bogstav. De skjulte ord vises ikke – ekstra rigtige ord på mindst 4 bogstaver tæller også (1/2/5 point efter længde).') + '</p>'
         + (oj.msg ? '<p class="hint" style="color:#ffb703;font-weight:800">' + oj.msg + '</p>' : '')
         + '<div class="ojgrid" style="--n:' + n + '">' + oj.grid.map((række, r) => række.map((b, c) => {
           const key = r + ',' + c;

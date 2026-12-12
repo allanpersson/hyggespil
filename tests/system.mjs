@@ -309,6 +309,63 @@ const ok = (navn, ja) => { antal++; console.log((ja ? 'OK  ' : 'FEJL') + '  ' + 
   await ctx.close();
 }
 
+/* ---------- 9) Ordjagten er strammet op ---------- */
+{
+  const { ctx, page } = await nySide(() => {
+    localStorage.setItem('hs_forst', 'ja');
+    localStorage.setItem('hs_xlock', JSON.stringify({ s: 'salt', k: 'kontrol' }));
+    localStorage.setItem('hs_players', JSON.stringify([{ n: 'Solo', c: '#ff5d8f', s: 0, age: 40 }]));
+    localStorage.setItem('hs_indst', 'true');
+    localStorage.setItem('hs_16', 'ja');
+    localStorage.setItem('hs_disclaimer', 'ja');
+  });
+  await page.evaluate(() => window.hsStart('ordjagt'));
+  const s0 = page.locator('#hsv-startspil'); if (await s0.count()) await s0.click();
+  await page.waitForSelector('#main .ojgrid');
+  const liste = await page.evaluate(() => {
+    const ord = (window.HSORD && HSORD.da.ord) || [];
+    const skærmOrd = ['PI','EN','EG','ET','FE','ER','PO','NE','OL','BH','IN','AL'];
+    return {
+      afvist: skærmOrd.filter(w => ord.includes(w)),
+      korte: ord.filter(w => w.length === 2),
+      udenVokal: ord.filter(w => !/[AEIOUYÆØÅ]/.test(w)).length,
+      john: ord.includes('JOHN'),
+    };
+  });
+  ok('ordjagten: skærmfejl fra listen er væk', liste.afvist.length === 0 && liste.udenVokal === 0 && !liste.john);
+  ok('ordjagten: kun få korte indholdsord er tilbage', JSON.stringify(liste.korte) === JSON.stringify(['BY','LE','SE','ØL','ÅL','SØ','ÅR','RO','HØ']));
+
+  await page.evaluate(() => {
+    const gitter = Array.from({ length: 9 }, () => Array(9).fill('X'));
+    const sæt = (r, c, s) => s.split('').forEach((ch, i) => gitter[r][c + i] = ch);
+    sæt(0, 0, 'BY'); sæt(1, 0, 'LE'); sæt(2, 0, 'ABE'); sæt(3, 0, 'PI');
+    sæt(4, 0, 'BH'); sæt(5, 0, 'JOHN'); sæt(6, 0, 'HUND'); sæt(7, 0, 'EG'); sæt(8, 0, 'AL');
+    g.oj.grid = gitter; g.oj.level = 0; g.oj.skjulte = ['BY'];
+    g.oj.fundetSkjulte = 0; g.oj.fundne = new Set(); g.oj.fundneCeller = []; g.oj.sel = []; g.oj.msg = '';
+    render();
+  });
+  const markér = async (r1, c1, r2, c2) => {
+    await page.click(`.ojc[data-r="${r1}"][data-c="${c1}"]`);
+    await page.click(`.ojc[data-r="${r2}"][data-c="${c2}"]`);
+    await page.waitForTimeout(130);
+    return page.evaluate(() => ({ point: players[0].s, fundne: [...g.oj.fundne], msg: g.oj.msg || '' }));
+  };
+  const før = fejl.length;
+  const bySvar = await markér(0, 0, 0, 1);
+  const leSvar = await markér(1, 0, 1, 1);
+  const abeSvar = await markér(2, 0, 2, 2);
+  const hundSvar = await markér(6, 0, 6, 3);
+  const piSvar = await markér(3, 0, 3, 1);
+  const bhSvar = await markér(4, 0, 4, 1);
+  const johnSvar = await markér(5, 0, 5, 3);
+  const egSvar = await markér(7, 0, 7, 1);
+  const alSvar = await markér(8, 0, 8, 1);
+  ok('ordjagten: by, le, abe og hund tæller', bySvar.point === 1 && leSvar.point === 2 && abeSvar.point === 3 && hundSvar.point === 4 && ['BY','LE','ABE','HUND'].every(w => hundSvar.fundne.includes(w)));
+  ok('ordjagten: pi, bh, eg, al og john giver ingen point', piSvar.point === 4 && bhSvar.point === 4 && johnSvar.point === 4 && egSvar.point === 4 && alSvar.point === 4 && /står ikke/.test(piSvar.msg));
+  ok('ingen sidefejl ved den stramme ordjagt', fejl.length === før);
+  await ctx.close();
+}
+
 await browser.close();
 console.log(antal + ' tjek, ' + fejl.length + ' sidefejl');
 if (fejl.length) console.log(fejl.slice(0, 6).join('\n'));
