@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.164<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.165<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->988<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->993<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 30.083 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 30.085 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -259,6 +259,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.165 – 2026-12-12
+
+**Tilføjet**
+- **2 nye spørgsmål og kort** fordelt på: zip (2).
+- Nye spørgsmål: 2
+
 ### 0.2.164 – 2026-12-11
 
 - Spørgsmålspuljerne ligger nu som ren, læsbar JavaScript i spillets filer i stedet for krypterede blobs. Ingen `eval`-indlæser og ingen hemmelige nøgler i browseren; indholdet er det samme som før.
@@ -301,12 +307,6 @@ en kop kaffe:
 **Tilføjet**
 - **179 nye spørgsmål og kort** fordelt på: t1reg (38), Tæl og gæt (35), Hvad hører ikke til? (28), t1tal (28), t1proc (27), Hvilket dyr er jeg? (16), Sandt eller falsk (børn) (7).
 - Nye spørgsmål: 179
-
-### 0.2.157 – 2026-12-08
-
-**Tilføjet**
-- **39 nye spørgsmål og kort** fordelt på: Gæt og vis (4), Hellere end (3), Jeg har aldrig (3), Mest sandsynlig (3), Udfordringer (3), Forbudte ord (3), Dybe samtaler (3), t1reg (3), Gør som dyret (2), Børnegåder (2), Hvad ville du helst? (børn) (2), Mest sandsynlig (børn) (2), Stormester (2), Dalgona (1), Dystre valg (1), Hvem i familien? (1), Ord og rim (1).
-- Nye spørgsmål: 39
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
