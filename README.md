@@ -9,15 +9,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.166<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.167<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.000<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.008<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 30.085 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 30.088 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -259,6 +259,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.167 – 2026-12-13
+
+**Tilføjet**
+- **3 nye spørgsmål og kort** fordelt på: zip (3).
+- Nye spørgsmål: 3
+
 ### 0.2.166 – 2026-12-12
 
 **Rettet**
@@ -301,12 +307,6 @@ en kop kaffe:
 **Tilføjet**
 - **59 nye spørgsmål og kort** fordelt på: Børnequiz (33), Hvad hører ikke til? (26).
 - Nye spørgsmål: 59
-
-### 0.2.159 – 2026-12-09
-
-**Tilføjet**
-- **79 nye spørgsmål og kort** fordelt på: t1rak (41), Børnequiz (21), Hvilket dyr er jeg? (13), zip (4).
-- Nye spørgsmål: 79
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
