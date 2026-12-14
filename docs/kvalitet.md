@@ -31,8 +31,8 @@ node tools/kvalitet.js          # skriv rapport
 node tools/kvalitet.js --fejl   # returnér fejlkode ved alvorlige fejl
 ```
 
-Filerne er krypterede, så værktøjet dekrypterer dem i hukommelsen – det skriver aldrig klartekst til
-disken.
+Filerne ligger som ren JavaScript i `www/`, så værktøjet læser dem direkte. Det skriver kun rapporten
+til `docs/kvalitetsrapport.md`.
 
 ## Sprog og grammatik
 

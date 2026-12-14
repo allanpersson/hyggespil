@@ -79,4 +79,4 @@ fotografiet af det oprindelige hjul, da 「Lykkehjulet» havde premiere i 1988:
 - Filer: `da_50k.txt` og `en_50k.txt` (OpenSubtitles 2018)
 - Licens: CC BY-SA 4.0 – https://creativecommons.org/licenses/by-sa/4.0/
 - Ændringer: Listen er filtreret til bogstaver, længde 2–14, uden stødende ord og uden ord, der allerede står i niveaulisterne. Ændringerne er delt under samme licens.
-- Ordlisten ligger krypteret i repoet og bruges kun lokalt i spillet; der sendes intet.
+- Ordlisten ligger som ren, læsbar JavaScript i repoet og bruges kun lokalt i spillet; der sendes intet.

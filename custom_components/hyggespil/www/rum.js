@@ -177,21 +177,21 @@
       indhold = '<div class="q">' + esc(q.q) + '</div><div class="svar">' + (valg || []).map((t, i) => {
         const korrekt = afsloeret && i === d.korrekt, fejl = afsloeret && i === d.svar && i !== d.korrekt;
         return '<button data-s="' + i + '"' + ((!minTur || afsloeret) ? ' disabled' : '') + ' class="' + (korrekt ? 'korrekt' : fejl ? 'fejl' : '') + '">'
-          + '<span class="k">' + (korrekt ? '✓' : fejl ? '✗' : 'ABCD'[i]) + '</span><span>' + t + '</span></button>';
+          + '<span class="k">' + (korrekt ? '✓' : fejl ? '✗' : 'ABCD'[i]) + '</span><span>' + esc(t) + '</span></button>';
       }).join('') + '</div>';
     }
     el.innerHTML = '<div class="rp"><div class="top">'
       + '<div class="sp">' + (function(){try{const gx=(window.gm?gm(d.spil):null);return gx?(window.hsNavn?hsNavn(gx.id,'t',gx.t):gx.t):(window.HSLANG==='en'?'Shared game':'Fælles spil')}catch(e){return window.HSLANG==='en'?'Shared game':'Fælles spil'}})() + '</div>'
-      + '<span style="opacity:.7">' + (window.HSLANG === 'en' ? 'Room ' : 'Rum ') + d.kode + '</span>'
+      + '<span style="opacity:.7">' + (window.HSLANG === 'en' ? 'Room ' : 'Rum ') + esc(d.kode) + '</span>'
       + '<button class="btn ghost" id="rum-aabn">' + (window.HSLANG === 'en' ? 'Room' : 'Rum') + '</button>'
       + (erVaert() ? '<button class="btn ghost" id="rum-luk-spil">' + (window.HSLANG === 'en' ? 'End' : 'Afslut') + '</button>' : '')
       + (med ? '<button class="btn ghost" id="rum-forlad2">' + (window.HSLANG === 'en' ? 'Leave' : 'Forlad') + '</button>' : '')
       + '</div>'
       + '<div class="hvem' + (minTur && !afsloeret ? ' mig' : '') + '">' + (afsloeret
         ? (valg ? (d.svar === d.korrekt ? (window.HSLANG === 'en' ? '✅ Correct' : '✅ Rigtigt svar') : (window.HSLANG === 'en' ? '❌ Wrong' : '❌ Forkert svar')) : (window.HSLANG === 'en' ? 'Answer' : 'Svaret'))
-        : (minTur ? (window.HSLANG === 'en' ? '🎯 Your turn' : '🎯 Det er din tur') : '⏳ ' + (window.HSLANG === 'en' ? 'Waiting for ' : 'Det er ') + d.turNavn + (window.HSLANG === 'en' ? '' : 's tur'))) + '</div>'
+        : (minTur ? (window.HSLANG === 'en' ? '🎯 Your turn' : '🎯 Det er din tur') : '⏳ ' + (window.HSLANG === 'en' ? 'Waiting for ' : 'Det er ') + esc(d.turNavn) + (window.HSLANG === 'en' ? '' : 's tur'))) + '</div>'
       + indhold
-      + '<div class="point">' + d.spillere.map((p, i) => '<span' + (i === d.tur ? ' style="outline:2px solid #ffb703"' : '') + '>' + p.navn + ': ' + p.point + '</span>').join('') + '</div>'
+      + '<div class="point">' + d.spillere.map((p, i) => '<span' + (i === d.tur ? ' style="outline:2px solid #ffb703"' : '') + '>' + esc(p.navn) + ': ' + esc(p.point) + '</span>').join('') + '</div>'
       + (erVaert() && q.slags === 'svar' && !afsloeret ? '<div class="row" style="margin-top:10px"><button class="btn" id="rum-vis">' + (window.HSLANG === 'en' ? 'Show answer' : 'Vis svaret') + '</button></div>' : '')
       + (erVaert() ? '<div class="row" style="margin-top:14px"><button class="btn big green" id="rum-naeste">' + (window.HSLANG === 'en' ? 'Next →' : 'Næste →') + '</button></div>' : '')
       + '</div>';
@@ -220,20 +220,20 @@
     const navn = d.turNavn;
     el.innerHTML = '<div class="rp"><div class="top">'
       + '<div class="sp">🗣️ Forklar ordet</div>'
-      + '<span style="opacity:.7">Rum ' + d.kode + '</span>'
+      + '<span style="opacity:.7">Rum ' + esc(d.kode) + '</span>'
       + '<button class="btn ghost" id="rum-aabn">Rum</button>'
       + (erVaert() ? '<button class="btn ghost" id="rum-luk-spil">Afslut</button>' : '')
       + (med ? '<button class="btn ghost" id="rum-forlad2">Forlad</button>' : '')
       + '</div>'
       + '<div class="hvem' + (minTur ? ' mig' : '') + '">' + (minTur
         ? '🎯 Du forklarer – vis ikke telefonen til de andre'
-        : '⏳ ' + navn + ' forklarer') + '</div>'
+        : '⏳ ' + esc(navn) + ' forklarer') + '</div>'
       + (minTur && mit
-        ? '<div class="q" style="font-size:clamp(30px,10vw,64px);letter-spacing:.02em">' + mit.w + '</div>'
+        ? '<div class="q" style="font-size:clamp(30px,10vw,64px);letter-spacing:.02em">' + esc(mit.w) + '</div>'
           + '<p class="hint" style="text-align:center">Du må ikke sige:</p>'
-          + '<div class="point">' + (mit.f || []).map(f => '<span style="background:rgba(230,57,70,.25);border:1px solid #e63946">' + f + '</span>').join('') + '</div>'
+          + '<div class="point">' + (mit.f || []).map(f => '<span style="background:rgba(230,57,70,.25);border:1px solid #e63946">' + esc(f) + '</span>').join('') + '</div>'
         : '<div class="q" style="opacity:.8">Lyt og gæt – ordet er hemmeligt for dig' + (minTur ? ' (venter på kortet)' : '') + '</div>')
-      + '<div class="point">' + d.spillere.map((p, k) => '<span' + (k === d.tur ? ' style="outline:2px solid #ffb703"' : '') + '>' + p.navn + ': ' + p.point + '</span>').join('') + '</div>'
+      + '<div class="point">' + d.spillere.map((p, k) => '<span' + (k === d.tur ? ' style="outline:2px solid #ffb703"' : '') + '>' + esc(p.navn) + ': ' + esc(p.point) + '</span>').join('') + '</div>'
       + (erVaert() ? '<div class="row" style="margin-top:14px"><button class="btn green" id="rum-giv">Giv point</button>'
         + '<button class="btn big green" id="rum-naeste">Næste →</button></div>' : '')
       + '</div>';
@@ -332,14 +332,14 @@
       + '<p class="hint" style="text-align:left">Én telefon opretter rummet. De andre deltager med koden og får deres egen skærm. Spørgsmålene går på omgang, og kun den, hvis tur det er, kan svare.</p>'
       + (online ? '<p class="hint" style="text-align:left">Rummet virker over internettet via den åbne beskedtjeneste ntfy.sh. Indholdet er krypteret med rumkoden, og der sendes kun kaldenavn og et tilfældigt enheds-id.</p>' : '')
       + '<h3 style="margin:14px 0 6px">① Rummet</h3>'
-      + '<div id="rum-kodevis">' + (d0.kode ? '<div class="rumkode">' + d0.kode + '</div>' : '<p class="hint" style="text-align:left">Der er endnu ikke oprettet et rum.</p>') + '</div>'
+      + '<div id="rum-kodevis">' + (d0.kode ? '<div class="rumkode">' + esc(d0.kode) + '</div>' : '<p class="hint" style="text-align:left">Der er endnu ikke oprettet et rum.</p>') + '</div>'
       + '<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="rum-nyt">Nyt rum</button>'
       + '<button class="btn ghost" id="rum-ryd">Ryd buzzere</button>'
       + '<button class="btn ghost" id="rum-luk">Luk rum</button></div>'
       + '<div class="rumliste" id="rum-spillere"></div>'
       + '<h3 style="margin:14px 0 6px">② Fælles quiz (værten starter)</h3>'
       + '<div class="row" style="justify-content:flex-start"><select class="in" id="rum-pulje" style="max-width:260px;text-align:left">'
-      + mulige().map(([k, t]) => '<option value="' + k + '">' + t + '</option>').join('') + '</select>'
+      + mulige().map(([k, t]) => '<option value="' + esc(k) + '">' + esc(t) + '</option>').join('') + '</select>'
       + '<button class="btn green" id="rum-start">Start runde</button></div>'
       + '<h3 style="margin:14px 0 6px">③ Din telefon</h3><div id="rum-mig"></div>'
       + '<div class="row" style="margin-top:16px"><button class="btn ghost" id="rum-close">Luk</button></div></div>';
@@ -350,19 +350,19 @@
       const d = data() || { spillere: [], buzzere: [], kode: '' };
       const vis = $('rum-kodevis');
       if (vis) vis.innerHTML = d.kode
-        ? '<div class="rumkode">' + d.kode + '</div>'
+        ? '<div class="rumkode">' + esc(d.kode) + '</div>'
         : '<p class="hint" style="text-align:left">Der er endnu ikke oprettet et rum.</p>';
       if (d.kode && $('rum-spillere')) {
         $('rum-spillere').innerHTML = d.spillere.length ? d.spillere.map((p, i) =>
-          '<div class="r' + (p.enhed === enhed ? ' mig' : '') + '"><span class="n">' + (i + 1) + '</span>' + p.navn
-          + (d.tur === i ? ' <span style="opacity:.7">(tur)</span>' : '') + '<span class="p">' + p.point + ' point</span></div>').join('')
+          '<div class="r' + (p.enhed === enhed ? ' mig' : '') + '"><span class="n">' + (i + 1) + '</span>' + esc(p.navn)
+          + (d.tur === i ? ' <span style="opacity:.7">(tur)</span>' : '') + '<span class="p">' + esc(p.point) + ' point</span></div>').join('')
           : '<p class="hint" style="text-align:left">Ingen deltagere endnu.</p>';
       }
       const mig = $('rum-mig');
       if (!mig) return;
       if (med && med.kode) {
         const medI = d.spillere.findIndex(p => p.enhed === enhed);
-        mig.innerHTML = '<p class="hint" style="text-align:left">Du er <b>' + med.navn + '</b> i rum <b>' + med.kode + '</b>'
+        mig.innerHTML = '<p class="hint" style="text-align:left">Du er <b>' + esc(med.navn) + '</b> i rum <b>' + esc(med.kode) + '</b>'
           + (medI < 0 ? ' – venter på at rummet findes…' : '') + '</p>'
           + '<button class="rumbuzz" id="rum-buzz">JEG VED DET!</button>'
           + '<div class="row" style="margin-top:8px"><button class="btn ghost" id="rum-forlad">Forlad rummet</button></div>';
@@ -442,7 +442,7 @@
       const d = document.createElement('div');
       d.id = 'rumbanner'; d.className = 'card glass';
       d.style.cssText = 'margin:0 0 14px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap';
-      d.innerHTML = '<b>📱 ' + (window.HSLANG === 'en' ? 'Room ' : 'Rum ') + med.kode + '</b>'
+      d.innerHTML = '<b>📱 ' + (window.HSLANG === 'en' ? 'Room ' : 'Rum ') + esc(med.kode) + '</b>'
         + '<span class="hint" style="flex:1">' + (window.HSLANG === 'en' ? 'You are playing together' : 'I spiller sammen') + '</span>'
         + '<button class="btn ghost" id="rum-banner-forlad">' + (window.HSLANG === 'en' ? 'Leave' : 'Forlad') + '</button>';
       m.insertBefore(d, m.firstChild);

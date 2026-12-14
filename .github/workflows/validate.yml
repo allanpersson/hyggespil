@@ -88,8 +88,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Puljerne kan dekrypteres
-        run: node tools/krypt.js --tjek
+      - name: Puljerne er ren JavaScript uden kryptering eller eval
+        run: |
+          if grep -RIn -E 'hsKrypt|hs-krypto|\(0, *eval\)' custom_components/hyggespil/www --include='*.js' --include='*.html'; then
+            echo "FEJL: puljerne skal vaere laesbar JavaScript uden kryptering/eval"
+            exit 1
+          fi
       - name: Røgtest af alle spil og puljer
         run: node tools/smoke.js
       - name: Kvalitetsrapport for spørgsmål og svar

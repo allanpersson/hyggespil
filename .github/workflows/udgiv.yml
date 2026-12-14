@@ -156,7 +156,10 @@ jobs:
         run: |
           node tools/tjek_hemmeligheder.js --head
           python tools/tjek_manifest.py
-          node tools/krypt.js --tjek
+          if grep -RIn -E 'hsKrypt|hs-krypto|\(0, *eval\)' custom_components/hyggespil/www --include='*.js' --include='*.html'; then
+            echo "FEJL: puljerne skal vaere laesbar JavaScript uden kryptering/eval"
+            exit 1
+          fi
           node tools/build.js check
           python tools/verify_integration.py
           python tools/tjek_installation.py

@@ -41,13 +41,27 @@ await vært.p.waitForTimeout(800);
 
 const gæst = await ny();
 await gæst.p.fill('#rum-kode', kode);
-await gæst.p.fill('#rum-navn', 'Gæst');
+await gæst.p.fill('#rum-navn', '<img src=x>');
 await gæst.p.click('#rum-join');
 await gæst.p.waitForTimeout(1500);
+
+/* rumnavnet må ikke blive HTML – hverken i listen eller på spilskærmen */
+const xssListe = await vært.p.evaluate(() => {
+  const el = document.getElementById('rum-spillere');
+  return { tekst: el ? el.innerText : '', img: document.querySelectorAll('#rum-spillere img, #rumspil img').length };
+});
+console.log('xss-navn:', xssListe);
+if (xssListe.img) fejl.push('xss: spillernavn blev HTML i spillisten');
 
 await vært.p.selectOption('#rum-pulje', 'tl');
 await vært.p.click('#rum-start');
 await vært.p.waitForTimeout(1800);
+const xssSpil = await vært.p.evaluate(() => ({
+  img: document.querySelectorAll('#rumspil img').length,
+  tekst: (document.getElementById('rumspil') || {}).innerText || '',
+}));
+console.log('xss-spil:', { img: xssSpil.img, navn: xssSpil.tekst.includes('<img src=x>') });
+if (xssSpil.img || !xssSpil.tekst.includes('<img src=x>')) fejl.push('xss: spillernavn i spillet blev ikke escapet');
 console.log('vært:', (await tekst(vært.p)).slice(0, 90));
 console.log('gæst:', (await tekst(gæst.p)).slice(0, 90));
 

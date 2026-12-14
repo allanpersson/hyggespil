@@ -1,2 +1,90 @@
-/* Krypteret pulje – se tools/krypt.js */
-hsKrypt("qa.js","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","u8");
+(function(){
+const f0=window.HS_FINISH;
+const RP=[['slaveoprev','slaveoprør'],['besudelsen','besættelsen'],['Forbuddet mod at arbejde i kirketiden','Tvungen konfirmation af alle unge']];
+
+/* ---- Grænseløs: minimumsniveau = smag egen sæd, rimming, spanking, finger i røven. Alt ligger på eller over det niveau (samtykkende voksne). Format: TYPE+POINT[+køn]|tekst. S=solo, D=med partner ({K} kvinde, {M} mand, {X} vilkårlig anden – kun én gang pr. tekst), G=alle/begge (gensidige handlinger). m/k efter point = kun til en mand/kvinde der udfører det. Hver handling findes kun én gang (enten som D eller som G), så den ikke kommer til den anden bagefter. ---- */
+const XH=[
+'S4m|Smag din egen sæd, og beskriv smagen i detaljer.',
+'S4k|Smag din egen fugt på dine fingre, og beskriv smagen i detaljer.',
+'S4|Stik en våd finger ind i din egen røv, og hold den der i 30 sekunder.',
+'S5|Stik en våd finger ind i din egen røv, og smag på den bagefter.',
+'S5m|Onanér, til du kommer, og smag derefter din egen sæd.',
+'S5k|Stik to fingre ind i dig selv, og stik så en i din egen røv, og smag på fingrene bagefter.',
+'S5|Stik en dildo eller buttplug ind i din egen røv, og lad den sidde i 5 minutter.',
+'D4|Spank {X} 20 gange på bar røv, så hårdt som vedkommende kan tåle.',
+'D5|Brug en strap-on, dildo eller buttplug i røven på {X} i 2 minutter.',
+'D5|Hav analsex med {X} i 3 minutter.',
+'D5|Sæt dig i ansigtet på {X}, og bliv der i 2 minutter, mens vedkommende slikker dig overalt.',
+'D5|Giv {X} oralsex, og bliv ved, indtil vedkommende kommer.',
+'D5|Bind {X} fast, og tease vedkommende i 5 minutter med hænder og mund uden at lade vedkommende komme, helt nøgne.',
+'D5|Lad {X} binde dine øjne og hænder, og tag imod alt vedkommende gør ved dig i 3 minutter uden at røre tilbage.',
+'D5|Lad {X} bruge dig, som vedkommende vil, i 3 minutter, mens du kun må sige ja og mere.',
+'D5m|Slik {K} mellem benene, til hun kommer.',
+'D5m|Slik {K} i røven, mens du fingrer hende forfra, i 2 minutter.',
+'D5m|Kom på {K}s mave eller bryster, og lad hende smage på det bagefter.',
+'D5m|Kom på {K}s ansigt, og lad hende beholde det der i 60 sekunder.',
+'D5k|Giv {M} et blowjob, til han kommer, og synk det.',
+'D5k|Giv {M} deepthroat, så dybt du kan, i 2 minutter.',
+'D5k|Giv {M} et blowjob, lad ham komme i din mund, og del det med et kys.',
+'D5k|Giv {M} en titfuck, til han kommer.',
+'D5k|Giv {M} et blowjob, og kys ham derefter dybt, så han smager sig selv.',
+'G4|Alle: Spank personen til højre for dig 20 gange på bar røv.',
+'G5|Alle: Stik en våd finger ind i røven på personen til højre for dig, og hold den der i 60 sekunder.',
+'G5|Alle: Rim personen til højre for dig, mens du samtidig har en finger i vedkommendes røv, i 2 minutter.',
+'G5|Alle: Lav 69 med personen til højre for dig i 3 minutter.',
+'G5|Alle: Hav sex med personen til højre for dig i en stilling, I vælger sammen, i mindst 5 minutter.'
+];
+const XRX=/^([SDG])([2-5])([mk]?)\|(.+)$/;
+function xp(s){const m=XRX.exec(String(s));return m?{t:m[1],p:+m[2],g:m[3],x:m[4]}:null}
+
+window.HS_FINISH=function(){f0&&f0();try{(DATA.law||[]).forEach(i=>{RP.forEach(p=>{if(i.q)i.q=i.q.split(p[0]).join(p[1]);if(i.e)i.e=i.e.split(p[0]).join(p[1]);i.o=i.o.map(o=>o.split(p[0]).join(p[1]))})})}catch(e){console.error('HS qa',e)}
+ try{DATA.xh=XH.slice()}catch(e){}};
+const x0=window.HS_EXTRA;
+window.HS_EXTRA=function(x){x0&&x0(x);try{DATA.xh=(DATA.xh||[]).filter(s=>xp(s))}catch(e){}};
+
+/* ---- spillernes køn (vises i Spillere-vinduet) ---- */
+const mh=window.modalHTML;
+window.modalHTML=function(){let h=mh.apply(this,arguments);
+ if(modal==='pl')players.forEach((p,i)=>{h=h.replace('<button data-del="'+i+'">','<select data-g="'+i+'" style="background:#2a2060;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:6px"><option value="">Køn?</option><option value="k"'+(p.g==='k'?' selected':'')+'>Kvinde</option><option value="m"'+(p.g==='m'?' selected':'')+'>Mand</option></select><button data-del="'+i+'">')});
+ return h};
+const mb=window.bindModal;
+window.bindModal=function(){mb.apply(this,arguments);if(modal==='pl')document.querySelectorAll('[data-g]').forEach(s=>s.onchange=()=>{players[+s.dataset.g].g=s.value||undefined;save()})};
+
+/* ---- Grænseløs som eget spil ---- */
+const rnd=n=>Math.random()*n|0;
+function elig(it,turn){const o=xp(it);if(!o)return null;const me=players[turn];
+ if(o.t==='G'){const who=players.map((_,i)=>i).filter(i=>!o.g||players[i].g===o.g);return who.length?{o,who}:null}
+ if(o.g&&me.g!==o.g)return null;
+ if(o.t==='D'){const tk=/\{([KMX])\}/.exec(o.x),k=tk?tk[1]:'X';const need=k==='K'?'k':k==='M'?'m':null;
+  const cand=players.map((_,i)=>i).filter(i=>i!==turn&&(!need||players[i].g===need));return cand.length?{o,cand}:null}
+ return {o}}
+KINDS.hard={
+ init(){g.turn=(g.turn+1)%players.length;let e=null;
+  for(let k=0;k<200;k++){e=elig(g.item,g.turn);if(e)break;g.item=window.draw(view,pool(gm(view).key))}
+  if(!e)e={o:{t:'S',p:4,x:'Stik en våd finger ind i din egen røv, og hold den der i 30 sekunder.'}};
+  g.hx=e;g.hp=e.cand?e.cand[rnd(e.cand.length)]:null;g.hsel=[]},
+ render(){
+  const e=g.hx,o=e.o,me=players[g.turn];
+  const px=players.length===2&&o.t==='G'?o.x.replace(/^Alle/,'Begge').replace(/personen til højre for dig/g,'hinanden'):o.x;
+  const txt=px.split(/\{[KMX]\}/).map(esc).join('<b style="color:'+(g.hp!=null?players[g.hp].c:'#fff')+'">'+(g.hp!=null?esc(players[g.hp].n):'')+'</b>');
+  const star='=%'.repeat(o.p);
+  const who=o.t==='G'?'<p class="hint">Hvem gjorde det? Vælg alle, der gennemførte – hver får '+o.p+' point.</p><div class="row">'+e.who.map(i=>'<div class="chip aw '+(g.hsel.includes(i)?'sel':'')+'" data-hs="'+i+'" style="--c:'+players[i].c+'">'+esc(players[i].n)+'</div>').join('')+'</div>':'';
+  const btn=o.t==='G'?'<button class="btn big green" id="hgo">Bekræft (+'+o.p+' til hver valgt)</button>':'<button class="btn big green" id="hdone">– Gennemført (+'+o.p+(o.t==='D'?' til begge':'')+')</button>';
+  const hint=players.every(p=>p.g)?'':'<p class="hint">Tip: Vælg køn under =e Spillere, så udfordringer med køn rammer de rigtige.</p>';
+  return '<div class="card glass big-card"><div><div class="row"><span class="tag" style="background:'+me.c+';color:#111">'+(o.t==='G'?'Begge/alle – start: ':'Tur: ')+esc(me.n)+'</span><span class="tag">'+star+' '+o.p+' point</span></div>'
+   +'<div class="q" style="font-size:clamp(22px,3.6vw,34px)">'+txt+'</div>'
+   +who+'<div class="row" style="margin-top:14px">'+btn+'<button class="btn ghost" id="hpas">=E Pas (0 point)</button></div>'+hint+'</div></div>'},
+ bind(){
+  const e=g.hx,o=e.o,$=id=>document.getElementById(id);
+  if($('hdone'))$('hdone').onclick=()=>{add(g.turn,o.p);if(o.t==='D'&&g.hp!=null)add(g.hp,o.p);boom();next()};
+  if($('hgo'))$('hgo').onclick=()=>{g.hsel.forEach(i=>add(i,o.p));if(g.hsel.length)boom();next()};
+  if($('hpas'))$('hpas').onclick=()=>next();
+  document.querySelectorAll('[data-hs]').forEach(c=>c.onclick=()=>{const i=+c.dataset.hs;g.hsel=g.hsel.includes(i)?g.hsel.filter(z=>z!==i):g.hsel.concat(i);render()})}
+};
+const r0=window.render;
+window.render=function(){const x=GAMES.find(a=>a.id==='xh');if(x&&x.kind!=='hard'){x.kind='hard';x.t='Grænseløs';x.d='Ekstremt grove seksuelle udfordringer for voksne – point efter sværhedsgrad'}return r0.apply(this,arguments)};
+
+/* retter stavefejl i mysteriernes tekst, uanset hvor de genereres */
+let mv;const FX=[['spørgt','spurgt']];const fx=s=>typeof s==='string'?FX.reduce((a,p)=>a.split(p[0]).join(p[1]),s):s;
+Object.defineProperty(window,'HS_MYS',{configurable:true,get(){return mv},set(f){mv=function(){const m=f.apply(this,arguments);try{m.story=m.story.map(fx);m.s=fx(m.s);m.c=m.c.map(fx)}catch(e){}return m}}});
+})();

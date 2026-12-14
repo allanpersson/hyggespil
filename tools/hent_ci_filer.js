@@ -6,12 +6,15 @@ const GIT = process.env.GIT || (fs.existsSync('C:\\Program Files\\Git\\cmd\\git.
 const ALTID = [
   'CHANGELOG.md',
   'README.md',
+  'README.da.md',
   'custom_components/hyggespil/manifest.json',
   'custom_components/hyggespil/www/hs-cfg.js',
 ];
 // Tællingerne skrives af tools/antal.js; hent dem kun, når de skal bruges som sammenligningsgrundlag.
 const TAL = ['docs/antal.json', 'docs/puljestatus.json'];
-const FILER = process.argv.includes('--med-tal') ? ALTID.concat(TAL) : ALTID;
+let FILER = process.argv.includes('--med-tal') ? ALTID.concat(TAL) : ALTID;
+// Ved arbejde på selve README-filerne: hent de øvrige CI-filer uden at overskrive dem.
+if (process.argv.includes('--uden-readme')) FILER = FILER.filter(f => !/^README/.test(f));
 
 (async () => {
   const ændret = [];

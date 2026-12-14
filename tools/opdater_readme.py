@@ -1,11 +1,14 @@
-"""Holder README opdateret med version og ændringslog.
+"""Holder README opdateret med version, tællinger og ændringslog.
 
-- Versionen i README kommer fra custom_components/hyggespil/manifest.json.
-- «Nyheder» i README kommer fra CHANGELOG.md (de nyeste versioner, nyeste først).
+- README.md er den engelske hovedside.
+- README.da.md er den danske udgave med de samme tal og den fulde nyhedsliste.
+- Versionen kommer fra custom_components/hyggespil/manifest.json.
+- «Nyheder» i den danske README kommer fra CHANGELOG.md (nyeste først).
+  Den engelske README linker til changeloggen i stedet for at oversætte den.
 
 Kør:
-    python tools/opdater_readme.py          # skriv ændringerne i README.md
-    python tools/opdater_readme.py --tjek   # fejl, hvis README ikke er i sync (bruges i CI)
+    python tools/opdater_readme.py          # skriv ændringerne i begge README-filer
+    python tools/opdater_readme.py --tjek   # fejl, hvis en README ikke er i sync (bruges i CI)
 """
 import json
 import os
@@ -13,7 +16,8 @@ import re
 import sys
 
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-README = os.path.join(ROD, "README.md")
+README_EN = os.path.join(ROD, "README.md")
+README_DA = os.path.join(ROD, "README.da.md")
 MANIFEST = os.path.join(ROD, "custom_components", "hyggespil", "manifest.json")
 CHANGELOG = os.path.join(ROD, "CHANGELOG.md")
 ANTAL_VERSIONER = 8
@@ -59,7 +63,6 @@ def downloads() -> int | None:
         return None
 
 
-
 def antal() -> dict:
     """Antal spil og spørgsmål, talt op af tools/antal.js (samme som i spillet)."""
     import subprocess
@@ -70,11 +73,13 @@ def antal() -> dict:
     return json.load(open(ANTAL_JSON, encoding="utf-8"))
 
 
-def tal_linje() -> str:
+def tal_linje(sprog: str) -> str:
     t = antal()
     spil = t["spil"]
-    antal_kort = f"{t['spoergsmaal']:,}".replace(",", ".")
-    return f"{spil} spil og {antal_kort} spørgsmål, opgaver og kort"
+    if sprog == "en":
+        return f"{spil} games and {t['spoergsmaal']:,} questions, tasks and cards"
+    kort = f"{t['spoergsmaal']:,}".replace(",", ".")
+    return f"{spil} spil og {kort} spørgsmål, opgaver og kort"
 
 
 def version() -> str:
@@ -122,56 +127,78 @@ def ønsket_indhold() -> tuple[str, str]:
     return version_linje, nyheder
 
 
+def har_marker(tekst: str, start: str, slut: str) -> bool:
+    return re.search(re.escape(start) + r".*?" + re.escape(slut), tekst, re.S) is not None
+
+
 def udskift(tekst: str, start: str, slut: str, nyt: str, inline: bool = False) -> str:
     mønster = re.compile(re.escape(start) + r".*?" + re.escape(slut), re.S)
     if not mønster.search(tekst):
-        raise SystemExit(f"FEJL: markerne {start} / {slut} findes ikke i README.md")
+        raise SystemExit(f"FEJL: markerne {start} / {slut} findes ikke i README")
     erstatning = start + (nyt if inline else "\n" + nyt + "\n") + slut
     return mønster.sub(erstatning, tekst)
 
 
-def main() -> None:
-    tjek = "--tjek" in sys.argv
-    tekst = open(README, encoding="utf-8").read()
+def opdater(fil: str, sprog: str, med_nyheder: bool, antal_dl: int | None) -> tuple[str, str, list[str]]:
+    tekst = open(fil, encoding="utf-8").read()
     version_linje, nyheder = ønsket_indhold()
-    tal = tal_linje()
     ny = udskift(tekst, VERSION_START, VERSION_SLUT, version_linje, inline=True)
-    ny = udskift(ny, NYHEDER_START, NYHEDER_SLUT, nyheder)
-    ny = udskift(ny, TAL_START, TAL_SLUT, tal, inline=True)
+    ny = udskift(ny, TAL_START, TAL_SLUT, tal_linje(sprog), inline=True)
+    if med_nyheder and har_marker(tekst, NYHEDER_START, NYHEDER_SLUT):
+        ny = udskift(ny, NYHEDER_START, NYHEDER_SLUT, nyheder)
+    if antal_dl is not None and har_marker(tekst, DOWNLOAD_START, DOWNLOAD_SLUT):
+        tal_dl = f"{antal_dl:,}" if sprog == "en" else f"{antal_dl:,}".replace(",", ".")
+        ny = udskift(ny, DOWNLOAD_START, DOWNLOAD_SLUT, tal_dl, inline=True)
+    return tekst, ny
+
+
+def hoved() -> None:
+    tjek = "--tjek" in sys.argv
     antal_dl = None if tjek else downloads()
-    if antal_dl is not None:
-        ny = udskift(ny, DOWNLOAD_START, DOWNLOAD_SLUT, f"{antal_dl:,}".replace(",", "."), inline=True)
+    filer = [(README_EN, "en", False), (README_DA, "da", True)]
+    fejl = []
+    opdateret = []
+    for fil, sprog, med_nyheder in filer:
+        if not os.path.exists(fil):
+            if fil == README_DA:
+                continue
+            raise SystemExit(f"FEJL: {os.path.basename(fil)} findes ikke")
+        tekst, ny = opdater(fil, sprog, med_nyheder, antal_dl)
+        navn = os.path.basename(fil)
+        if tjek:
+            def blok(t: str, start: str, slut: str) -> str:
+                m = re.search(re.escape(start) + r"(.*?)" + re.escape(slut), t, re.S)
+                return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+
+            def nøgle(start: str, slut: str) -> str:
+                m = re.search(re.escape(start) + r"(.*?)" + re.escape(slut), ny, re.S)
+                return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+
+            for start, slut, felt in [
+                (VERSION_START, VERSION_SLUT, "version"),
+                (TAL_START, TAL_SLUT, "antal spil/spørgsmål"),
+                (NYHEDER_START, NYHEDER_SLUT, "nyheder"),
+            ]:
+                if not har_marker(tekst, start, slut):
+                    continue
+                if blok(tekst, start, slut) != nøgle(start, slut):
+                    fejl.append(f"{navn}: {felt}")
+        elif ny != tekst:
+            open(fil, "w", encoding="utf-8", newline="\n").write(ny)
+            opdateret.append(navn)
 
     if tjek:
-        # Sammenlign de styrerede blokke – ikke hele filen, så linjeskift/whitespace
-        # ikke giver falske fejl i CI.
-        def blok(tekst: str, start: str, slut: str) -> str:
-            m = re.search(re.escape(start) + r"(.*?)" + re.escape(slut), tekst, re.S)
-            return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
-
-        def nøgle(tekst: str, start: str, slut: str) -> str:
-            m = re.search(re.escape(start) + r"(.*?)" + re.escape(slut), ny, re.S)
-            return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
-
-        fejl = []
-        if blok(tekst, VERSION_START, VERSION_SLUT) != nøgle(tekst, VERSION_START, VERSION_SLUT):
-            fejl.append("version")
-        if blok(tekst, TAL_START, TAL_SLUT) != nøgle(tekst, TAL_START, TAL_SLUT):
-            fejl.append("antal spil/spørgsmål")
-        if blok(tekst, NYHEDER_START, NYHEDER_SLUT) != nøgle(tekst, NYHEDER_START, NYHEDER_SLUT):
-            fejl.append("nyheder")
         if fejl:
             print("FEJL: README er ikke i sync (" + ", ".join(fejl) + ") – kør: python tools/opdater_readme.py")
             sys.exit(1)
-        print(f"README er i sync (version {version()}, {tal})")
+        print(f"README er i sync (version {version()}, {tal_linje('en')} / {tal_linje('da')})")
         return
 
-    if ny == tekst:
-        print(f"README er i sync (version {version()}, {tal})")
+    if not opdateret:
+        print(f"README er i sync (version {version()}, {tal_linje('en')})")
         return
-    open(README, "w", encoding="utf-8", newline="\n").write(ny)
-    print(f"README opdateret: version {version()}, {tal}, {len(nyheder.splitlines())} linjer nyheder")
+    print(f"README opdateret: {', '.join(opdateret)} · version {version()} · {tal_linje('en')}")
 
 
 if __name__ == "__main__":
-    main()
+    hoved()
