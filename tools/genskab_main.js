@@ -17,12 +17,14 @@ const udvikler = f => /(^|\/)_[^_][^/]*\.(js|py|md)$/.test(f) || f.startsWith('t
 // Filer som CI selv ejer: version, changelog, README og tællinger. De må ikke rulles
 // tilbage af en lokal, ældre kopi. Send dem kun med, når de bevidst skal rettes: --med-ci-filer
 const CI_FILER = new Set([
-  'CHANGELOG.md', 'README.md',
+  'CHANGELOG.md', 'README.md', 'README.da.md',
   'custom_components/hyggespil/manifest.json',
   'custom_components/hyggespil/www/hs-cfg.js',
   'docs/antal.json', 'docs/puljestatus.json',
 ]);
 const MED_CI = process.argv.includes('--med-ci-filer');
+const MED_README = process.argv.includes('--med-readme');
+const medCI = f => MED_CI || (MED_README && (f === 'README.md' || f === 'README.da.md'));
 
 const git = a => cp.execSync(`"${GIT}" -C "${ROD}" ${a}`, { maxBuffer: 1 << 28 });
 const api = async (p, metode = 'GET', krop) => {
@@ -41,7 +43,7 @@ const api = async (p, metode = 'GET', krop) => {
   const træGrund = await api('/git/trees/' + base.tree.sha + '?recursive=1');
 
   const lokale = git('ls-tree -r -z HEAD --name-only').toString('utf8').split('\0')
-    .filter(Boolean).filter(f => !udvikler(f)).filter(f => MED_CI || !CI_FILER.has(f));
+    .filter(Boolean).filter(f => !udvikler(f)).filter(f => medCI(f) || !CI_FILER.has(f));
   const påMain = new Map(træGrund.tree.filter(e => e.type === 'blob').map(e => [e.path, e]));
   const lokalSæt = new Set(lokale);
 
@@ -57,7 +59,7 @@ const api = async (p, metode = 'GET', krop) => {
 
   // 2) filer der kun findes på main fjernes (så main altid ligner den lokale HEAD)
   const slettede = [...påMain.keys()].filter(f => !lokalSæt.has(f) && påMain.get(f).type === 'blob'
-    && (MED_CI || !CI_FILER.has(f)));
+    && (medCI(f) || !CI_FILER.has(f)));
   for (const f of slettede) poster.push({ path: f, mode: '100644', type: 'blob', sha: null });
 
   if (!ændrede.length && !slettede.length) {
@@ -101,7 +103,7 @@ const api = async (p, metode = 'GET', krop) => {
         poster.push({ path: f, mode: '100644', type: 'blob', sha: blob.sha });
       }
       const nyeSlettede = [...nyMain.keys()].filter(f => !lokalSæt.has(f) && nyMain.get(f).type === 'blob'
-        && (MED_CI || !CI_FILER.has(f)));
+        && (medCI(f) || !CI_FILER.has(f)));
       for (const f of nyeSlettede) poster.push({ path: f, mode: '100644', type: 'blob', sha: null });
       påMain.clear();
       for (const [k, v] of nyMain) påMain.set(k, v);

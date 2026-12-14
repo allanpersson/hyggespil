@@ -35,7 +35,7 @@ if (fs.existsSync(LOG)) {
    hver udgivelse) og puljerne nu. Dubletter, der frasorteres ved indlæsning, tælles
    derfor ikke med – i modsætning til ingest.log, som tæller rå godkendelser. */
 const FØR = path.join(ROD, 'docs', 'antal.json');
-try { cp.execFileSync('node', [path.join(ROD, 'tools', 'hent_ci_filer.js'), '--med-tal'], { stdio: 'inherit' }); }
+try { cp.execFileSync('node', [path.join(ROD, 'tools', 'hent_ci_filer.js'), '--med-tal', '--uden-readme'], { stdio: 'inherit' }); }
 catch (e) { console.log('kunne ikke hente CI-filer fra main: ' + e.message); }
 let gammel = null;
 try { gammel = JSON.parse(fs.readFileSync(FØR, 'utf8')); } catch (e) {}

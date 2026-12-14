@@ -1,150 +1,111 @@
 # 🃏 Hygge Games
 
-Danske selskabsspil til Home Assistant: quiz, gåder, lege og udfordringer til én fælles skærm – tablet, tv eller telefon.
-Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den valgfrie tilstand med fælles spil fra hver sin telefon går gennem beskedtjenesten ntfy.sh – se «Privatliv» nedenfor.
+Danish party games for Home Assistant: quizzes, riddles, games and challenges for one shared screen – tablet, TV or phone.
+The game runs locally inside your Home Assistant and needs no account or cloud. The optional shared-phone mode uses the ntfy.sh message service – see “Privacy” below.
 
-**Hygge** er den danske tradition for at være sammen i et roligt tempo – uden præstationspres, med tid til hinanden, noget godt at spise og plads til at grine. Det handler ikke om at vinde, men om at være sammen.
+**🇩🇰 [Læs denne side på dansk](README.da.md)** · This is the English edition.
 
-**Hygge Games** er bygget op om netop det: én skærm, alle kan være med, og samværet er vigtigere end pointene.
+**Hygge** is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. It is not about winning; it is about being together.
 
-*Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
+**Hygge Games** is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.169<!-- version:end -->
+**Developer:** Allan Persson · **License:** MIT <!-- version:start -->· **Version:** 0.2.169<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.041<!-- downloads:end --> gange
+**Downloaded from GitHub:** <!-- downloads:start -->1,045<!-- downloads:end --> times
 
-![Forsiden med spiloversigten](docs/forside.jpg)
+![The home screen with the game catalogue](docs/forside.jpg)
 
-## Indhold
+## Contents
 
-<!-- tal:start -->99 spil og 30.236 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 games and 30,362 questions, tasks and cards<!-- tal:end -->, mainly in Danish. The interface is available in Danish and English, and 13 games currently have English content as well.
 
-| Gruppe | Spil |
+| Group | Games |
 |---|---|
-| Gæt & quiz | Fugl, fisk eller midtimellem · Tættest på · Sandt eller falsk · Find løgnen · Hvad skete først? · Skøre rekorder · Ordsprog · Lykkehjulet · Danske love & regler · Græker eller sygdom · Dansk fodbold · International fodbold · Dansk reality |
-| Mysterie & hjernevrid | Hvem gjorde det? · Gåder · Hvem/hvad er jeg? |
-| Party & leg | Forbudte ord · Gæt og vis · Hellere end · Mest sandsynlig til… · Jeg har aldrig… · Vinudfordringer · Stormester · Flaskehalsen peger på · S · P · K · Hangman · Gæt og grimasser |
-| Hygge & dybde | Dybe samtaler |
-| Geografi & ord | I hvilket land ligger byen? · Sæt knappenålen (3D-globus) · Postnummer-quiz · Mærkelige ord · Hvilket sprog? · Destination: hvor er vi? |
-| 🚦 Færdselsloven | Bil · Cykel · Fodgænger · Alle trafikanter |
-| 🌍 Spil fra hele verden | Shiritori · Yut Nori · Suit Jawa · Shagai · Inuit-vinterlege · Lotería |
-| 🦑 Squid Games | Rødt lys, grønt lys · Glasbroen · Kugler: lige eller ulige · Dalgona-udfordringer · Dystre valg · Hvem i familien? |
-| 🧒 Børn & unge | Hvilket dyr er jeg? · Gør som dyret · Børnegåder · Børnequiz · Gæt og vis · Ord og rim · Hvad ville du helst? · Sandt eller falsk · Hvad hører ikke til? · Tæl og gæt · Mest sandsynlig |
-| 🔐 Kodespil | Zodiac-glyfer · Gridskrift · Punktskrift · Farver · Morse · Cæsars brev · Spejlbrev · Bogstavkæde |
-| 🔤 Ordspil | Ord af bogstaver · Ordkæde · Ordtrappe · Ordsplit · Baglæns · Rim · Længste ord · Stavboks · Staveling |
-| 🧮 Tal & matematik | Tænk et tal · Hovedregning · Talrækker · Overslag · Procent · Sanseprøve · Ur & tid · Bogstavværdi |
-| 🎄 Jul | Julequiz · Julekalender-quiz · Julesange · Julefilm · Julesjov |
-| 🎮 Gaming | Gamingquiz · Konsol-quiz · Hvilket spil? · Gaming-historie · Gaminglege |
-| 🎲 Random | Alt i ét · Random børnespil |
-| 🎵 Musikquiz | 60'erne · 70'erne · 80'erne · 90'erne · 00'erne · 10'erne · Kun dansk · MGP · Børne-MGP |
-| 🎬 Filmquiz | 80'erne · 90'erne · 00'erne · 10'erne · Dansk film · Harry Potter · K-pop Demon Hunters · Disney · Hvem spillede rollen? |
-| 📺 Serier | Seriequiz |
-| 🔞 Kun for voksne | Romantik · Sexy udfordringer · Grænseløs · Intime spørgsmål · Jeg har aldrig 🔞 · Random 🔞 |
+| Guess & quiz | Bird, fish or in between · Closest guess · True or false · Find the lie · What happened first? · Weird records · Proverbs · Word wheel · Danish laws & rules · Greek or disease? · Danish football · International football · Danish reality TV |
+| Mystery & brain teasers | Who did it? · Riddles · Who or what am I? |
+| Party & play | Forbidden words · Charades · Would you rather · Most likely to… · Never have I ever… · Drink challenges · Taskmaster · Spin the bottle · S · P · K · Hangman · Acting charades |
+| Hygge & depth | Deep conversations |
+| Geography & words | Which country? · Pin the map (3D globe) · Postal code quiz · Strange words · Which language? · Destination: where are we? |
+| Traffic law | Car · Bicycle · Pedestrian · All road users |
+| Games from around the world | Shiritori · Yut Nori · Suit Jawa · Shagai · Inuit winter games · Lotería |
+| Death games | Red light, green light · The glass bridge · Marbles: odd or even · Dalgona challenges · Grim choices · Who in the family? |
+| Kids & teens | Which animal am I? · Act like the animal · Kids’ riddles · Kids’ quiz · Kids’ charades · Words and rhymes · What would you rather? · True or false (kids) · What doesn’t belong? · Count and guess · Most likely (kids) |
+| Cipher games | The Zodiac glyphs · The grid cipher · The dot cells · The colours · The Morse pipes · Caesar’s letter · Mirror writing · The letter chain |
+| Word games | Make words · Word chain · Word ladder · Split the word (hidden) · Backwards · Rhymes · Longest word · Spelling box · Spelling bee · Word hunt |
+| Numbers & maths | What’s my number? · Mental maths · Number sequence · Estimate · Percentages · The senses test · Clock & time · Letter values |
+| Christmas | Christmas quiz · Christmas calendar quiz · Christmas songs · Christmas films · Christmas fun |
+| Gaming | Gaming quiz · Console quiz · Which game? · Gaming history · Gaming challenges |
+| Random | Everything at once · Random kids’ game |
+| Music quiz | 60s · 70s · 80s · 90s · 00s · 10s · Danish only · MGP · Children’s MGP |
+| Film quiz | 80s · 90s · 00s · 10s · Danish film · Harry Potter · K-pop Demon Hunters · Disney · Who played the role? |
+| Series | Series quiz |
+| Adults only 🔞 | Romance · Sexy challenges · Limitless · Intimate questions · Never have I ever 🔞 · Random 🔞 |
 
-**Nye spil:** vises som **«Kommer snart»**, indtil puljen har over 50 spørgsmål. Det gælder som standard for nye spil.
+**New games** are shown as **“Coming soon”** until the pool has more than 50 questions. That is the default for new games.
 
-**Aldersgrænser:** «Dystre valg» og «Hvem i familien?» er **18+**. De vises automatisk, når alle spillere i Spillere er 18 eller ældre — og skjules, hvis blot én er under. Er der ingen alder angivet, regnes spilleren som voksen.
+**Age limits:** “Grim choices” and “Who in the family?” are **18+**. They appear automatically when every player under Players is 18 or older – and are hidden if even one player is younger. If no age is given, the player is treated as an adult.
 
-**Music Assistant:** «Hør og gæt» (under Musikquiz) afspiller et uddrag af en sang og lader jer gætte
-kunstneren. Det kræver, at **Music Assistant** er installeret i Home Assistant, og at der er valgt en
-højttaler under ⚙ → Music Assistant. Uden det viser spillet en forklaring i stedet for at starte.
+**Music Assistant:** “Listen and guess” (under Music quiz) plays a clip of a song and lets you guess the artist. It requires **Music Assistant** to be installed in Home Assistant and a speaker selected under ⚙ → Music Assistant. Without it, the game shows an explanation instead of starting.
 
-Desuden: point og stilling, grupper med løbende stilling fra aften til aften, og mulighed for at fortsætte et afbrudt spil.
+Also included: points and standings, groups with a running score from evening to evening, and the option to continue an interrupted game.
 
-![Et spil i gang – 💬 øverst til højre er feedback-knappen](docs/spil.jpg)
+![A game in progress – 💬 in the top right is the feedback button](docs/spil.jpg)
 
-### ⏱️ Timer, hurtige svar og spænding i lyset
+### ⏱️ Timers, fast answers and tension in the light
 
-Boksen med indstillinger åbner **første gang, du starter et spil** – derefter huskes valgene, og du
-åbner dem igen med **⚙** i spillets bjælke:
+The settings box opens **the first time you start a game** – after that your choices are remembered, and you reopen it with **⚙** in the game bar:
 
-- **Hvad skal indstillingerne gælde for?** – vælg **Kun «spillets navn»** eller **Alle spil**. Et
-  spil kan altså have sin egen tid og musik, mens resten følger de fælles valg. Vælger du «Alle spil»,
-  fjernes spillets egen opsætning.
+- **What should the settings apply to?** – choose **Only “game name”** or **All games**. A game can have its own time and music while the rest follows the shared choices. Choosing “All games” removes the game’s own setup.
 
-- **Tid pr. spørgsmål** – ingen, 30, 45, 60, 90, 120 sekunder eller din egen tid. Nedtællingen vises
-  nederst til højre med en ring, der skifter fra blå til gul til rød; ved udløb bipper den og blinker.
-  Den bruges ikke i bræt-, terning- og 3D-spillene, hvor en tid pr. spørgsmål ikke giver mening.
-- **Ekstra point for hurtigt svar** – 0-3 point, hvis svaret kommer inden for det valgte antal sekunder
-  (standard 10). Pointene gives én gang pr. spiller pr. spørgsmål.
-- **Spændingsmusik** – **standard er «Ur der tikker» de sidste 20 sekunder**. Vælg mellem **12 indbyggede
-  drama- og quizlyde** (dyb spænding, fare på vej, ur der tikker, langsomt ur, hjerteslag, krigstrommer,
-  drama-sting, filmisk whoosh, forkert svar, sejr, fanfare og «tid er gået»), din egen lydfil (maks. 8 MB)
-  eller **Ingen musik**. Lyden spiller de sidste sekunder af nedtællingen (antallet kan ændres), og
-  **🎵/🔇** i spillets bjælke slår den til og fra midt i spillet. Mens der læses op, dæmpes musikken –
-  den fortsætter altså, men man kan høre spørgsmålet. Se [docs/lyd.md](docs/lyd.md) (inkl. kreditering
-  og licenser).
-- **Oplæsning** – som standard læses spørgsmålet op med **den enhed, du spiller på** (telefon, tablet
-  eller tv). I **Home Assistant-appen** findes browserens stemme ikke; vælg derfor telefonens
-  Companion-app under **📱 Læs op på telefonen** – så taler telefonen selv, mens lys-automationen
-  kører videre. Vil du hellere bruge en Home Assistant-højttaler, vælger du en TTS-stemme og en
-  højttaler under «Læs op via en Home Assistant-højttaler i stedet». **🔊** i spillets bjælke læser
-  igen. Se [docs/oplaesning.md](docs/oplaesning.md).
+- **Time per question** – none, 30, 45, 60, 90, 120 seconds or your own time. The countdown is shown at the bottom right with a ring that changes from blue to yellow to red; at zero it beeps and flashes. It is not used in the board, dice and 3D games, where a time per question makes no sense.
+- **Extra points for a fast answer** – 0–3 points if the answer arrives within the chosen number of seconds (default 10). Points are awarded once per player per question.
+- **Tension music** – **the default is “Ticking clock” for the last 20 seconds**. Choose between **12 built-in drama and quiz sounds** (deep tension, danger ahead, ticking clock, slow clock, heartbeat, war drums, drama sting, cinematic whoosh, wrong answer, victory, fanfare and “time is up”), your own sound file (max 8 MB) or **No music**. The sound plays during the last seconds of the countdown (the number can be changed), and **🎵/🔇** in the game bar turns it on and off mid-game. While reading aloud, the music is lowered – it continues, but you can hear the question. See [docs/lyd.md](docs/lyd.md) (including credits and licences).
+- **Read aloud** – by default the question is read aloud on **the device you are playing on** (phone, tablet or TV). In the **Home Assistant app** the browser voice is not available; choose the phone’s Companion app under **📱 Read aloud on the phone** – then the phone speaks while the light automation keeps running. If you prefer a Home Assistant speaker, choose a TTS voice and a speaker under “Read aloud via a Home Assistant speaker instead”. **🔊** in the game bar reads again. See [docs/oplaesning.md](docs/oplaesning.md).
 
-Valgene huskes til næste gang.
+The choices are remembered for next time.
 
-**Lyd og lys på samme tid:** musik, bip og oplæsning afspilles på den enhed, spillet kører på, og
-lyset styres helt separat af `sensor.hyggespil_spil` i Home Assistant. De to kan derfor bruges
-samtidig – automatiseringen hører hverken musikken eller oplæsningen.
+**Sound and light at the same time:** music, beeps and read-aloud play on the device running the game, and the light is controlled separately by `sensor.hyggespil_spil` in Home Assistant. The two can therefore be used at the same time – the automation hears neither the music nor the reading.
 
-### 📱 Android-app
+### 📱 Android app
 
-Der findes også en **Android-app** til selvinstallation: [allanpersson/hyggespil-android](https://github.com/allanpersson/hyggespil-android/releases/latest).
-Den indeholder spillets filer og virker uden Home Assistant; Home Assistant-funktioner (lys, fælles rum, sensor) kræver panelet.
+There is also a **sideload Android app**: [allanpersson/hyggespil-android](https://github.com/allanpersson/hyggespil-android/releases/latest).
+It contains the game files and works without Home Assistant; Home Assistant features (lights, shared rooms, sensor) require the panel.
 
-#### 🧠 Ekspertspørgsmål
+#### 🧠 Expert questions
 
-Hver pulje skal have **mindst 5 spørgsmål på Mensa/Einstein-niveau** til de skarpeste børn og voksne.
-De markeres med `niveau: "ekspert"` (eller `"ekspert"` som femte led i fler-svars-opgaver), så de kan
-vælges og tælles særskilt. `docs/ekspertstatus.json` viser, hvor mange hver pulje har, og hvilke der
-mangler. Nattens `ekspert`-job udfylder hullerne med kildekontrollerede spørgsmål.
+Every pool must have **at least 5 questions at Mensa/Einstein level** for the sharpest children and adults.
+They are marked with `niveau: "ekspert"` (or `"ekspert"` as the fifth item in multiple-choice tasks), so they can be selected and counted separately. `docs/ekspertstatus.json` shows how many each pool has and which are missing. The nightly `ekspert` job fills the gaps with source-checked questions.
 
-#### Spil sammen fra hver telefon
+#### Playing together from separate phones
 
-Én telefon (eller tablet/tv) er **tavlen**, hvor spillet kører. De andre telefoner kan byde ind:
+One phone (or tablet/TV) is the **board** where the game runs. The other phones can join in:
 
-1. Tryk **📱** i spillets hoved → **Nyt rum**. Værten får en firdelt kode, fx `4821`.
-2. De andre åbner Hyggespil på deres egen telefon, trykker **📱 → Deltag**, skriver koden og deres navn.
-3. Deres telefon viser nu en stor **«JEG VED DET!»**-knap. Når nogen trykker, viser tavlen
-   rækkefølgen (1, 2, 3 …) og bipper, så I kan give point til den, der var først.
-4. **Ryd listen** mellem spørgsmålene.
+1. Press **📱** in the game header → **New room**. The host gets a four-part code, e.g. `4821`.
+2. The others open Hygge Games on their own phone, press **📱 → Join**, enter the code and their name.
+3. Their phone now shows a large **“I KNOW IT!”** button. When someone presses it, the board shows the order (1, 2, 3 …) and beeps, so you can award points to the fastest.
+4. **Clear the list** between questions.
 
-Alt går gennem Home Assistants egen forbindelse – ingen ekstern server, ingen konto. Rummet ligger i
-`sensor.hyggespil_spil` som attributterne `rum`, `rum_aktiv` og `rum_buzzere`, så det kan bruges i
-egne automatiseringer. Tjenesten `hyggespil.rum` kan også kaldes manuelt (`opret`, `deltag`, `forlad`,
-`buzz`, `ryd`, `luk`, `start`, `svar`, `naeste`, `afslut`).
+Everything goes through Home Assistant’s own connection – no external server, no account. The room lives in `sensor.hyggespil_spil` as the attributes `rum`, `rum_aktiv` and `rum_buzzere`, so it can be used in your own automations. The `hyggespil.rum` service can also be called manually (`opret`, `deltag`, `forlad`, `buzz`, `ryd`, `luk`, `start`, `svar`, `naeste`, `afslut`).
 
-**Fra hver sin telefon uden Home Assistant:** Tilstanden med fælles spil fra hver sin telefon
-(`rum-online.js`) forbinder telefonerne via den åbne beskedtjeneste **ntfy.sh**. Det sker kun, når
-du selv opretter eller deltager i et rum; indholdet krypteres med rumkoden, så ntfy.sh kun ser
-krypteret tekst, og der sendes kun kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller
-telefonnummer. Uden et rum sendes intet, og almindeligt spil på én skærm virker helt lokalt.
+**From separate phones without Home Assistant:** the shared-room mode (`rum-online.js`) connects the phones through the open **ntfy.sh** message service. This only happens when you create or join a room yourself; the content is encrypted with the room code, so ntfy.sh only sees encrypted text, and only a nickname and a random device ID are sent – no account, email or phone number. Without a room nothing is sent, and ordinary one-screen play is completely local.
 
-**Fælles quiz med egen skærm (beta):** værten vælger en pulje og trykker **Start runde**. Så får alle
-deltagere spørgsmålet på deres egen telefon, og turen går på omgang:
+**Shared quiz with your own screen (beta):** the host chooses a pool and presses **Start round**. Every participant then gets the question on their own phone, and the turn passes around:
 
-- Kun den spiller, hvis tur det er, kan trykke på et svar – de andre ser «Det er X's tur».
-- Det rigtige svar ligger **kun på serveren**, indtil runden afsløres, så ingen kan snyde ved at kigge
-  i sensoren.
-- Pointene står på alles skærme, og værten trykker **Næste spørgsmål**. Hver telefon husker, hvilken
-  spiller den er, så spørgsmål og point altid lander det rigtige sted.
+- Only the player whose turn it is can press an answer – the others see “It is X’s turn”.
+- The correct answer is kept **only on the server** until the round is revealed, so nobody can cheat by looking at the sensor.
+- The points are shown on every screen, and the host presses **Next question**. Each phone remembers which player it is, so questions and points always land in the right place.
 
-#### Sensor og automationer
+#### Sensor and automations
 
-Integrationen opretter **`sensor.hyggespil_spil`** (`klar` / `spiller` / `slut`) med attributterne
-`spil`, `spil_navn`, `spillere`, `sekunder`, `tid`, `urgency` (0 → 1), `puls` (0 → 1), `musik` og
-`opdateret`. Den opdateres cirka én gang i sekundet, mens der spilles, og der sendes også hændelsen
-`hyggespil_spil_status`. Tjenesten `hyggespil.status` kan kaldes manuelt fra Udviklerværktøjer.
+The integration creates **`sensor.hyggespil_spil`** (`klar` / `spiller` / `slut`) with the attributes `spil`, `spil_navn`, `spillere`, `sekunder`, `tid`, `urgency` (0 → 1), `puls` (0 → 1), `musik` and `opdateret`. It updates about once per second while a game is being played, and the event `hyggespil_spil_status` is also sent. The `hyggespil.status` service can be called manually from Developer Tools.
 
-**Blueprint** «Hyggespil – spænding i lyset» får lyset til at pulsere som et hjertebank: både
-hastigheden og forskellen mellem svag og kraftig lysstyrke stiger, jo tættere på udløb man er.
-Importér det under **Indstillinger → Automatiseringer og scener → Blueprints → Importér blueprint**:
+**Blueprint** “Hygge Games – tension in the light” makes the light pulse like a heartbeat: both the speed and the difference between dim and bright light increase as the time runs out. Import it under **Settings → Automations & scenes → Blueprints → Import blueprint**:
 
 ```
 https://github.com/allanpersson/hyggespil/blob/main/blueprints/automation/hyggespil/spaending.yaml
 ```
 
-Eksempel på egen automation (lysstyrke styret af pulsslaget):
+Example of your own automation (brightness controlled by the pulse):
 
 ```yaml
 triggers:
@@ -160,7 +121,7 @@ actions:
       sequence:
         - action: light.turn_on
           target:
-            entity_id: light.stue
+            entity_id: light.living_room
           data:
             brightness_pct: "{{ (15 + 85 * state_attr('sensor.hyggespil_spil','puls') | float(0)) | round(0) }}"
             rgb_color: [255, 60, 90]
@@ -169,165 +130,104 @@ actions:
               {{ (1000 - 800 * state_attr('sensor.hyggespil_spil','urgency') | float(0)) | round(0) }}
 ```
 
-Alle detaljer, attributoversigt og flere eksempler: [docs/spaending.md](docs/spaending.md).
+All details, the attribute list and more examples: [docs/spaending.md](docs/spaending.md).
 
-### Børn og alder
-Skriv alder på spillerne under **👥 Spillere**. Så sker der dette:
+### Children and age
+Enter the players’ ages under **👥 Players**. Then:
 
-- Hvert barn (til og med 14 år) får spørgsmål på sit eget niveau. Spiller en 8-årig mod en 4-årig, får de hver sin runde.
-- Niveauet følger med: 4 rigtige af de seneste 5 svar gør spørgsmålene sværere, højst 1 rigtigt af 5 gør dem lettere.
-- Børn og voksne i samme gruppe skiftes til børnerunder og voksenrunder.
-- Er der en spiller under 18 år, vises 🔞 slet ikke. Voksenspil, der ikke kan tilpasses børn, ligger nederst og er nedtonet.
+- Every child (up to and including 14) gets questions at their own level. If an 8-year-old plays against a 4-year-old, they each get their own round.
+- The level follows along: 4 correct out of the last 5 answers makes the questions harder; at most 1 correct out of 5 makes them easier.
+- Children and adults in the same group alternate between children’s rounds and adult rounds.
+- If there is a player under 18, 🔞 is not shown at all. Adult games that cannot be adapted for children are placed at the bottom and dimmed.
 
-### 🔞-sektionen
-Sektionen er skjult, til man låser den op med **en kode, man selv vælger** (4–8 cifre) første gang på hver enhed.
-Der findes ingen fælles kode. Koden gemmes ikke i klartekst – kun som en kontrolsum i browseren på enheden – og kan nulstilles dér.
+### 🔞 section
+The section is hidden until you unlock it with **a code you choose yourself** (4–8 digits) the first time on each device.
+There is no shared code. The code is not stored in plain text – only as a checksum in the browser on the device – and can be reset there.
 
-Bemærk: koden skjuler sektionen i spillet, men teksterne ligger i spillets filer ligesom alt andet indhold. Se [SECURITY.md](SECURITY.md).
+Note: the code hides the section in the game, but the texts are in the game files like all other content. See [SECURITY.md](SECURITY.md).
 
 ## Installation
 
-Kræver Home Assistant 2024.12 eller nyere.
+Requires Home Assistant 2024.12 or newer.
 
-1. Åbn **Marketplace** (i ældre versioner: **HACS**) og tilføj dette repository som brugerdefineret repository:
+1. Open **Marketplace** (in older versions: **HACS**) and add this repository as a custom repository:
    `https://github.com/allanpersson/hyggespil` – type **Integration**.
-2. Find **Hyggespil** og hent den nyeste version (`0.2.3` eller senere). Der er ingen prereleases –
-   Marketplace viser den nyeste almindelige udgivelse.
-3. Genstart Home Assistant.
-4. Gå til **Indstillinger → Enheder og tjenester → Tilføj integration**, og vælg **Hyggespil**.
+2. Find **Hygge Games** and download the latest version (`0.2.3` or later). There are no prereleases – Marketplace shows the latest regular release.
+3. Restart Home Assistant.
+4. Go to **Settings → Devices & services → Add integration** and choose **Hygge Games**.
 
-Herefter ligger **Hyggespil** i sidebjælken, og sensoren `sensor.hyggespil_spil` dukker op.
+**Hygge Games** then appears in the sidebar, and the `sensor.hyggespil_spil` sensor shows up.
 
-Ny version? Den udgives automatisk, når spillets indhold eller kode ændrer sig (dagligt om morgenen),
-som en almindelig `x.x.x`-udgivelse med den zip-fil, Marketplace bruger. Du henter den samme vej igen.
+New version? It is published automatically when the game content or code changes (daily in the morning), as a regular `x.x.x` release with the zip file Marketplace uses. You download it the same way again.
 
-Fejler downloaden hos dig (fx "no usable manifest.json"), så følg [installationsguiden for fejlfinding](docs/installation-fejl.md).
+If the download fails for you (e.g. “no usable manifest.json”), follow the [installation troubleshooting guide](docs/installation-fejl.md).
 
-**Uden Marketplace/HACS:** hent `hyggespil.zip` fra den [nyeste udgivelse](https://github.com/allanpersson/hyggespil/releases/latest),
-pak den ud i `config/custom_components/hyggespil/` (så `manifest.json` ligger direkte i mappen), genstart,
-og tilføj integrationen som i trin 4.
+**Without Marketplace/HACS:** download `hyggespil.zip` from the [latest release](https://github.com/allanpersson/hyggespil/releases/latest), unpack it into `config/custom_components/hyggespil/` (so `manifest.json` is directly in that folder), restart, and add the integration as in step 4.
 
-Vil du have spillet på et dashboard, kan du bruge et websidekort med adressen `/hyggespil_files/hs.html`.
+If you want the game on a dashboard, you can use a webpage card with the address `/hyggespil_files/hs.html`.
 
-## Første gang du åbner spillet
+## First time you open the game
 
-Et velkomstvindue beder dig om at vælge din egen 🔞-kode (4–8 cifre) og viser to forudoprettede spillere
-(Spiller 1 og Spiller 2) i gruppen Standard. Du kan ændre navne, aldre og antal med det samme. Intet fra
-udviklerens eget spil – ingen navne, point, svarede spørgsmål eller gemte spil – følger med installationen.
+A welcome window asks you to choose your own 🔞 code (4–8 digits) and shows two pre-created players (Player 1 and Player 2) in the Standard group. You can change names, ages and the number of players right away. Nothing from the developer’s own game – no names, points, answered questions or saved games – is included in the installation.
 
-## Privatliv
+## Privacy
 
-- Spillernavne, aldre, point, grupper og egne spørgsmål gemmes kun i browseren på den enhed, I spiller på. Der er ingen konto og ingen server ud over din egen Home Assistant.
-- Spændingsmusik gemmes også kun på enheden (i browserens IndexedDB) og uploades ikke.
-- Spillets tilstand (spil, sekunder, puls) sendes kun til din egen Home Assistant via tjenesten `hyggespil.status` – aldrig ud af huset.
-- **Undtagelsen er fælles spil fra hver sin telefon:** Når du selv opretter eller deltager i et online-rum (fx fra Android-appen), går små beskeder gennem den åbne beskedtjeneste **ntfy.sh**. Indholdet krypteres med rumkoden, så ntfy.sh kun ser krypteret tekst, og der sendes kun kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller telefonnummer. Uden et rum sendes intet.
-- Under almindeligt spil henter spillet intet fra internettet: ingen skrifttyper, statistik eller reklamer.
-- Spillets filer ligger på `/hyggespil_files/` i din Home Assistant og kan – ligesom filer i `/local/` – læses uden login af dem, der kan nå din Home Assistant. Filerne indeholder kun selve spillet, ingen oplysninger om jer.
+- Player names, ages, points, groups and your own questions are stored only in the browser on the device you play on. There is no account and no server other than your own Home Assistant.
+- Tension music is also stored only on the device (in the browser’s IndexedDB) and is not uploaded.
+- The game state (game, seconds, pulse) is sent only to your own Home Assistant through the `hyggespil.status` service – never outside your home.
+- **The exception is shared play from separate phones:** when you create or join an online room yourself (e.g. from the Android app), small messages go through the open **ntfy.sh** message service. The content is encrypted with the room code, so ntfy.sh only sees encrypted text, and only a nickname and a random device ID are sent – no account, email or phone number. Without a room nothing is sent.
+- During ordinary play the game fetches nothing from the internet: no fonts, statistics or ads.
+- The game files are under `/hyggespil_files/` in your Home Assistant and, like files in `/local/`, can be read without login by anyone who can reach your Home Assistant. The files contain only the game itself, no information about you.
 
-Mere i [SECURITY.md](SECURITY.md).
+More in [SECURITY.md](SECURITY.md).
 
 ## Feedback
 
-Hvert spil har en **💬-knap**. Skriv, hvad der er galt eller kunne blive bedre, og tryk **Åbn sag på GitHub**: så åbnes en færdigudfyldt sag i dette repository, som du selv sender (kræver en GitHub-konto). Du kan også kopiere teksten.
+Every game has a **💬** button. Describe what is wrong or could be better, and press **Open issue on GitHub**: a pre-filled issue opens in this repository that you send yourself (requires a GitHub account). You can also copy the text.
 
-Spillet sender aldrig noget af sig selv. Sagen indeholder din tekst, spillets navn og – hvis du lader fluebenet stå – version, browser og antal spillere. Aldrig navne, aldre eller point.
+The game never sends anything by itself. The issue contains your text, the game name and – if you leave the checkbox ticked – the version, browser and number of players. Never names, ages or points.
 
-## Kilder og fakta
+## Sources and facts
 
-Faktaspørgsmål (tal, rekorder, geografi, sprog, love og færdselsregler) er kontrolleret mod skriftlige kilder: mindst to uafhængige kilder pr. punkt, og for love selve lovteksten. Fejl kan stadig forekomme, og love ændres. Mener du, et svar er forkert, så brug 💬 i spillet og skriv gerne kilden.
+Factual questions (numbers, records, geography, languages, laws and traffic rules) are checked against written sources: at least two independent sources per item, and for laws the legal text itself. Mistakes can still occur, and laws change. If you believe an answer is wrong, use 💬 in the game and include the source if you can.
 
-Kvaliteten holdes også under lup automatisk: `tools/kvalitet.js` gennemgår puljerne for tomme tekster, dubletter, svar der står i spørgsmålet, skæve citationstegn, HTML-rester og tal uden for rimelige grænser — og kan med `--sprog` køre teksten gennem LanguageTool for stave- og grammatikfejl. Rapporten ligger i [docs/kvalitetsrapport.md](docs/kvalitetsrapport.md), og CI laver en ny ved hver ændring.
+Quality is also monitored automatically: `tools/kvalitet.js` reviews the pools for empty texts, duplicates, answers that appear in the question, curly quotation marks, HTML remnants and numbers outside reasonable limits – and with `--sprog` it can run the text through LanguageTool for spelling and grammar errors. The report is in [docs/kvalitetsrapport.md](docs/kvalitetsrapport.md), and CI creates a new one on every change.
 
-## Kendte begrænsninger
+## Known limitations
 
-- Afprøvet i Chromium på pc. Telefon, tablet og Home Assistant-appen er ikke gennemtestet.
-- Den automatiske sværhedsgrad gælder kun børn; voksenspørgsmålene har ingen sværhedsgrader.
-- Der er færrest børnespørgsmål til 3–5 år og 11–13 år.
-- Alle spiller på samme skærm; der er ingen synkronisering mellem enheder.
-- Spillet findes kun på dansk.
-- Sensoren og blueprintet er testet som kode og YAML, men ikke i en kørende Home Assistant endnu.
-  Musikafspilning kræver, at browseren har fået et klik (det gør «Start spil»).
-- Oplæsning bruger de stemmer, enheden har. Mangler der en dansk stemme, bliver udtalen derefter.
+- Tested in Chromium on a PC. Phone, tablet and the Home Assistant app are not fully tested.
+- The automatic difficulty only applies to children; adult questions have no difficulty levels.
+- There are fewest children’s questions for ages 3–5 and 11–13.
+- Ordinary play happens on one screen; shared rooms can synchronise between phones.
+- The interface is available in Danish and English. 13 games have English content; the rest are Danish-only.
+- The sensor and the blueprint are tested as code and YAML, but not yet in a running Home Assistant.
+  Music playback requires the browser to have received a click (which “Start game” does).
+- Read-aloud uses the voices the device has. If a Danish voice is missing, the pronunciation follows.
 
-## ☕ Støt projektet
+## ☕ Support the project
 
-Hyggespil er gratis og uden reklamer. Er det blevet en fast del af jeres spilleaftener, kan du give
-en kop kaffe:
+Hygge Games is free and without ads. If it has become a regular part of your game nights, you can buy a coffee:
 
 <p><a href="https://buymeacoffee.com/i8B3Mn5"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217"></a></p>
 
-## Nyheder
+## News
 
-<!-- nyheder:start -->
-### 0.2.169 – 2026-12-14
+See [CHANGELOG.md](CHANGELOG.md) for the full, always-current changelog (in Danish) and the [releases page](https://github.com/allanpersson/hyggespil/releases) for every release.
 
-**Tilføjet**
-- **146 nye spørgsmål og kort** fordelt på: film10 (23), julesange (23), disney (20), ftl_cykel (20), rather_en (10), never_en (10), cifcaes (10), Dansk reality (10), musma (10), harry (10).
-- Nye spørgsmål: 146
+## Question pools as plain JavaScript
 
-### 0.2.168 – 2026-12-14
+Questions, answers and explanations are stored as **plain, readable JavaScript** in the repository (`www/*.js`) and loaded as ordinary scripts – without encryption, obfuscation or `eval`. This is deliberate: everything installed by Marketplace/HACS must be readable directly in the repository.
 
-**Tilføjet**
-- **2 nye spørgsmål og kort** fordelt på: zip (2).
-- Nye spørgsmål: 2
+Sources and explanations can still be read in [`docs/`](docs/) – for example [sources for the football quizzes](docs/kilder-fodbold.md) and [sources for Greek/disease](docs/kilder-graeker-sygdom.md).
 
-### 0.2.167 – 2026-12-13
+## Development
 
-**Tilføjet**
-- **3 nye spørgsmål og kort** fordelt på: zip (3).
-- Nye spørgsmål: 3
+### Releases and changelog
 
-### 0.2.166 – 2026-12-12
+Releases are made by CI when the game files change. To get the right notes **into the release itself** (instead of afterwards), write them in [`docs/udgivelsesnoter.md`](docs/udgivelsesnoter.md) before pushing the change. CI uses them as a section in `CHANGELOG.md`, in the Danish README and as the release note on GitHub, then clears the file. If the file is empty, the commit messages are used.
 
-**Rettet**
-- **Ordjagt er strammet op.** Tilfældige korte bogstavrækker som PI, EG, BH, AL, NE og PO giver ikke længere point, og personnavne og forkortelser er også sorteret fra. Ekstraord skal nu som hovedregel være på mindst 4 bogstaver. Få rigtige korte indholdsord tæller stadig – fx BY, LE, SE, ØL, ÅL og ABE – og de skjulte ord i gitteret tæller som før.
-- Stram Ordjagt op
+### Home Assistant compatibility
 
-### 0.2.165 – 2026-12-12
+A daily GitHub Action tests the integration against the **minimum supported Home Assistant version**, the **latest stable release** and the **latest beta**, and runs **hassfest** against Home Assistant’s development branch plus the **HACS** validation. This catches upcoming breaking changes and changes to integration best practices before they reach users. Relevant breaking-change lines from the latest Home Assistant releases are summarised in the workflow run.
 
-**Tilføjet**
-- **2 nye spørgsmål og kort** fordelt på: zip (2).
-- Nye spørgsmål: 2
-
-### 0.2.164 – 2026-12-11
-
-- Spørgsmålspuljerne ligger nu som ren, læsbar JavaScript i spillets filer i stedet for krypterede blobs. Ingen `eval`-indlæser og ingen hemmelige nøgler i browseren; indholdet er det samme som før.
-- Udgivelsen indeholder ikke længere backup-filerne `ex_daily.js.bak2` og `ledger.json.bak2`.
-- README og PRIVACY.md nævner nu ntfy.sh til den valgfrie tilstand med fælles spil fra hver sin telefon (krypteret med rumkoden).
-- Puljer som ren JavaScript uden kryptering og eval
-
-### 0.2.163 – 2026-12-11
-
-**Tilføjet**
-- **1 nye spørgsmål og kort** fordelt på: zip (1).
-- Nye spørgsmål: 1
-
-### 0.2.162 – 2026-12-10
-
-**Tilføjet**
-- **3 nye spørgsmål og kort** fordelt på: zip (3).
-- Nye spørgsmål: 3
-
-Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
-<!-- nyheder:end -->
-
-## Spørgsmålspuljer som ren JavaScript
-
-Spørgsmål, svar og forklaringer ligger som **ren, læsbar JavaScript** i repositoryet (`www/*.js`) og
-indlæses som almindelige scripts – uden kryptering, obfuskering eller `eval`. Det er bevidst:
-alt, der installeres af Marketplace/HACS, skal kunne læses direkte i repositoryet.
-
-Kilder og forklaringer kan stadig læses i [`docs/`](docs/) — fx
-[kilder til fodboldquizzerne](docs/kilder-fodbold.md) og
-[kilder til græker/sygdom](docs/kilder-graeker-sygdom.md).
-
-## Udvikling
-
-### Udgivelser og ændringslog
-
-Udgivelser laves af CI, når spillets filer ændrer sig. For at få de rigtige noter med **i selve
-udgivelsen** (i stedet for bagefter) skrives de i [`docs/udgivelsesnoter.md`](docs/udgivelsesnoter.md),
-inden ændringen pushes. CI bruger dem som afsnit i `CHANGELOG.md`, i README og som udgivelsesnote på
-GitHub og tømmer derefter filen. Er filen tom, bruges commit-beskederne.
-
-Se [CONTRIBUTING.md](CONTRIBUTING.md). Tredjepartsindhold: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Third-party content: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

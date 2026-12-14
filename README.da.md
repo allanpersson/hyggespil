@@ -19,7 +19,7 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 30.351 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 30.362 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -331,5 +331,9 @@ Udgivelser laves af CI, når spillets filer ændrer sig. For at få de rigtige n
 udgivelsen** (i stedet for bagefter) skrives de i [`docs/udgivelsesnoter.md`](docs/udgivelsesnoter.md),
 inden ændringen pushes. CI bruger dem som afsnit i `CHANGELOG.md`, i README og som udgivelsesnote på
 GitHub og tømmer derefter filen. Er filen tom, bruges commit-beskederne.
+
+### Home Assistant-kompatibilitet
+
+En daglig GitHub Action tester integrationen mod den **mindst understøttede Home Assistant-version**, den **nyeste stabile udgivelse** og den **nyeste beta**. Den kører også **hassfest** mod Home Assistants udviklingsbranch og **HACS-valideringen**, så kommende breaking changes og ændringer i best practices bliver fanget, før de rammer brugerne. Relevante breaking-change-linjer fra de nyeste Home Assistant-udgivelser opsummeres i workflow-kørslen.
 
 Se [CONTRIBUTING.md](CONTRIBUTING.md). Tredjepartsindhold: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

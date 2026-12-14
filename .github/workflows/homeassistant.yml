@@ -1,0 +1,130 @@
+name: Home Assistant-kompatibilitet
+
+# Dagligt: test integrationen mod den nyeste stabile Home Assistant, den
+# kommende beta og den mindste version, vi lover i hacs.json. hassfest kører
+# mod Home Assistants udviklingsbranch og fanger kommende krav og best
+# practices; HACS-actionen kontrollerer HACS-reglerne. Til sidst opsummeres
+# de nyeste HA-udgivelsers relevante breaking changes i joboversigten.
+
+on:
+  schedule:
+    - cron: "30 3 * * *"        # hver dag kl. 03:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ha-kompatibilitet
+  cancel-in-progress: true
+
+jobs:
+  hassfest:
+    name: hassfest (kommende HA)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: HACS best practices
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  versioner:
+    name: HA ${{ matrix.kanal }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kanal: minimum
+            krav: "2024.12.0"
+            python: "3.12"
+          - kanal: stabil
+            krav: "stable"
+            python: "3.13"
+          - kanal: beta
+            krav: "beta"
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Find HA-version
+        id: ha
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re, urllib.request
+          krav = "${{ matrix.krav }}"
+          if krav not in ("stable", "beta"):
+              print("version=" + krav)
+              raise SystemExit
+          data = json.load(urllib.request.urlopen("https://pypi.org/pypi/homeassistant/json"))
+          def beta_nøgle(v):
+              m = re.match(r"(\d+)\.(\d+)\.(\d+)b(\d+)$", v)
+              return (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))) if m else None
+          if krav == "stable":
+              version = data["info"]["version"]
+          else:
+              betaer = [v for v in data["releases"] if beta_nøgle(v)]
+              version = max(betaer, key=beta_nøgle) if betaer else data["info"]["version"]
+          print("version=" + version)
+          PY
+      - name: Installer Home Assistant
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "homeassistant==${{ steps.ha.outputs.version }}"
+      - name: Importér integrationen
+        run: |
+          python - <<'PY'
+          import importlib, sys
+          sys.path.insert(0, ".")
+          for modul in (
+              "custom_components.hyggespil",
+              "custom_components.hyggespil.config_flow",
+              "custom_components.hyggespil.sensor",
+          ):
+              importlib.import_module(modul)
+              print("OK", modul)
+          PY
+      - name: Kompiler integrationen
+        run: python -m compileall -q custom_components/hyggespil
+
+  noter:
+    name: Breaking changes i HA
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Læs de nyeste HA-udgivelser
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/home-assistant/core/releases?per_page=10" > /tmp/ha-releases.json
+          python - <<'PY'
+          import json, os, re
+          data = json.load(open("/tmp/ha-releases.json"))
+          mønster = re.compile(
+              r"(breaking|deprecat|remov|migration|rename).{0,160}"
+              r"(frontend|panel|static path|websocket|config flow|manifest|custom component|integration|service)",
+              re.I,
+          )
+          linjer = []
+          for release in data[:6]:
+              for linje in (release.get("body") or "").splitlines():
+                  if mønster.search(linje):
+                      linjer.append(f"- {release.get('tag_name')}: {linje.strip()}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("## Home Assistant-udgivelser – relevante ændringer\n\n")
+              if linjer:
+                  f.write("\n".join(linjer[:60]) + "\n")
+              else:
+                  f.write("Ingen relevante breaking-change-linjer i de seneste udgivelser.\n")
+          print("\n".join(linjer[:30]) or "Ingen relevante linjer fundet.")
+          PY
