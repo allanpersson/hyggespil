@@ -11,15 +11,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.170<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.171<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.046<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.050<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 30.362 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 30.568 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -261,6 +261,14 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.171 – 2026-12-14
+
+**Tilføjet**
+- **206 nye spørgsmål og kort** fordelt på: Skøre rekorder (20), film80 (19), Hvad skete først? (10), riddle_en (10), Hvem i familien? (10), provw (10), ordkaede (10), langst (10), staveling (10), Græker eller sygdom (10), Dansk fodbold (10), mus80 (10), musdk (10), serier (10), julequiz (10), cult (10), film90 (9), film00 (9), gamingquiz (9).
+- Nye spørgsmål: 206
+- Noter til HA-workflow
+- Ret HA-workflow til Python 3.14
+
 ### 0.2.170 – 2026-12-14
 
 **Rettet**
@@ -307,12 +315,6 @@ en kop kaffe:
 - Udgivelsen indeholder ikke længere backup-filerne `ex_daily.js.bak2` og `ledger.json.bak2`.
 - README og PRIVACY.md nævner nu ntfy.sh til den valgfrie tilstand med fælles spil fra hver sin telefon (krypteret med rumkoden).
 - Puljer som ren JavaScript uden kryptering og eval
-
-### 0.2.163 – 2026-12-11
-
-**Tilføjet**
-- **1 nye spørgsmål og kort** fordelt på: zip (1).
-- Nye spørgsmål: 1
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
