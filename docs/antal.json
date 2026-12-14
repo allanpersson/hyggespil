@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 30090,
+ "spoergsmaal": 30236,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -29,8 +29,8 @@
   "taboo_en": 135,
   "tl_en": 1,
   "deep_en": 138,
-  "rather_en": 129,
-  "never_en": 129,
+  "rather_en": 139,
+  "never_en": 139,
   "likely_en": 131,
   "wheel": 400,
   "sqdal": 142,
@@ -59,7 +59,7 @@
   "cifbrl": 138,
   "cifcol": 131,
   "cifmors": 136,
-  "cifcaes": 129,
+  "cifcaes": 139,
   "cifspjl": 131,
   "cifked": 136,
   "ordlav": 146,
@@ -82,7 +82,7 @@
   "grsyg": 133,
   "fb_int": 138,
   "fb_dk": 134,
-  "reality": 129,
+  "reality": 139,
   "mus60": 138,
   "mus70": 131,
   "mus80": 134,
@@ -92,20 +92,20 @@
   "musdk": 134,
   "mgp": 144,
   "bmgp": 144,
-  "musma": 129,
+  "musma": 139,
   "film80": 132,
   "film90": 134,
   "film00": 133,
-  "film10": 128,
+  "film10": 151,
   "filmdk": 147,
-  "harry": 128,
+  "harry": 138,
   "kpop": 5,
   "serier": 133,
-  "disney": 128,
+  "disney": 148,
   "roller": 135,
   "julequiz": 132,
   "julekalender": 152,
-  "julesange": 129,
+  "julesange": 152,
   "julefilm": 135,
   "julesjov": 137,
   "gamingquiz": 131,
@@ -113,7 +113,7 @@
   "spilnavn": 137,
   "gaminghistorie": 142,
   "gamingleg": 137,
-  "ftl_cykel": 128,
+  "ftl_cykel": 148,
   "ftl_bil": 145,
   "cult": 131,
   "ftl_fod": 146,
@@ -136,11 +136,11 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 28749
+   "spoergsmaal": 28875
   },
   "en": {
    "puljer": 11,
-   "spoergsmaal": 1341
+   "spoergsmaal": 1361
   }
  },
  "spilNavne": {

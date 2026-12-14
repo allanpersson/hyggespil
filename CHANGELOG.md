@@ -3,6 +3,12 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.169 – 2026-12-14
+
+### Tilføjet
+- **146 nye spørgsmål og kort** fordelt på: film10 (23), julesange (23), disney (20), ftl_cykel (20), rather_en (10), never_en (10), cifcaes (10), Dansk reality (10), musma (10), harry (10).
+- Nye spørgsmål: 146
+
 ## 0.2.168 – 2026-12-14
 
 ### Tilføjet
