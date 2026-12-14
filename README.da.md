@@ -11,9 +11,9 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.169<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.170<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.045<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.046<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
@@ -261,6 +261,16 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.170 – 2026-12-14
+
+**Rettet**
+- **Spørgsmålspuljerne er igen ren, læsbar JavaScript.** Alle 35 puljefiler ligger nu som almindelige scripts i `www/` – uden `hs-krypto.js`, uden `eval` og uden `.bak2`-filer. Det var et krav fra HACS, og et nyt CI-tjek fejler, hvis kryptering eller `eval` dukker op igen. Natjobbet skriver også direkte i den læsbare fil, så næste kørsel ikke ruller det tilbage.
+- **Sikkerhed i fælles rum.** Alle værdier, der kommer fra rumtjenesten eller ntfy.sh – spillernavne, point, svarmuligheder, private kort og rumkoder – bliver nu escapet, før de vises. Det lukker en mulig HTML-/script-injektion i Home Assistants eget domæne.
+- **README findes nu på engelsk som hovedside** med en dansk udgave i `README.da.md`. Begge opdateres automatisk med version, tællinger og downloadtal; den danske udgave har fortsat hele nyhedslisten.
+- **Daglig Home Assistant-kompatibilitet.** En ny GitHub Action tester hver dag integrationen mod mindstekravet, nyeste stabile Home Assistant og nyeste beta, kører hassfest mod udviklingsbranchen og HACS-valideringen og opsummerer relevante breaking changes fra de nyeste HA-udgivelser.
+- Rene puljer, sikker rumvisning og engelsk README
+- Nye spørgsmål: 115
+
 ### 0.2.169 – 2026-12-14
 
 **Tilføjet**
@@ -303,12 +313,6 @@ en kop kaffe:
 **Tilføjet**
 - **1 nye spørgsmål og kort** fordelt på: zip (1).
 - Nye spørgsmål: 1
-
-### 0.2.162 – 2026-12-10
-
-**Tilføjet**
-- **3 nye spørgsmål og kort** fordelt på: zip (3).
-- Nye spørgsmål: 3
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->

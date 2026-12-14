@@ -1,6 +1,6 @@
 {
  "spil": 99,
- "spoergsmaal": 30236,
+ "spoergsmaal": 30362,
  "puljer": {
   "num": 217,
   "tf": 198,
@@ -24,14 +24,14 @@
   "tf_en": 138,
   "odd_en": 145,
   "riddle_en": 133,
-  "num_en": 131,
-  "who_en": 131,
+  "num_en": 150,
+  "who_en": 141,
   "taboo_en": 135,
   "tl_en": 1,
   "deep_en": 138,
   "rather_en": 139,
   "never_en": 139,
-  "likely_en": 131,
+  "likely_en": 141,
   "wheel": 400,
   "sqdal": 142,
   "sqdil": 138,
@@ -52,19 +52,19 @@
   "klik": 227,
   "prov": 138,
   "provw": 132,
-  "dx": 131,
+  "dx": 150,
   "sm": 143,
   "cifsym": 135,
   "cifvine": 137,
   "cifbrl": 138,
-  "cifcol": 131,
+  "cifcol": 141,
   "cifmors": 136,
   "cifcaes": 139,
-  "cifspjl": 131,
+  "cifspjl": 139,
   "cifked": 136,
   "ordlav": 146,
   "ordkaede": 133,
-  "ordtrappe": 131,
+  "ordtrappe": 141,
   "ordsplit": 135,
   "omvendt": 136,
   "rim": 135,
@@ -84,9 +84,9 @@
   "fb_dk": 134,
   "reality": 139,
   "mus60": 138,
-  "mus70": 131,
+  "mus70": 151,
   "mus80": 134,
-  "mus90": 131,
+  "mus90": 151,
   "mus00": 138,
   "mus10": 144,
   "musdk": 134,
@@ -136,11 +136,11 @@
  "sprog": {
   "da": {
    "puljer": 119,
-   "spoergsmaal": 28875
+   "spoergsmaal": 28962
   },
   "en": {
    "puljer": 11,
-   "spoergsmaal": 1361
+   "spoergsmaal": 1400
   }
  },
  "spilNavne": {
