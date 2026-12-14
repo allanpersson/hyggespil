@@ -47,10 +47,10 @@ jobs:
             python: "3.12"
           - kanal: stabil
             krav: "stable"
-            python: "3.13"
+            python: "3.14"
           - kanal: beta
             krav: "beta"
-            python: "3.13"
+            python: "3.14"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
