@@ -11,15 +11,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.171<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.172<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.050<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.052<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 30.568 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 30.767 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|
@@ -261,6 +261,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.172 – 2026-12-15
+
+**Tilføjet**
+- **199 nye spørgsmål og kort** fordelt på: ftl_andre (20), riddle (10), tf_en (10), taboo_en (10), deep_en (10), Dystre valg (10), Ordsprog (10), cifsym (10), cifvine (10), cifmors (10), cifked (10), ordsplit (10), omvendt (10), rim (10), roller (10), julesjov (10), spilnavn (10), gamingleg (10), julefilm (9).
+- Nye spørgsmål: 199
+
 ### 0.2.171 – 2026-12-14
 
 **Tilføjet**
@@ -308,13 +314,6 @@ en kop kaffe:
 **Tilføjet**
 - **2 nye spørgsmål og kort** fordelt på: zip (2).
 - Nye spørgsmål: 2
-
-### 0.2.164 – 2026-12-11
-
-- Spørgsmålspuljerne ligger nu som ren, læsbar JavaScript i spillets filer i stedet for krypterede blobs. Ingen `eval`-indlæser og ingen hemmelige nøgler i browseren; indholdet er det samme som før.
-- Udgivelsen indeholder ikke længere backup-filerne `ex_daily.js.bak2` og `ledger.json.bak2`.
-- README og PRIVACY.md nævner nu ntfy.sh til den valgfrie tilstand med fælles spil fra hver sin telefon (krypteret med rumkoden).
-- Puljer som ren JavaScript uden kryptering og eval
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
