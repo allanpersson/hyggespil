@@ -44,4 +44,10 @@ Prøv også ændringen i browseren med både voksne, børn og en blandet gruppe.
 - Voksenindhold hører kun hjemme i 🔞-puljerne (`xr`, `xs`, `xh`, `xq`, `xn`).
 - Ingen personlige oplysninger om rigtige mennesker.
 
+## Udgivelser
+
+Kritiske ændringer (integrationskode i `*.py`, sikkerhedsrettelser eller commits markeret `[kritisk]`) udgives straks.
+
+Puljeudvidelser og andre ikke-kritiske ændringer samles og udgives højst én gang om ugen (mindst 7 dage mellem udgivelser). Skriv `[kritisk]` i commit-titlen, hvis en ændring skal ud med det samme.
+
 Bidrag udgives under MIT-licensen.

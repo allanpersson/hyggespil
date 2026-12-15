@@ -1,0 +1,48 @@
+name: Brugerfeedback
+
+# Dagligt overblik over åbne issues og PR'er. Workflowet fejler, så længe der
+# er åbne punkter, så brugerfeedback ikke bliver liggende uden svar.
+
+on:
+  schedule:
+    - cron: "15 8 * * *"        # hver dag kl. 08:15 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: brugerfeedback
+  cancel-in-progress: true
+
+jobs:
+  feedback:
+    name: Åbne issues og PR'er
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Saml brugerfeedback
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title,createdAt,author > /tmp/issues.json
+          gh pr list -R "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title,createdAt,author > /tmp/prs.json
+          python - <<'PY'
+          import json, os, sys
+          issues = json.load(open("/tmp/issues.json"))
+          prs = json.load(open("/tmp/prs.json"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("## Åbne brugerhenvendelser\n\n")
+              if not issues and not prs:
+                  f.write("Ingen åbne issues eller PR'er.\n")
+              for i in issues:
+                  f.write(f"- Issue #{i['number']}: {i['title']} (åbnet {i['createdAt'][:10]} af {i['author']['login']})\n")
+              for p in prs:
+                  f.write(f"- PR #{p['number']}: {p['title']} (åbnet {p['createdAt'][:10]} af {p['author']['login']})\n")
+          if issues or prs:
+              print(f"{len(issues)} åbne issue(s) og {len(prs)} åbne PR'er – følg op og luk dem.")
+              sys.exit(1)
+          print("Ingen åbne issues eller PR'er.")
+          PY

@@ -46,6 +46,9 @@ jobs:
       - name: Systemtest (indstillinger, aldersport, Play)
         run: node tests/system.mjs
 
+      - name: Tastaturtest (quiz-board)
+        run: node tests/tastatur.mjs
+
       - name: Spiltest
         env:
           HS_URL: http://127.0.0.1:8899/hs.html

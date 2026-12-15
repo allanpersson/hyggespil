@@ -9,7 +9,7 @@ The game runs locally inside your Home Assistant and needs no account or cloud. 
 
 **Hygge Games** is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.
 
-**Developer:** Allan Persson · **License:** MIT <!-- version:start -->· **Version:** 0.2.174<!-- version:end -->
+**Developer:** Allan Persson · **License:** MIT <!-- version:start -->· **Version:** 0.2.173<!-- version:end -->
 
 **Downloaded from GitHub:** <!-- downloads:start -->1,057<!-- downloads:end --> times
 
@@ -225,6 +225,8 @@ Sources and explanations can still be read in [`docs/`](docs/) – for example [
 ### Releases and changelog
 
 Releases are made by CI when the game files change. To get the right notes **into the release itself** (instead of afterwards), write them in [`docs/udgivelsesnoter.md`](docs/udgivelsesnoter.md) before pushing the change. CI uses them as a section in `CHANGELOG.md`, in the Danish README and as the release note on GitHub, then clears the file. If the file is empty, the commit messages are used.
+
+**Release cadence:** critical changes (Python integration code, security fixes or commits marked `[kritisk]`/`[critical]`) are released immediately. Pool expansions and other non-critical changes are batched and released at most **once a week** – at least seven days between releases.
 
 ### Home Assistant compatibility
 

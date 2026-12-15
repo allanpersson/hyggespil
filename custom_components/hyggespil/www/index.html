@@ -64,6 +64,7 @@ body.igang header{display:none}
 .pool{min-height:64px;margin-top:6px}
 .chip{padding:9px 16px;border-radius:30px;font-weight:700;background:var(--c);color:#111;cursor:grab;touch-action:none;user-select:none;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .15s}
 .chip.sel{outline:3px solid #fff;transform:scale(1.1)}.chip.lift{opacity:.3}
+.chip[tabindex]:focus-visible,.zone[tabindex]:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
 .chip.ghost{position:fixed;transform:translate(-50%,-50%) scale(1.15) rotate(-4deg);pointer-events:none;z-index:99;cursor:grabbing}
 .chip.aw{cursor:pointer}.chip.aw:hover{transform:scale(1.08)}
 .hint{color:var(--mut);font-size:13px;text-align:center}
@@ -318,17 +319,37 @@ function next(){
  render();
 }
 
-function chipH(i){return `<div class="chip ${g.sel===i?'sel':''}" data-p="${i}" style="--c:${players[i].c}">${esc(players[i].n)}</div>`}
+function chipH(i,statisk){
+ const valgt=g.sel===i;
+ return `<div class="chip ${valgt?'sel':''}" data-p="${i}" ${statisk?'':'tabindex="0" role="button" aria-pressed="'+(valgt?'true':'false')+'"'} style="--c:${players[i].c}">${esc(players[i].n)}</div>`;
+}
 function boardHTML(b){
- const ch=z=>b.judges.filter(i=>(g.assign[i]||'pool')===z).map(chipH).join('');
- return `<div class="zones">${b.zones.map(z=>`<div class="zone ${b.reveal&&b.correct===z.id?'right':''} ${b.reveal&&b.correct&&b.correct!==z.id?'dim':''}" data-z="${z.id}" style="--zc:${z.c}"><div class="zl"><span>${z.e}</span>${z.l}</div><div class="zc">${ch(z.id)}</div></div>`).join('')}</div>
- <div class="zone pool" data-z="pool"><div class="zc">${ch('pool')}</div></div>
- ${b.reveal?'':'<p class="hint">Træk dit navn hen på dit svar (eller tryk på navnet og så på svaret)</p>'}`;
+ const ch=(z,statisk)=>b.judges.filter(i=>(g.assign[i]||'pool')===z).map(i=>chipH(i,statisk)).join('');
+ const poolNavn=window.HSLANG==='en'?'Unassigned':'Ikke placeret';
+ const hjælp=window.HSLANG==='en'
+  ?'Drag your name onto your answer (or press the name and then the answer). With the keyboard: Tab to the name, press Enter, Tab to the answer, press Enter.'
+  :'Træk dit navn hen på dit svar (eller tryk på navnet og så på svaret). Med tastatur: Tab til navnet, tryk Enter, Tab til svaret, tryk Enter.';
+ return `<div class="zones">${b.zones.map(z=>`<div class="zone ${b.reveal&&b.correct===z.id?'right':''} ${b.reveal&&b.correct&&b.correct!==z.id?'dim':''}" data-z="${z.id}" role="button" tabindex="0" aria-labelledby="zl-${z.id}" style="--zc:${z.c}"><div class="zl" id="zl-${z.id}"><span>${z.e}</span>${z.l}</div><div class="zc">${ch(z.id,true)}</div></div>`).join('')}</div>
+ <div class="zone pool" data-z="pool" role="group" aria-label="${esc(poolNavn)}"><div class="zc">${ch('pool',false)}</div></div>
+ ${b.reveal?'':'<p class="hint">'+esc(hjælp)+'</p>'}`;
 }
 function setZ(i,z){if(z==='pool')delete g.assign[i];else g.assign[i]=z}
 function bindDnd(root,b,rerender){
  if(b.reveal)return;
- root.querySelectorAll('.chip[data-p]').forEach(ch=>{ch.onpointerdown=e=>{
+ const fokus=sel=>{const el=root.querySelector(sel);if(el)el.focus()};
+ root.querySelectorAll('.chip[data-p]').forEach(ch=>{
+  if(ch.hasAttribute('tabindex'))ch.onkeydown=e=>{
+   if(e.key==='Enter'||e.key===' '){
+    e.preventDefault();
+    e.stopPropagation();
+    const i=+ch.dataset.p;
+    g.sel=g.sel===i?null:i;
+    rerender();
+    if(g.sel!=null)fokus('.zone[data-z]:not(.pool)');
+    else fokus('.chip[tabindex][data-p="'+i+'"]');
+   }
+  };
+  ch.onpointerdown=e=>{
   const i=+ch.dataset.p,sx=e.clientX,sy=e.clientY;let gh=null;
   const mv=ev=>{if(!gh&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){gh=ch.cloneNode(true);gh.classList.add('ghost');document.body.appendChild(gh);ch.classList.add('lift')}if(gh){gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px'}};
   const up=ev=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);
@@ -336,7 +357,17 @@ function bindDnd(root,b,rerender){
    else g.sel=g.sel===i?null:i;
    rerender()};
   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);e.preventDefault()}});
- root.querySelectorAll('[data-z]').forEach(zn=>zn.onclick=e=>{if(e.target.closest('.chip'))return;if(g.sel!=null){setZ(g.sel,zn.dataset.z);g.sel=null;rerender()}});
+ root.querySelectorAll('[data-z]').forEach(zn=>{
+  zn.onkeydown=e=>{
+   if(e.key!=='Enter'&&e.key!==' ')return;
+   e.preventDefault();
+   if(g.sel!=null){
+    setZ(g.sel,zn.dataset.z);g.sel=null;rerender();
+    const næste=root.querySelector('.chip[tabindex][data-p]');
+    if(næste)næste.focus();else fokus('#go');
+   }else fokus('.chip[tabindex][data-p]');
+  };
+  zn.onclick=e=>{if(e.target.closest('.chip'))return;if(g.sel!=null){setZ(g.sel,zn.dataset.z);g.sel=null;rerender()}}});
 }
 
 function game(){
