@@ -9,9 +9,9 @@ The game runs locally inside your Home Assistant and needs no account or cloud. 
 
 **Hygge Games** is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.
 
-**Developer:** Allan Persson · **License:** MIT <!-- version:start -->· **Version:** 0.2.173<!-- version:end -->
+**Developer:** Allan Persson · **License:** MIT <!-- version:start -->· **Version:** 0.2.174<!-- version:end -->
 
-**Downloaded from GitHub:** <!-- downloads:start -->1,057<!-- downloads:end --> times
+**Downloaded from GitHub:** <!-- downloads:start -->1,060<!-- downloads:end --> times
 
 ![The home screen with the game catalogue](docs/forside.jpg)
 

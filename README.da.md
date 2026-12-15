@@ -11,9 +11,9 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.173<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.174<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.057<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.060<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
@@ -261,6 +261,12 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.174 – 2026-12-15
+
+**Tilføjet**
+- **190 nye spørgsmål og kort** fordelt på: who_en (10), rather_en (10), never_en (10), likely_en (10), Dalgona (10), cifbrl (10), cifcol (10), cifcaes (10), cifspjl (10), ordtrappe (10), stavboks (10), International fodbold (10), Dansk reality (10), mus60 (10), mus00 (10), musma (10), harry (10), gamingquiz (10), cult (10).
+- Nye spørgsmål: 190
+
 ### 0.2.173 – 2026-12-15
 
 **Tilføjet**
@@ -308,12 +314,6 @@ en kop kaffe:
 **Tilføjet**
 - **3 nye spørgsmål og kort** fordelt på: zip (3).
 - Nye spørgsmål: 3
-
-### 0.2.166 – 2026-12-12
-
-**Rettet**
-- **Ordjagt er strammet op.** Tilfældige korte bogstavrækker som PI, EG, BH, AL, NE og PO giver ikke længere point, og personnavne og forkortelser er også sorteret fra. Ekstraord skal nu som hovedregel være på mindst 4 bogstaver. Få rigtige korte indholdsord tæller stadig – fx BY, LE, SE, ØL, ÅL og ABE – og de skjulte ord i gitteret tæller som før.
-- Stram Ordjagt op
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->

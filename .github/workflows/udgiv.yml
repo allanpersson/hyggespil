@@ -90,8 +90,8 @@ jobs:
             echo "Tvinget udgivelse."
             echo "ja=ja" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          ændret=$(git diff --name-only "$seneste" HEAD -- custom_components/hyggespil ':(exclude)custom_components/hyggespil/manifest.json' ':(exclude)custom_components/hyggespil/www/hs-cfg.js' || true)
-          if [ -z "$ændret" ]; then
+          aendret=$(git diff --name-only "$seneste" HEAD -- custom_components/hyggespil ':(exclude)custom_components/hyggespil/manifest.json' ':(exclude)custom_components/hyggespil/www/hs-cfg.js' || true)
+          if [ -z "$aendret" ]; then
             echo "Ingen ændring i spilfilerne siden $seneste - ingen udgivelse."
             echo "ja=nej" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -99,7 +99,7 @@ jobs:
           #   - Python-kode i integrationen (fx HA-kompatibilitet/sikkerhed)
           #   - commits hvis titel indeholder [kritisk] eller [critical]
           kritisk=0
-          if echo "$ændret" | grep -qE '\.py$'; then kritisk=1; fi
+          if echo "$aendret" | grep -qE '\.py$'; then kritisk=1; fi
           if git log "$seneste..HEAD" --pretty=format:%s | grep -qiE '\[(kritisk|critical)\]|^(kritisk|critical):'; then kritisk=1; fi
           if [ "$kritisk" = "1" ]; then
             echo "Kritisk ændring - udgiver med det samme."
