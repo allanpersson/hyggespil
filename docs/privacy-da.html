@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privatlivspolitik – Hygge Games</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:820px;margin:2rem auto;padding:0 1.25rem;color:#1c1633;background:#faf9ff}
+  h1{color:#2a1b5e}h2{color:#3b247a;margin-top:1.8rem}a{color:#4b3bd6}
+  code{background:#f0edff;padding:.1rem .3rem;border-radius:4px}
+  footer{margin-top:2.5rem;font-size:.9rem;color:#5d5878}
+</style>
+</head>
+<body>
+<h1>Privatlivspolitik – Hygge Games</h1>
+<p><strong>Gælder for:</strong> Hygge Games til Home Assistant (HACS/Marketplace), Android-appen og en kommende iOS-app.<br>
+<strong>Sidst opdateret:</strong> 18. december 2026 · <a href="privacy.html">English version</a></p>
+
+<p>Hygge Games er et selskabsspil, der kører på din egen enhed. Der er ingen konto, og udvikleren indsamler ikke oplysninger om dig. Home Assistant-udgaven har ingen reklamer og ingen sporing. <strong>Android-appen er gratis og indeholder annoncer fra Google AdMob</strong> – se afsnit 4.</p>
+
+<h2>1. Dataansvarlig</h2>
+<p>Allan Persson (eneejer), Danmark.<br>
+Kontakt: brug <strong>Security → Report a vulnerability</strong> eller en åben sag på <a href="https://github.com/allanpersson/hyggespil">github.com/allanpersson/hyggespil</a>. Skriv ikke personlige oplysninger i en åben sag.</p>
+
+<h2>2. Oplysninger, der behandles lokalt</h2>
+<p>Alle spiloplysninger gemmes <strong>kun på den enhed, der spilles på</strong> (browserens <code>localStorage</code> i Home Assistant eller appens lokale lager i Android/iOS).</p>
+<ul>
+<li>Spillernavne, farver og alder – vise ture og tilpasse sværhedsgrad. Forlader aldrig enheden.</li>
+<li>Point, grupper og afbrudte spil – fortsætte en aften. Forlader aldrig enheden.</li>
+<li>Egne spørgsmål – bruge egne kort. Forlader aldrig enheden.</li>
+<li>Indstillinger (tid, lyd, oplæsning, musik). Forlader aldrig enheden.</li>
+<li>🔞-kode (kun saltet SHA-256-kontrolsum) og aldersbekræftelse (fødselsår + tidspunkt) – holde voksensektionen låst. Forlader aldrig enheden.</li>
+</ul>
+<p>Udvikleren modtager ingen af disse oplysninger. Der er ingen konto, ingen analyseværktøjer og ingen server hos udvikleren.</p>
+
+<h2>3. Netværk</h2>
+<ul>
+<li><strong>Home Assistant-udgaven</strong> henter kun spillets egne filer fra din egen Home Assistant-installation. Oplæsning kan valgfrit bruge Home Assistants lokale TTS-tjeneste.</li>
+<li><strong>Android- og iOS-appen</strong> har spillets filer med og virker uden internet. Appen bruger internettet til (a) <strong>annoncer</strong> fra Google AdMob (kun Android, se afsnit 4) og (b) valgfri <strong>fælles spil fra hver sin telefon</strong>, hvor små, krypterede beskeder sendes gennem den åbne beskedtjeneste ntfy.sh. Indholdet krypteres med rumkoden, og der sendes kun et kaldenavn og et tilfældigt enheds-id. Uden et rum sendes intet.</li>
+<li>Eksterne links (fx GitHub) åbnes først i telefonens browser, når du selv trykker på dem.</li>
+<li>Der hentes ikke spørgsmål, musik eller opdateringer under spil.</li>
+</ul>
+
+<h2>4. Annoncer i Android-appen</h2>
+<p>Android-appen er gratis og viser <strong>annoncebannere fra Google AdMob</strong>. Banneret vises kun på appens forside – ikke under selve spillet – og der vises ikke popup- eller videoannoncer.</p>
+<p>Google og AdMob kan behandle oplysninger som:</p>
+<ul>
+<li>enheds-id'er, herunder Android <strong>Advertising ID</strong>,</li>
+<li>IP-adresse og grov, omtrentlig placering (by-/landsniveau),</li>
+<li>oplysninger om appen og din brug af den (fx visninger og klik på annoncer),</li>
+<li>diagnostik og fejloplysninger,</li>
+<li>samtykkevalg.</li>
+</ul>
+<p>Formålet er at vise annoncer, måle deres effektivitet, forebygge svindel og forbedre tjenesten. Oplysningerne behandles af Google som selvstændig dataansvarlig/annoncepartner og kan deles med Googles annoncepartnere. Se <a href="https://policies.google.com/privacy">Googles privatlivspolitik</a> og <a href="https://policies.google.com/technologies/partner-sites">Sådan bruger Google oplysninger fra apps, der bruger Google-tjenester</a>.</p>
+<p><strong>Samtykke:</strong> I EØS, Storbritannien og Schweiz vises en samtykkedialog fra Googles User Messaging Platform (UMP), før annoncer indlæses. Du kan til enhver tid ændre valget i appens privatlivsindstillinger, hvor Google tilbyder det, eller ved at nulstille/ændre dit annonce-id i telefonens indstillinger. Du kan også fravælge personliggørelse eller købe en fremtidig reklamefri version, hvis en sådan tilbydes.</p>
+<p><strong>Børn:</strong> Appen er ikke rettet mod børn under 13 som selvstændig målgruppe, og voksensektionen er låst. Der vises ikke annoncer inden for voksensektionen, og annonceindholdet er begrænset til en passende aldersklassificering (PG).</p>
+<p><strong>Home Assistant-udgaven</strong> indeholder ingen annoncer og indlæser ikke AdMob.</p>
+
+<h2>5. Køb og støtte</h2>
+<p>Appen er gratis og har ingen betalte niveauer i denne version. Hvis du vælger at støtte udviklingen med et køb i Google Play eller App Store, håndteres betalingen af butikken. Udvikleren modtager kun butikkens samlede salgsrapport og <strong>ingen</strong> personlige oplysninger. I Home Assistant-udgaven kan der være et link til en ekstern kaffe-side; det åbnes kun, hvis du selv trykker på det.</p>
+
+<h2>6. Børn og voksensektionen</h2>
+<p>Spillet kan bruges af familier, men indeholder også et afsnit for voksne (18+). Det er slået fra som standard og kræver (1) en udtrykkelig aldersbekræftelse (fødselsår) på enheden og (2) en kode på 4–8 cifre, som brugeren selv vælger. Der indsamles ingen oplysninger om børn. Aldersbekræftelsen gemmes kun på enheden og kan fjernes ved at rydde appens data eller afinstallere appen. Spillet er ikke rettet mod børn under 13 som selvstændig målgruppe i appbutikkerne.</p>
+
+<h2>7. Opbevaring og sletning</h2>
+<p>De lokale spiloplysninger ligger på din enhed, så længe du bruger spillet. Du sletter dem ved at rydde appens data i telefonens indstillinger, afinstallere appen eller slette browserdata for den side, spillet kører på i Home Assistant. Der er ingen serverkopi hos udvikleren. Annoncedata hos Google slettes efter Googles egne frister og indstillinger; du kan administrere dit annonce-id i Android-indstillingerne.</p>
+
+<h2>8. Sikkerhed</h2>
+<p>Se <code>SECURITY.md</code> for en teknisk beskrivelse. Kort: appen har ingen filadgang, ingen eksekvering af ekstern kode og ingen backup af spillets data til skyen. 🔞-koden gemmes kun som en kontrolsum og kan nulstilles lokalt.</p>
+
+<h2>9. Dine rettigheder</h2>
+<p>Udvikleren behandler ikke personoplysninger om dig og har derfor ingen oplysninger at give indsigt i, rette eller slette. Har du spørgsmål til, hvordan spillet håndterer data på din enhed, er du velkommen til at skrive via GitHub. For behandling af annoncedata hos Google kan du kontakte Google eller klage til Datatilsynet.</p>
+
+<h2>10. Ændringer</h2>
+<p>Hvis politikken ændres, opdateres datoen øverst, og ændringen beskrives i <code>CHANGELOG.md</code>.</p>
+
+<footer>Hygge Games · Allan Persson · <a href="https://github.com/allanpersson/hyggespil">github.com/allanpersson/hyggespil</a></footer>
+</body>
+</html>

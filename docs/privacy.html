@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – Hygge Games</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;max-width:820px;margin:2rem auto;padding:0 1.25rem;color:#1c1633;background:#faf9ff}
+  h1{color:#2a1b5e}h2{color:#3b247a;margin-top:1.8rem}a{color:#4b3bd6}
+  .box{background:#fff;border:1px solid #e4defa;border-radius:14px;padding:1rem 1.25rem;margin:1rem 0}
+  code{background:#f0edff;padding:.1rem .3rem;border-radius:4px}
+  footer{margin-top:2.5rem;font-size:.9rem;color:#5d5878}
+</style>
+</head>
+<body>
+<h1>Privacy Policy – Hygge Games</h1>
+<p><strong>Applies to:</strong> Hygge Games for Home Assistant (HACS/Marketplace), the Android app and a future iOS app.<br>
+<strong>Last updated:</strong> 18 December 2026 · <a href="privacy-da.html">Dansk udgave</a></p>
+
+<p>Hygge Games is a party game that runs on your own device. There is no account, and the developer does not collect any information about you. The Home Assistant edition has no ads and no tracking. <strong>The Android app is free and contains ads from Google AdMob</strong> – see section 4.</p>
+
+<h2>1. Data controller</h2>
+<p>Allan Persson (sole owner), Denmark.<br>
+Contact: use <strong>Security → Report a vulnerability</strong> or an open issue at <a href="https://github.com/allanpersson/hyggespil">github.com/allanpersson/hyggespil</a>. Please do not include personal information in a public issue.</p>
+
+<h2>2. Information processed locally</h2>
+<p>All game data is stored <strong>only on the device where you play</strong> (the browser's <code>localStorage</code> in Home Assistant, or the app's local storage on Android/iOS).</p>
+<ul>
+<li>Player names, colours and ages – to show turns and adapt difficulty. Never leaves the device.</li>
+<li>Scores, groups and interrupted games – to continue an evening. Never leaves the device.</li>
+<li>Your own questions – to use your own cards. Never leaves the device.</li>
+<li>Settings (time, sound, read-aloud, music) – to remember your choices. Never leaves the device.</li>
+<li>🔞 code (salted SHA-256 checksum only) and age confirmation (birth year + timestamp) – to keep the adult section locked. Never leaves the device.</li>
+</ul>
+<p>The developer receives none of this. There is no account, no analytics tool and no developer server.</p>
+
+<h2>3. Network</h2>
+<ul>
+<li><strong>Home Assistant edition:</strong> only fetches the game's own files from your Home Assistant installation. Read-aloud can optionally use Home Assistant's local TTS service.</li>
+<li><strong>Android/iOS app:</strong> the game files are bundled and work offline. The app uses the network for (a) <strong>ads</strong> from Google AdMob (Android only, see section 4), and (b) optional <strong>shared play from separate phones</strong>, where small encrypted messages are sent through the open ntfy.sh message service. The content is encrypted with the room code; only a nickname and a random device ID are sent. Without a room, nothing is sent.</li>
+<li>External links (e.g. GitHub) open in the phone's browser only when you tap them.</li>
+<li>No questions, music or updates are downloaded during play.</li>
+</ul>
+
+<h2>4. Ads in the Android app</h2>
+<p>The Android app is free and shows <strong>banner ads from Google AdMob</strong>. The banner is only shown on the app's home screen – never during a game – and there are no pop-ups or video ads.</p>
+<p>Google and AdMob may process information such as:</p>
+<ul>
+<li>device identifiers, including the Android <strong>Advertising ID</strong>;</li>
+<li>IP address and coarse/approximate location (city/country level);</li>
+<li>information about the app and your use of it (e.g. ad impressions and clicks);</li>
+<li>diagnostics and error data;</li>
+<li>consent choices.</li>
+</ul>
+<p>The purpose is to show ads, measure their effectiveness, prevent fraud and improve the service. This information is processed by Google as an independent controller/advertising partner and may be shared with Google's advertising partners. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+<p><strong>Consent:</strong> In the EEA, UK and Switzerland a consent dialog from Google's User Messaging Platform (UMP) is shown before ads load. You can change your choice at any time in the app's privacy settings where Google offers it, or by resetting/changing your advertising ID in the phone's settings. You can also opt out of personalisation or buy a future ad-free version if one is offered.</p>
+<p><strong>Children:</strong> The app is not primarily directed at children under 13, and the adult section is locked. No ads are shown inside the adult section, and ad content is limited to a suitably high age rating (PG).</p>
+<p><strong>The Home Assistant edition</strong> contains no ads and does not load AdMob.</p>
+
+<h2>5. Purchases and support</h2>
+<p>The app is free and has no paid tiers in this version. If you choose to support the project with a purchase in Google Play or the App Store, the store handles the payment. The developer only receives the store's aggregate sales report and <strong>no</strong> personal information.</p>
+<p>In the Home Assistant edition there may be a link to an external coffee page. It opens only when you tap it; no data is sent from the game.</p>
+
+<h2>6. Children and the adult section</h2>
+<p>The game can be used by families but also contains a section for adults (18+). It is off by default and requires (1) an explicit age confirmation (birth year) on the device and (2) a 4–8 digit code chosen by the user. No information about children is collected. The age confirmation is stored only on the device and can be removed by clearing the app's data or uninstalling the app. The game is not primarily directed at children under 13 in the app stores.</p>
+
+<h2>7. Retention and deletion</h2>
+<p>Local game data stays on your device for as long as you use the game. You delete it by clearing the app's data in the phone's settings, uninstalling the app, or clearing the browser data for the page in Home Assistant. There is no server copy at the developer. Advertising data held by Google is deleted according to Google's own retention periods and settings; you can manage your advertising ID in Android settings.</p>
+
+<h2>8. Security</h2>
+<p>See <code>SECURITY.md</code> for a technical description. In short: the app has no file access, does not execute external code and does not back up game data to the cloud. The 🔞 code is stored only as a checksum and can be reset locally.</p>
+
+<h2>9. Your rights</h2>
+<p>The developer does not process personal data about you and therefore holds no information to provide access to, correct or delete. If you have questions about how the game handles data on your device, contact us via GitHub. For Google's processing of advertising data, you can contact Google or lodge a complaint with your supervisory authority (in Denmark: Datatilsynet).</p>
+
+<h2>10. Changes</h2>
+<p>If this policy changes, the date at the top is updated and the change is described in <code>CHANGELOG.md</code>.</p>
+
+<footer>Hygge Games · Allan Persson · <a href="https://github.com/allanpersson/hyggespil">github.com/allanpersson/hyggespil</a></footer>
+</body>
+</html>
