@@ -363,11 +363,11 @@ function ensureSetup(){
  <input class="in" id="fn2" maxlength="16" placeholder="Spiller 2">
  <p class="hint" id="fmsg" style="min-height:1.2em;color:#ffb703"></p>
  <div class="row" style="margin-top:16px"><button class="btn big green" id="fok">Start spillet</button></div>
- <div class="card" style="margin-top:16px;padding:12px;text-align:left">
+ ${UDEN_VOKSEN?'':`<div class="card" style="margin-top:16px;padding:12px;text-align:left">
   <div style="font-weight:900">🔞 ${da?'Afsnittet for voksne er slået fra':'The adults section is turned off'}</div>
   <p class="hint" style="margin:6px 0 0">${da?'Vil du bruge det, skal du først bekræfte, at du er fyldt 18 år. Derefter vælger du selv en kode på 4–8 cifre; der findes ingen fælles kode.':'To use it, confirm that you are 18 or older. Then choose your own 4–8 digit code; there is no shared code.'}</p>
   <div class="row" style="margin-top:10px"><button class="btn ghost" id="fx">${da?'Opsæt 🔞-kode':'Set up 🔞 code'}</button></div>
- </div></div>`;
+ </div>`}</div>`;
  document.body.appendChild(d);
  d.querySelector('#fn1').value=(players[0]&&players[0].n)||'Spiller 1';
  d.querySelector('#fn2').value=(players[1]&&players[1].n)||'Spiller 2';
@@ -392,5 +392,5 @@ window.render=function(){const r=_render2.apply(this,arguments);try{if(frisk())e
 })();
 
 /* ---- indlæs kortdata og datapakker (synkront, før start) ---- */
-['i18n','platform','hs-cfg','world','p1','p2','p3','p4','p5','p6','p7','p8','p9','map3d','resume','vf2','hs2','hs3','hs4','hs5','k1','pv','dx','sm','c1','w1','t1','gs','fb','reality','musik','film','quiz','quiz3','musikma','jul','julspil','gaming','gamingspil','en','ordbank','lege','lege2','ex_daily','effekt','feedback','stotte','sporgsmal','backup','spilvalg','ordjagt','solo','rum-online','rum','oplaesning'].forEach(n=>document.write('<script src="'+n+'.js?v='+VER+'"></scr'+'ipt>'));
+['i18n','hs-app','platform','hs-cfg','world','p1','p2','p3','p4','p5','p6','p7','p8','p9','map3d','resume','vf2','hs2','hs3','hs4','hs5','k1','pv','dx','sm','c1','w1','t1','gs','fb','reality','musik','film','quiz','quiz3','musikma','jul','julspil','gaming','gamingspil','en','ordbank','lege','lege2','ex_daily','effekt','feedback','stotte','sporgsmal','backup','spilvalg','ordjagt','solo','rum-online','rum','oplaesning'].forEach(n=>document.write('<script src="'+n+'.js?v='+VER+'"></scr'+'ipt>'));
 })();
