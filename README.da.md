@@ -13,13 +13,13 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 **Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.174<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.060<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.088<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 30.959 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 40.282 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
 
 | Gruppe | Spil |
 |---|---|

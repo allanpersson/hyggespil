@@ -11,13 +11,13 @@ The game runs locally inside your Home Assistant and needs no account or cloud. 
 
 **Developer:** Allan Persson · **License:** MIT <!-- version:start -->· **Version:** 0.2.174<!-- version:end -->
 
-**Downloaded from GitHub:** <!-- downloads:start -->1,060<!-- downloads:end --> times
+**Downloaded from GitHub:** <!-- downloads:start -->1,088<!-- downloads:end --> times
 
 ![The home screen with the game catalogue](docs/forside.jpg)
 
 ## Contents
 
-<!-- tal:start -->99 games and 30,959 questions, tasks and cards<!-- tal:end -->, mainly in Danish. The interface is available in Danish and English, and 13 games currently have English content as well.
+<!-- tal:start -->99 games and 40,282 questions, tasks and cards<!-- tal:end -->, mainly in Danish. The interface is available in Danish and English, and 13 games currently have English content as well.
 
 | Group | Games |
 |---|---|
