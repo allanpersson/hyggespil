@@ -1,0 +1,42 @@
+const { side, sleep } = require('./play_lib.cjs');
+(async () => {
+  const s = await side('tracks/469881');
+  await s.goto('https://play.google.com/console/u/0/developers/8820945240247995778/app/4974273949173264374/tracks/4698815585199844341?hl=en&tab=testers', 4000);
+  console.log(await s.ev(`(() => { const b=[...document.querySelectorAll('button,[role=button]')].find(b=>b.offsetParent && /Create email list/i.test(b.innerText||'')); if(!b)return 'ikke fundet'; b.click(); return 'åbnet'; })()`));
+  await sleep(2500);
+  const send = s.p.send;
+  async function clickInput(aria) {
+    const info = await s.ev(`(() => { const inp=[...document.querySelectorAll('input,textarea')].find(e=>e.offsetParent && e.getAttribute('aria-label')===${JSON.stringify(aria)}); if(!inp)return null; inp.scrollIntoView({block:'center'}); const r=inp.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+    if (!info) return false;
+    const x = Math.round(info.x), y = Math.round(info.y);
+    await send('Input.dispatchMouseEvent', { type:'mouseMoved', x, y });
+    await send('Input.dispatchMouseEvent', { type:'mousePressed', x, y, button:'left', clickCount:1 });
+    await send('Input.dispatchMouseEvent', { type:'mouseReleased', x, y, button:'left', clickCount:1 });
+    await sleep(250);
+    return true;
+  }
+  await clickInput('List name');
+  await send('Input.insertText', { text:'Hygge Games testere' });
+  await sleep(500);
+  await clickInput('Add email addresses');
+  await send('Input.insertText', { text:'allanpersson81@gmail.com' });
+  await sleep(500);
+  await send('Input.dispatchKeyEvent', { type:'keyDown', key:'Enter', code:'Enter', windowsVirtualKeyCode:13 });
+  await send('Input.dispatchKeyEvent', { type:'char', key:'Enter', text:'\r', windowsVirtualKeyCode:13 });
+  await send('Input.dispatchKeyEvent', { type:'keyUp', key:'Enter', code:'Enter', windowsVirtualKeyCode:13 });
+  await sleep(1500);
+  console.log(await s.ev(`JSON.stringify({btns:[...document.querySelectorAll('button')].filter(b=>b.offsetParent && /Save changes/i.test(b.innerText||'')).map(b=>({t:b.innerText.trim(),d:b.disabled})), tail:document.body.innerText.slice(-260)})`));
+  console.log(await s.clickButton('Save changes'));
+  await sleep(3000);
+  console.log((await s.ev('document.body.innerText')).slice(-300));
+  console.log(await s.ev(`(() => { const bs=[...document.querySelectorAll('button')].filter(b=>b.offsetParent && b.innerText.trim()==='Create'); if(!bs.length)return 'ingen create'; bs[bs.length-1].click(); return 'klikket create'; })()`));
+  await sleep(5000);
+  console.log((await s.ev('document.body.innerText')).slice(-700));
+  console.log('knapper:', await s.ev(`JSON.stringify([...document.querySelectorAll('button')].filter(b=>b.offsetParent && /^(Save|Discard)$/.test(b.innerText.trim())).map(b=>({t:b.innerText.trim(),d:b.disabled,rect:(()=>{const r=b.getBoundingClientRect(); return [Math.round(r.x),Math.round(r.y)]})()})))`));
+  console.log(await s.ev(`(() => { const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent && b.innerText.trim()==='Save'); if(!b)return 'ingen save'; b.click(); return 'klikket save, disabled=' + b.disabled; })()`));
+  await sleep(5000);
+  console.log('EFTER GEM:\n' + (await s.ev('document.body.innerText')).slice(0, 1800));
+  await s.goto('https://play.google.com/console/u/0/developers/8820945240247995778/app/4974273949173264374/tracks/4698815585199844341?hl=en&tab=testers', 5000);
+  console.log('EFTER GENINDLÆSNING:\n' + (await s.ev('document.body.innerText')).slice(0, 1600));
+  s.close();
+})();
