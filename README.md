@@ -1,4 +1,4 @@
-# 🃏 Hygge Games
+﻿# 🃏 Hygge Games
 
 Danish party games for Home Assistant: quizzes, riddles, games and challenges for one shared screen – tablet, TV or phone.
 The game runs locally inside your Home Assistant and needs no account or cloud. The optional shared-phone mode uses the ntfy.sh message service – see “Privacy” below.
@@ -17,7 +17,7 @@ The game runs locally inside your Home Assistant and needs no account or cloud. 
 
 ## Contents
 
-<!-- tal:start -->99 games and 40,282 questions, tasks and cards<!-- tal:end -->, mainly in Danish. The interface is available in Danish and English, and 13 games currently have English content as well.
+<!-- tal:start -->99 games and 39,727 questions, tasks and cards<!-- tal:end -->, mainly in Danish. The interface is available in Danish and English, and 13 games currently have English content as well.
 
 | Group | Games |
 |---|---|
