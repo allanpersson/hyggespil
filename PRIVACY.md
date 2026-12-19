@@ -53,7 +53,7 @@ Formålet er at vise annoncer, måle deres effektivitet, forebygge svindel og fo
 
 **Samtykke:** I EØS, Storbritannien og Schweiz vises en samtykkedialog fra Googles User Messaging Platform (UMP), før annoncer indlæses. Du kan til enhver tid ændre valget i appens privatlivsindstillinger, hvor Google tilbyder det, eller ved at nulstille/ændre dit annonce-id i telefonens indstillinger. Du kan også slå annoncer fra ved at fravælge personliggørelse eller ved at købe en fremtidig reklamefri version, hvis en sådan tilbydes.
 
-**Børn:** Appen er ikke rettet mod børn under 13 som selvstændig målgruppe, og voksensektionen er låst. Der vises ikke annoncer inden for voksensektionen, og annonceindholdet er begrænset til en højst passende aldersklassificering (PG).
+**Børn:** Appen er ikke rettet mod børn under 13 som selvstændig målgruppe. Android-appen på Google Play indeholder ikke voksenafsnittet (18+); det er slået fra, og dets indholdsfiler er ikke med i Play-udgaven. I Home Assistant-udgaven er voksenafsnittet slået fra som standard og låst bag en aldersbekræftelse og en kode, som brugeren selv vælger. Annonceindholdet er begrænset til en passende aldersklassificering (PG).
 
 **Home Assistant-udgaven** indeholder ingen annoncer og indlæser ikke AdMob.
 
@@ -65,12 +65,12 @@ I Home Assistant-udgaven kan der være et link til en ekstern kaffe-side. Linket
 
 ## 6. Børn og voksensektionen
 
-Spillet kan bruges af familier, men indeholder også et afsnit for voksne (18+). Afsnittet er slået fra som standard og kræver:
+Spillet kan bruges af familier. Home Assistant-udgaven indeholder også et afsnit for voksne (18+); det er slået fra som standard og kræver:
 
 1. en udtrykkelig aldersbekræftelse (fødselsår) på enheden, og
 2. en kode på 4–8 cifre, som brugeren selv vælger.
 
-Der indsamles ingen oplysninger om børn. Aldersbekræftelsen gemmes kun på enheden og kan fjernes ved at rydde appens data eller afinstallere appen. Spillet er ikke rettet mod børn under 13 som selvstændig målgruppe i appbutikkerne.
+Android-appen på Google Play indeholder ikke voksenafsnittet. Der indsamles ingen oplysninger om børn. Aldersbekræftelsen gemmes kun på enheden og kan fjernes ved at rydde appens data eller afinstallere appen. Spillet er ikke rettet mod børn under 13 som selvstændig målgruppe i appbutikkerne.
 
 ## 7. Opbevaring og sletning
 
