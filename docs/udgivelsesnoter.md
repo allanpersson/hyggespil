@@ -1,2 +1,2 @@
 ### Tilføjet
-- **79 nye spørgsmål og kort** fordelt på: Børnegåder (27), Hvad hører ikke til? (27), Tæl og gæt (25).
+- **136 nye spørgsmål og kort** fordelt på: Børnegåder (29), Hvad hører ikke til? (27), Tæl og gæt (25), Tal & gæt (4), ftl_cykel (4), ftl_bil (4), ftl_fod (4), ftl_andre (4), Hellere end (3), Jeg har aldrig (3), Mest sandsynlig (3), Udfordringer (3), Gæt og vis (3), Dybe samtaler (3), Love & regler (3), Forbudte ord (2), Gør som dyret (2), Hvad ville du helst? (børn) (2), Mest sandsynlig (børn) (2), Stormester (2), Dalgona (1), Dystre valg (1), Hvem i familien? (1), Ord og rim (1).
