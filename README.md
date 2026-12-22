@@ -9,15 +9,15 @@ The game runs locally inside your Home Assistant and needs no account or cloud. 
 
 **Hygge Games** is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.
 
-**Developer:** Allan Persson · **License:** MIT <!-- version:start -->· **Version:** 0.2.174<!-- version:end -->
+**Developer:** Allan Persson · **License:** MIT <!-- version:start -->· **Version:** 0.2.175<!-- version:end -->
 
-**Downloaded from GitHub:** <!-- downloads:start -->1,088<!-- downloads:end --> times
+**Downloaded from GitHub:** <!-- downloads:start -->1,096<!-- downloads:end --> times
 
 ![The home screen with the game catalogue](docs/forside.jpg)
 
 ## Contents
 
-<!-- tal:start -->99 games and 39,727 questions, tasks and cards<!-- tal:end -->, mainly in Danish. The interface is available in Danish and English, and 13 games currently have English content as well.
+<!-- tal:start -->99 games and 46,745 questions, tasks and cards<!-- tal:end -->, mainly in Danish. The interface is available in Danish and English, and 13 games currently have English content as well.
 
 | Group | Games |
 |---|---|

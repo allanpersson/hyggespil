@@ -3,6 +3,51 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.175 – 2026-12-22
+
+### Tilføjet
+- **15786 nye spørgsmål og kort** fordelt på: Tæl og gæt (812), t1reg (799), Børnequiz (768), Hvilket dyr er jeg? (686), t1proc (675), Sandt eller falsk (børn) (662), t1tal (659), t1est (648), t1sans (648), t1ur (648), t1bog (648), t1rak (644), Hvad ville du helst? (børn) (607), Børnegåder (603), Hvad hører ikke til? (600), Gør som dyret (233), Mest sandsynlig (børn) (230), Ord og rim (218), Gæt og vis (børn) (161), ftl_bil (77), provw (75), musdk (72), ftl_fod (71), Love & regler (71), tf_en (70), serier (70), odd_en (69), film90 (69), mus00 (68), num_en (67), gamingquiz (67), ftl_andre (67), Hvem i familien? (66), film80 (66), ordsplit (65), Stormester (64), langst (64), ftl_cykel (63), Hvad skete først? (62), spilnavn (62), riddle_en (61), bmgp (61), film00 (61), riddle (60), who_en (60), taboo_en (60), never_en (60), Ordsprog (60), cifsym (60), cifvine (60), cifbrl (60), cifmors (60), ordlav (60), rim (60), International fodbold (60), Dansk fodbold (60), Dansk reality (60), mus60 (60), mus80 (60), mus10 (60), film10 (60), filmdk (60), harry (60), disney (60), roller (60), julefilm (60), julesjov (60), gamingleg (60), cifspjl (59), cifked (59), ordkaede (59), omvendt (59), staveling (59), Græker eller sygdom (59), mus70 (59), mgp (59), gaminghistorie (59), Dystre valg (58), julequiz (58), Dalgona (57), Destination (56), musma (56), deep_en (52), Skøre rekorder (52), rather_en (51), cifcaes (51), mus90 (51), likely_en (50), cifcol (50), ordtrappe (50), stavboks (50), cult (50), julekalender (49), julesange (49), Find løgnen (43), Mærkelige ord (33), Hellere end (21), Jeg har aldrig (21), Mest sandsynlig (21), Udfordringer (21), Gæt og vis (21), Dybe samtaler (21), Forbudte ord (20), Byer (19), Hvilket sprog? (16), Sandt eller falsk (14), Hvem/hvad er jeg? (13), Tal & gæt (12), zip (11), tl_en (1).
+- Nye spørgsmål: 15786
+- Nye spørgsmål: 15085
+- Nye spørgsmål: 14979
+- Nye spørgsmål: 14307
+- Nye spørgsmål: 13948
+- Nye spørgsmål: 13948
+- Nye spørgsmål: 13867
+- Nye spørgsmål: 13321
+- Nye spørgsmål: 13243
+- Nye spørgsmål: 12685
+- Nye spørgsmål: 12353
+- Nye spørgsmål: 12299
+- Nye spørgsmål: 11701
+- Nye spørgsmål: 11542
+- Nye spørgsmål: 11004
+- Nye spørgsmål: 10705
+- Nye spørgsmål: 10607
+- Nye spørgsmål: 9707
+- Retter antal i README
+- Opdaterer antal i README
+- Præcisér privatlivspolitik for Play-udgaven
+- Indlæs app-flag og skjul voksenkort i butiksudgave
+- Privatlivspolitik med AdMob
+- Nye spørgsmål: 8768
+- Nye spørgsmål: 8302
+- Nye spørgsmål: 7685
+- Nye spørgsmål: 6888
+- Nye spørgsmål: 6347
+- Nye spørgsmål: 5997
+- Nye spørgsmål: 4931
+- Nye spørgsmål: 4497
+- Nye spørgsmål: 4011
+- Nye spørgsmål: 2627
+- Nye spørgsmål: 2023
+- Nye spørgsmål: 1727
+- Nye spørgsmål: 595
+- Nye spørgsmål: 397
+- Nye spørgsmål: 186
+- Ret udgivelsesworkflow
+- Tastatur og ugentlig kadence
+
 ## 0.2.174 – 2026-12-15
 
 ### Tilføjet
