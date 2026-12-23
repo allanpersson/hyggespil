@@ -14,9 +14,9 @@
 <body>
 <h1>Privatlivspolitik – Hygge Games</h1>
 <p><strong>Gælder for:</strong> Hygge Games til Home Assistant (HACS/Marketplace), Android-appen og en kommende iOS-app.<br>
-<strong>Sidst opdateret:</strong> 18. december 2026 · <a href="privacy.html">English version</a></p>
+<strong>Sidst opdateret:</strong> 23. december 2026 · <a href="privacy.html">English version</a></p>
 
-<p>Hygge Games er et selskabsspil, der kører på din egen enhed. Der er ingen konto, og udvikleren indsamler ikke oplysninger om dig. Home Assistant-udgaven har ingen reklamer og ingen sporing. <strong>Android-appen er gratis og indeholder annoncer fra Google AdMob</strong> – se afsnit 4.</p>
+<p>Hygge Games er et selskabsspil, der kører på din egen enhed. Der er ingen konto, og udvikleren indsamler ikke oplysninger om dig. Home Assistant-udgaven har ingen reklamer og ingen sporing. <strong>Android-appen er gratis og indeholder annoncer fra Google AdMob</strong> – se afsnit 4. Android-builds til lukket test indeholder også TwelveTesters SDK – se afsnit 5.</p>
 
 <h2>1. Dataansvarlig</h2>
 <p>Allan Persson (eneejer), Danmark.<br>
@@ -36,7 +36,7 @@ Kontakt: brug <strong>Security → Report a vulnerability</strong> eller en åbe
 <h2>3. Netværk</h2>
 <ul>
 <li><strong>Home Assistant-udgaven</strong> henter kun spillets egne filer fra din egen Home Assistant-installation. Oplæsning kan valgfrit bruge Home Assistants lokale TTS-tjeneste.</li>
-<li><strong>Android- og iOS-appen</strong> har spillets filer med og virker uden internet. Appen bruger internettet til (a) <strong>annoncer</strong> fra Google AdMob (kun Android, se afsnit 4) og (b) valgfri <strong>fælles spil fra hver sin telefon</strong>, hvor små, krypterede beskeder sendes gennem den åbne beskedtjeneste ntfy.sh. Indholdet krypteres med rumkoden, og der sendes kun et kaldenavn og et tilfældigt enheds-id. Uden et rum sendes intet.</li>
+<li><strong>Android- og iOS-appen</strong> har spillets filer med og virker uden internet. Appen bruger internettet til (a) <strong>annoncer</strong> fra Google AdMob (kun Android, se afsnit 4), (b) valgfri <strong>fælles spil fra hver sin telefon</strong>, hvor små, krypterede beskeder sendes gennem den åbne beskedtjeneste ntfy.sh. Indholdet krypteres med rumkoden, og der sendes kun et kaldenavn og et tilfældigt enheds-id. Uden et rum sendes intet, og (c) i Android-builds til lukket test TwelveTesters SDK (se afsnit 5).</li>
 <li>Eksterne links (fx GitHub) åbnes først i telefonens browser, når du selv trykker på dem.</li>
 <li>Der hentes ikke spørgsmål, musik eller opdateringer under spil.</li>
 </ul>
@@ -56,22 +56,32 @@ Kontakt: brug <strong>Security → Report a vulnerability</strong> eller en åbe
 <p><strong>Børn:</strong> Appen er ikke rettet mod børn under 13 som selvstændig målgruppe. Android-appen på Google Play indeholder ikke voksenafsnittet (18+); det er slået fra, og dets indholdsfiler er ikke med i Play-udgaven. I Home Assistant-udgaven er voksenafsnittet slået fra som standard og låst bag en aldersbekræftelse og en kode, som brugeren selv vælger. Annonceindholdet er begrænset til en passende aldersklassificering (PG).</p>
 <p><strong>Home Assistant-udgaven</strong> indeholder ingen annoncer og indlæser ikke AdMob.</p>
 
-<h2>5. Køb og støtte</h2>
+<h2>5. TwelveTesters SDK i Android-builds til lukket test</h2>
+<p>Android-builds, der distribueres via Google Plays <strong>lukkede testspor</strong>, indeholder TwelveTesters Android SDK for at bekræfte, at testere har installeret appen og brugt den hver dag i den lukkede test. SDK'et fjernes igen før en produktionsudgivelse og findes ikke i Home Assistant-udgaven.</p>
+<p>SDK'et sender følgende oplysninger over HTTPS til TwelveTesters (<a href="https://twelvetesters.com">twelvetesters.com</a>, drevet af Owais Ahmad, Storbritannien), som behandler dem for at levere installationsbekræftelse og check-ins:</p>
+<ul>
+<li>ved appstart: SDK-version, appens pakkenavn, versionsnavn og versionskode, om det er et debug- eller release-build, pakkenavnet på den butik, der installerede appen, og om enheden ser ud som en emulator (debug-builds sender også enhedens fabrikat, model og Android-version);</li>
+<li>når en tester linker installationen med en engangskode: pakkenavn, et tilfældigt tester-token oprettet på enheden og enhedens tidszone (TwelveTesters gemmer kun en envejs-hash af tokenet);</li>
+<li>hver testdag: pakkenavn, SDK-version, den lokale kalenderdag, de krævede og talte sekunder i forgrunden, om den daglige check-in blev gennemført, start- og sluttidspunkt samt enhedens fabrikat, model, Android-version, API-niveau og enhedstype (telefon eller tablet).</li>
+</ul>
+<p>Formålet er udelukkende <strong>appfunktionalitet</strong>: at bekræfte rigtige installationer og registrere automatiske daglige check-ins til den lukkede test. SDK'et tager ikke skærmbilleder, optager ikke skærmen, sporer ikke berøringer og overvåger ikke andre apps, og det indsamler ikke reklame-id'er, Android-id'er, IMEI eller serienumre, kontakter, placering, personlige filer eller din Google-konto eller e-mail. Det kræver ingen yderligere køretidstilladelse; appens eksisterende internet-tilladelse bruges. TwelveTesters opbevarer oplysningerne, så længe udviklerens TwelveTesters-konto er aktiv, og fjerner dem fra aktive systemer ved kontosletning (backups udfases inden for 30–90 dage); se <a href="https://twelvetesters.com/privacy">TwelveTesters' privatlivspolitik</a> og <a href="https://twelvetesters.com/account-deletion">siden om kontosletning</a>. Livscyklushændelser bliver på enheden og kan ryddes sammen med appens data. Testere kan også bruge check-ins med skærmbilleder i stedet.</p>
+
+<h2>6. Køb og støtte</h2>
 <p>Appen er gratis og har ingen betalte niveauer i denne version. Hvis du vælger at støtte udviklingen med et køb i Google Play eller App Store, håndteres betalingen af butikken. Udvikleren modtager kun butikkens samlede salgsrapport og <strong>ingen</strong> personlige oplysninger. I Home Assistant-udgaven kan der være et link til en ekstern kaffe-side; det åbnes kun, hvis du selv trykker på det.</p>
 
-<h2>6. Børn og voksensektionen</h2>
+<h2>7. Børn og voksensektionen</h2>
 <p>Spillet kan bruges af familier. Home Assistant-udgaven indeholder også et afsnit for voksne (18+); det er slået fra som standard og kræver (1) en udtrykkelig aldersbekræftelse (fødselsår) på enheden og (2) en kode på 4–8 cifre, som brugeren selv vælger. Android-appen på Google Play indeholder ikke det afsnit. Der indsamles ingen oplysninger om børn. Aldersbekræftelsen gemmes kun på enheden og kan fjernes ved at rydde appens data eller afinstallere appen. Spillet er ikke rettet mod børn under 13 som selvstændig målgruppe i appbutikkerne.</p>
 
-<h2>7. Opbevaring og sletning</h2>
+<h2>8. Opbevaring og sletning</h2>
 <p>De lokale spiloplysninger ligger på din enhed, så længe du bruger spillet. Du sletter dem ved at rydde appens data i telefonens indstillinger, afinstallere appen eller slette browserdata for den side, spillet kører på i Home Assistant. Der er ingen serverkopi hos udvikleren. Annoncedata hos Google slettes efter Googles egne frister og indstillinger; du kan administrere dit annonce-id i Android-indstillingerne.</p>
 
-<h2>8. Sikkerhed</h2>
+<h2>9. Sikkerhed</h2>
 <p>Se <code>SECURITY.md</code> for en teknisk beskrivelse. Kort: appen har ingen filadgang, ingen eksekvering af ekstern kode og ingen backup af spillets data til skyen. 🔞-koden gemmes kun som en kontrolsum og kan nulstilles lokalt.</p>
 
-<h2>9. Dine rettigheder</h2>
+<h2>10. Dine rettigheder</h2>
 <p>Udvikleren behandler ikke personoplysninger om dig og har derfor ingen oplysninger at give indsigt i, rette eller slette. Har du spørgsmål til, hvordan spillet håndterer data på din enhed, er du velkommen til at skrive via GitHub. For behandling af annoncedata hos Google kan du kontakte Google eller klage til Datatilsynet.</p>
 
-<h2>10. Ændringer</h2>
+<h2>11. Ændringer</h2>
 <p>Hvis politikken ændres, opdateres datoen øverst, og ændringen beskrives i <code>CHANGELOG.md</code>.</p>
 
 <footer>Hygge Games · Allan Persson · <a href="https://github.com/allanpersson/hyggespil">github.com/allanpersson/hyggespil</a></footer>

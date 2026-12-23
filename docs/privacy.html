@@ -15,9 +15,9 @@
 <body>
 <h1>Privacy Policy – Hygge Games</h1>
 <p><strong>Applies to:</strong> Hygge Games for Home Assistant (HACS/Marketplace), the Android app and a future iOS app.<br>
-<strong>Last updated:</strong> 18 December 2026 · <a href="privacy-da.html">Dansk udgave</a></p>
+<strong>Last updated:</strong> 23 December 2026 · <a href="privacy-da.html">Dansk udgave</a></p>
 
-<p>Hygge Games is a party game that runs on your own device. There is no account, and the developer does not collect any information about you. The Home Assistant edition has no ads and no tracking. <strong>The Android app is free and contains ads from Google AdMob</strong> – see section 4.</p>
+<p>Hygge Games is a party game that runs on your own device. There is no account, and the developer does not collect any information about you. The Home Assistant edition has no ads and no tracking. <strong>The Android app is free and contains ads from Google AdMob</strong> – see section 4. Android closed-testing builds also include the TwelveTesters SDK – see section 5.</p>
 
 <h2>1. Data controller</h2>
 <p>Allan Persson (sole owner), Denmark.<br>
@@ -37,7 +37,7 @@ Contact: use <strong>Security → Report a vulnerability</strong> or an open iss
 <h2>3. Network</h2>
 <ul>
 <li><strong>Home Assistant edition:</strong> only fetches the game's own files from your Home Assistant installation. Read-aloud can optionally use Home Assistant's local TTS service.</li>
-<li><strong>Android/iOS app:</strong> the game files are bundled and work offline. The app uses the network for (a) <strong>ads</strong> from Google AdMob (Android only, see section 4), and (b) optional <strong>shared play from separate phones</strong>, where small encrypted messages are sent through the open ntfy.sh message service. The content is encrypted with the room code; only a nickname and a random device ID are sent. Without a room, nothing is sent.</li>
+<li><strong>Android/iOS app:</strong> the game files are bundled and work offline. The app uses the network for (a) <strong>ads</strong> from Google AdMob (Android only, see section 4), (b) optional <strong>shared play from separate phones</strong>, where small encrypted messages are sent through the open ntfy.sh message service. The content is encrypted with the room code; only a nickname and a random device ID are sent. Without a room, nothing is sent, and (c) in Android closed-testing builds the TwelveTesters SDK (see section 5).</li>
 <li>External links (e.g. GitHub) open in the phone's browser only when you tap them.</li>
 <li>No questions, music or updates are downloaded during play.</li>
 </ul>
@@ -57,23 +57,33 @@ Contact: use <strong>Security → Report a vulnerability</strong> or an open iss
 <p><strong>Children:</strong> The app is not primarily directed at children under 13. The Android app distributed on Google Play does not include the adult (18+) section; it is turned off and its content files are not bundled in the Play build. In the Home Assistant edition, the adult section is off by default and locked behind an age confirmation and a user-chosen code. Ad content is limited to a suitably high age rating (PG).</p>
 <p><strong>The Home Assistant edition</strong> contains no ads and does not load AdMob.</p>
 
-<h2>5. Purchases and support</h2>
+<h2>5. TwelveTesters SDK in Android closed-testing builds</h2>
+<p>Android builds distributed through Google Play's <strong>closed testing track</strong> include the TwelveTesters Android SDK to verify that testers have installed the app and used it each day during the closed test. The SDK is removed before a production release and is not included in the Home Assistant edition.</p>
+<p>The SDK sends the following information over HTTPS to TwelveTesters (<a href="https://twelvetesters.com">twelvetesters.com</a>, operated by Owais Ahmad, United Kingdom), which processes it to provide the install-proof and check-in functionality:</p>
+<ul>
+<li>at app start: the SDK version, the app's package name, version name and version code, whether it is a debug or release build, the package name of the store that installed the app, and whether the device looks like an emulator (debug builds also send device make, model and Android version);</li>
+<li>when a tester links the install with a one-time code: the package name, a random tester token created on the device, and the device's time zone (TwelveTesters stores only a one-way hash of the token);</li>
+<li>each day of testing: the package name, SDK version, the local calendar day, the required and counted foreground seconds, whether the daily check-in was completed, the start and completion times, and the device manufacturer, model, Android version, API level and device type (phone or tablet).</li>
+</ul>
+<p>The purpose is solely <strong>app functionality</strong>: confirming real installs and recording automatic daily check-ins for the closed test. The SDK does not take screenshots, record the screen, track touches or monitor other apps, and it does not collect advertising IDs, Android IDs, IMEI or serial numbers, contacts, location, personal files, or your Google account or email. It needs no additional runtime permission; the app's existing internet permission is used. TwelveTesters keeps this data while the developer's TwelveTesters account is active and removes it from live systems on account deletion (backups rotate out within 30–90 days); see <a href="https://twelvetesters.com/privacy">TwelveTesters' privacy policy</a> and <a href="https://twelvetesters.com/account-deletion">account deletion page</a>. Lifecycle events stay on the device and can be cleared with the app's data. Testers can also use screenshot check-ins instead.</p>
+
+<h2>6. Purchases and support</h2>
 <p>The app is free and has no paid tiers in this version. If you choose to support the project with a purchase in Google Play or the App Store, the store handles the payment. The developer only receives the store's aggregate sales report and <strong>no</strong> personal information.</p>
 <p>In the Home Assistant edition there may be a link to an external coffee page. It opens only when you tap it; no data is sent from the game.</p>
 
-<h2>6. Children and the adult section</h2>
+<h2>7. Children and the adult section</h2>
 <p>The game can be used by families. The Home Assistant edition also contains a section for adults (18+); it is off by default and requires (1) an explicit age confirmation (birth year) on the device and (2) a 4–8 digit code chosen by the user. The Android app on Google Play does not include that section. No information about children is collected. The age confirmation is stored only on the device and can be removed by clearing the app's data or uninstalling the app. The game is not primarily directed at children under 13 in the app stores.</p>
 
-<h2>7. Retention and deletion</h2>
+<h2>8. Retention and deletion</h2>
 <p>Local game data stays on your device for as long as you use the game. You delete it by clearing the app's data in the phone's settings, uninstalling the app, or clearing the browser data for the page in Home Assistant. There is no server copy at the developer. Advertising data held by Google is deleted according to Google's own retention periods and settings; you can manage your advertising ID in Android settings.</p>
 
-<h2>8. Security</h2>
+<h2>9. Security</h2>
 <p>See <code>SECURITY.md</code> for a technical description. In short: the app has no file access, does not execute external code and does not back up game data to the cloud. The 🔞 code is stored only as a checksum and can be reset locally.</p>
 
-<h2>9. Your rights</h2>
+<h2>10. Your rights</h2>
 <p>The developer does not process personal data about you and therefore holds no information to provide access to, correct or delete. If you have questions about how the game handles data on your device, contact us via GitHub. For Google's processing of advertising data, you can contact Google or lodge a complaint with your supervisory authority (in Denmark: Datatilsynet).</p>
 
-<h2>10. Changes</h2>
+<h2>11. Changes</h2>
 <p>If this policy changes, the date at the top is updated and the change is described in <code>CHANGELOG.md</code>.</p>
 
 <footer>Hygge Games · Allan Persson · <a href="https://github.com/allanpersson/hyggespil">github.com/allanpersson/hyggespil</a></footer>
