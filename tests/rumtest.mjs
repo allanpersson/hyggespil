@@ -53,8 +53,10 @@ const xssListe = await vært.p.evaluate(() => {
 console.log('xss-navn:', xssListe);
 if (xssListe.img) fejl.push('xss: spillernavn blev HTML i spillisten');
 
-await vært.p.selectOption('#rum-pulje', 'tl');
-await vært.p.click('#rum-start');
+/* Værten vælger spil på det normale spiloverblik */
+await vært.p.click('#rum-close');
+await vært.p.waitForTimeout(300);
+await vært.p.locator('.gc').filter({ hasText: /Hvad skete først/ }).first().click();
 await vært.p.waitForTimeout(1800);
 const xssSpil = await vært.p.evaluate(() => ({
   img: document.querySelectorAll('#rumspil img').length,
@@ -69,12 +71,10 @@ console.log('gæst:', (await tekst(gæst.p)).slice(0, 90));
 console.log('tur – vært:', (await tekst(vært.p)).slice(0, 60));
 console.log('tur – gæst:', (await tekst(gæst.p)).slice(0, 60));
 
-/* privat kort: taboo */
-await vært.p.click('#rum-aabn');
-await vært.p.waitForSelector('#rum-pulje');
-await vært.p.selectOption('#rum-pulje', 'taboo');
-await vært.p.waitForTimeout(400);
-await vært.p.locator('#rum-start').click({ force: true });
+/* privat kort: taboo – afslut og vælg næste spil fra forsiden */
+await vært.p.click('#rum-luk-spil');
+await vært.p.waitForTimeout(1600);
+await vært.p.locator('.gc').filter({ hasText: /Forbudte ord/ }).first().click();
 await vært.p.waitForTimeout(2000);
 console.log('taboo – vært:', (await tekst(vært.p)).slice(0, 90));
 console.log('taboo – gæst:', (await tekst(gæst.p)).slice(0, 90));

@@ -100,7 +100,7 @@ Udfyldes under **Policy → App content**:
 | Sundhed | Nej |
 | Offentlig myndighed | Nej |
 | Brugergenereret indhold | **Nej** – egne spørgsmål gemmes kun lokalt og deles ikke |
-| Datasikkerhed | Ingen indsamling og ingen deling. Data sendes kun, hvis brugeren selv starter et fælles rum; indholdet er ende-til-ende-krypteret med rumkoden (ntfy.sh ser kun krypteret tekst). |
+| Datasikkerhed | Ingen indsamling og ingen deling. Data sendes kun, hvis brugeren selv starter et fælles rum; indholdet er ende-til-ende-krypteret med rumkoden (tjenesten ser kun krypteret tekst). |
 
 ### Content rating (IARC)
 

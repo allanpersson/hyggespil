@@ -133,6 +133,47 @@
   function erVaert() { const d = data(); return !!d && !!enhed && d.vaert === enhed; }
   function mitNavn() { return med ? med.navn : ''; }
   function erMinTur() { const d = data(); return !!d && d.tur != null && d.spillere[d.tur] && d.spillere[d.tur].enhed === enhed; }
+  function gruppeInfo() {
+    try {
+      const navn = (window.hsGruppeNavn && hsGruppeNavn()) || '';
+      const ps = (typeof players !== 'undefined' && Array.isArray(players) ? players : [])
+        .map(p => p && p.n).filter(Boolean);
+      return { navn, ps };
+    } catch (e) { return { navn: '', ps: [] }; }
+  }
+  function kendteNavne() {
+    const ud = [], set = new Set();
+    const add = n => { const t = String(n || '').trim(); if (!t) return; const k = t.toLowerCase(); if (!set.has(k)) { set.add(k); ud.push(t); } };
+    try { if (typeof players !== 'undefined' && Array.isArray(players)) players.forEach(p => add(p && p.n)); } catch (e) {}
+    try {
+      const g = JSON.parse(localStorage.getItem('hs_groups') || 'null');
+      if (g && Array.isArray(g.list)) g.list.forEach(x => (x.players || []).forEach(p => add(p && p.n)));
+    } catch (e) {}
+    return ud;
+  }
+  function personNavne() {
+    const ud = [], set = new Set();
+    const add = n => { const t = String(n || '').trim().toLowerCase(); if (t && !set.has(t)) { set.add(t); ud.push(t); } };
+    kendteNavne().forEach(add);
+    try { const d = data(); if (d && Array.isArray(d.spillere)) d.spillere.forEach(p => add(p && p.navn)); } catch (e) {}
+    return ud;
+  }
+  const normId = s => String(s || '').toLowerCase().replace(/[^a-zæøå0-9]/g, '');
+  function historikSæt(navne) {
+    return navne.map(n => {
+      try { return new Set((JSON.parse(localStorage.getItem('hs_set_n:' + n) || '[]') || []).map(normId)); }
+      catch (e) { return new Set(); }
+    });
+  }
+  function huskID(navne, id) {
+    navne.forEach(n => {
+      try {
+        const k = 'hs_set_n:' + n, arr = JSON.parse(localStorage.getItem(k) || '[]') || [];
+        if (!arr.includes(id)) arr.push(id);
+        localStorage.setItem(k, JSON.stringify(arr.slice(-1000)));
+      } catch (e) {}
+    });
+  }
   function biplyd(f) {
     try {
       const c = new (window.AudioContext || window.webkitAudioContext)();
@@ -159,7 +200,7 @@
     const el = spilEl();
     const vis = d && d.fase && d.fase !== 'lobby' && d.spoergsmaal;
     el.style.display = vis ? 'block' : 'none';
-    if (vis) { const dlg = document.querySelector('.modal'); if (dlg && dlg.querySelector('#rum-close')) dlg.remove(); }
+    if (vis) { const dlg = document.querySelector('.modal'); if (dlg && dlg.querySelector('#rum-close')) { if (dlg._ryd) dlg._ryd(); dlg.remove(); } }
     if (!vis) return;
     const q = d.spoergsmaal;
     if (q.slags === 'privat' || d.spil === 'forklar') { tegnForklar(el, d); return; }
@@ -277,17 +318,25 @@
   }
 
   function naesteRunde(valgtNoegle) {
-    const sel = document.getElementById('rum-pulje');
     const d = data();
-    const key = valgtNoegle || (sel && sel.value) || (d && d.spil) || 'harry';
+    const key = valgtNoegle || (d && d.spil) || 'harry';
     let liste = [];try{liste=pool(key)||[]}catch(e){}
-    if (!liste.length) { toast('Puljen er tom'); return; }
+    if (!liste.length) { toast(window.HSLANG === 'en' ? 'The pool is empty' : 'Puljen er tom'); return; }
+    const personer = personNavne(), hist = historikSæt(personer);
+    const idAf = it => { try { return typeof idOf === 'function' ? idOf(it) : JSON.stringify(it); } catch (e) { return JSON.stringify(it); } };
+    const setAf = it => { const id = normId(idAf(it)); return hist.some(h => h.has(id)); };
     let bag = [];
     try { bag = JSON.parse(localStorage.getItem('hs_rum_bag_' + key) || '[]'); } catch (e) {}
     if (!bag.length) bag = liste.map((_, i) => i).sort(() => Math.random() - 0.5);
+    while (bag.length && (!liste[bag[bag.length - 1]] || setAf(liste[bag[bag.length - 1]]))) bag.pop();
+    if (!bag.length) {
+      bag = liste.map((_, i) => i).filter(i => !setAf(liste[i])).sort(() => Math.random() - 0.5);
+      if (!bag.length) bag = liste.map((_, i) => i).sort(() => Math.random() - 0.5);
+    }
     const idx = bag.pop();
     try { localStorage.setItem('hs_rum_bag_' + key, JSON.stringify(bag)); } catch (e) {}
     const it = liste[idx];
+    try { huskID(personer, idAf(it)); } catch (e) {}
     const sl = slagsAf(it);
     let spoergsmaal = null, korrekt = null, privat = {};
     if (sl === 'quiz') {
@@ -322,99 +371,187 @@
   }
 
   function dialog() {
-    const d0 = data() || { spillere: [], buzzere: [], kode: '' };
     const online = !hass();
-    if (online && (!window.HSRUM || !window.HSRUM.kan())) { toast('Kræver internet eller Home Assistant'); return; }
+    const T = (da, en) => (window.HSLANG === 'en' ? en : da);
+    if (online && (!window.HSRUM || !window.HSRUM.kan())) { toast(T('Kræver internet eller Home Assistant', 'Requires internet or Home Assistant')); return; }
+    const gammel = document.querySelector('.modal #rum-close');
+    if (gammel) { const m = gammel.closest('.modal'); if (m) { if (m._ryd) m._ryd(); m.remove(); } }
     const el = document.createElement('div');
     el.className = 'modal'; el.style.zIndex = '99';
     el.innerHTML = '<div class="mbox" style="width:min(560px,100%);max-height:92vh;overflow:auto">'
-      + '<h2 style="margin-top:0">📱 Spil sammen fra hver telefon</h2>'
-      + '<p class="hint" style="text-align:left">Én telefon opretter rummet. De andre deltager med koden og får deres egen skærm. Spørgsmålene går på omgang, og kun den, hvis tur det er, kan svare.</p>'
-      + (online ? '<p class="hint" style="text-align:left">Rummet virker over internettet via den åbne beskedtjeneste ntfy.sh. Indholdet er krypteret med rumkoden, og der sendes kun kaldenavn og et tilfældigt enheds-id.</p>' : '')
-      + '<h3 style="margin:14px 0 6px">① Rummet</h3>'
-      + '<div id="rum-kodevis">' + (d0.kode ? '<div class="rumkode">' + esc(d0.kode) + '</div>' : '<p class="hint" style="text-align:left">Der er endnu ikke oprettet et rum.</p>') + '</div>'
-      + '<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="rum-nyt">Nyt rum</button>'
-      + '<button class="btn ghost" id="rum-ryd">Ryd buzzere</button>'
-      + '<button class="btn ghost" id="rum-luk">Luk rum</button></div>'
-      + '<div class="rumliste" id="rum-spillere"></div>'
-      + '<h3 style="margin:14px 0 6px">② Fælles quiz (værten starter)</h3>'
-      + '<div class="row" style="justify-content:flex-start"><select class="in" id="rum-pulje" style="max-width:260px;text-align:left">'
-      + mulige().map(([k, t]) => '<option value="' + esc(k) + '">' + esc(t) + '</option>').join('') + '</select>'
-      + '<button class="btn green" id="rum-start">Start runde</button></div>'
-      + '<h3 style="margin:14px 0 6px">③ Din telefon</h3><div id="rum-mig"></div>'
-      + '<div class="row" style="margin-top:16px"><button class="btn ghost" id="rum-close">Luk</button></div></div>';
+      + '<h2 style="margin:0 0 6px">📱 ' + T('Spil sammen', 'Play together') + '</h2>'
+      + '<p class="hint" style="text-align:left;margin-top:0">' + T('Spil sammen fra hver telefon – én telefon opretter et rum, og de andre deltager med koden.', 'Play together from each phone – one phone creates a room and the others join with the code.') + '</p>'
+      + '<div id="rum-gruppe" class="hint" style="text-align:left;margin:0 0 4px"></div>'
+      + '<div id="rum-kodevis"></div>'
+      + '<div class="rumliste" id="rum-spillere" style="margin-top:8px"></div>'
+      + '<div id="rum-vaert" style="margin-top:10px"></div>'
+      + '<div id="rum-mig"></div>'
+      + '<details style="margin-top:12px;text-align:left"><summary class="hint" style="cursor:pointer">' + T('Sådan virker det', 'How it works') + '</summary><p class="hint" style="margin:6px 0 0">' + T('Rummet virker over internettet via en åben beskedtjeneste. Indholdet er krypteret med rumkoden, og der sendes kun kaldenavn og et tilfældigt enheds-id.', 'The room works over the internet via an open message service. Content is encrypted with the room code; only a nickname and a random device id are sent.') + '</p></details>'
+      + '<div class="row" style="margin-top:14px"><button type="button" class="btn ghost" id="rum-close">' + T('Luk', 'Close') + '</button></div>'
+      + '</div>';
     document.body.appendChild(el);
     const $ = id => el.querySelector('#' + id);
-
-    function tegn() {
+    let travl = false, sidsteNoegle = '';
+    let hostNavn = gruppeInfo().ps[0] || T('Vært', 'Host');
+    const ryd = () => { clearInterval(refresh); try { el.remove(); } catch (e) {} };
+    el._ryd = ryd;
+    const meld = t => toast(t);
+    const kopiér = kode => {
+      try { navigator.clipboard.writeText(kode).then(() => toast(T('Koden er kopieret', 'Code copied')), () => toast(T('Markér koden og kopiér den', 'Select the code and copy it'))); }
+      catch (e) { toast(T('Markér koden og kopiér den', 'Select the code and copy it')); }
+    };
+    const opretRum = async () => {
+      if (travl) return;
+      const gi = gruppeInfo();
+      const vsel = $('rum-vert-navn');
+      const navn = (vsel && vsel.value) || hostNavn || gi.ps[0] || T('Vært', 'Host');
+      hostNavn = navn;
+      travl = true; tegn(true);
+      try {
+        if (online && window.HSRUM) {
+          await window.HSRUM.opret();
+          const k = String((data() || {}).kode || window.HSRUM.kode || '').trim();
+          if (!k) throw new Error(T('Kunne ikke oprette rummet', 'Could not create the room'));
+          gemMed({ kode: k, navn: navn, enhed: enhed });
+          await kald({ handling: 'deltag', kode: k, navn: navn });
+        } else {
+          const k = String(Math.floor(1000 + Math.random() * 9000));
+          await kald({ handling: 'opret', kode: k });
+          const k2 = String((data() || {}).kode || k);
+          gemMed({ kode: k2, navn: navn, enhed: enhed });
+          await kald({ handling: 'deltag', kode: k2, navn: navn });
+        }
+        biplyd();
+      } catch (e) {
+        meld(e && e.message ? e.message : T('Kunne ikke oprette rummet', 'Could not create the room'));
+      } finally { travl = false; tegn(true); }
+    };
+    const joinRum = async () => {
+      if (travl) return;
+      const ki = $('rum-kode'), ni = $('rum-navn');
+      const kodeVal = String(ki ? ki.value : '').trim().toUpperCase(), navn = String(ni ? ni.value : '').trim();
+      if (!/^\d{3,8}$/.test(kodeVal) && !/^[0-9]{4}-?[A-Za-z]{2}$/.test(kodeVal)) return meld(T('Skriv koden fra værten', 'Enter the code from the host'));
+      if (!navn) return meld(T('Skriv dit navn', 'Enter your name'));
+      travl = true; tegn(true);
+      try {
+        if (online && window.HSRUM) {
+          await window.HSRUM.deltag(kodeVal, navn);
+          gemMed({ kode: String(window.HSRUM.kode || kodeVal).trim(), navn: navn, enhed: enhed });
+        } else {
+          gemMed({ kode: kodeVal, navn: navn, enhed: enhed });
+          await kald({ handling: 'deltag', kode: kodeVal, navn: navn });
+        }
+        biplyd();
+      } catch (e) {
+        meld(e && e.message ? e.message : T('Kunne ikke deltage i rummet', 'Could not join the room'));
+      } finally { travl = false; tegn(true); }
+    };
+    function tegn(tvang) {
       const d = data() || { spillere: [], buzzere: [], kode: '' };
-      const vis = $('rum-kodevis');
-      if (vis) vis.innerHTML = d.kode
-        ? '<div class="rumkode">' + esc(d.kode) + '</div>'
-        : '<p class="hint" style="text-align:left">Der er endnu ikke oprettet et rum.</p>';
-      if (d.kode && $('rum-spillere')) {
-        $('rum-spillere').innerHTML = d.spillere.length ? d.spillere.map((p, i) =>
-          '<div class="r' + (p.enhed === enhed ? ' mig' : '') + '"><span class="n">' + (i + 1) + '</span>' + esc(p.navn)
-          + (d.tur === i ? ' <span style="opacity:.7">(tur)</span>' : '') + '<span class="p">' + esc(p.point) + ' point</span></div>').join('')
-          : '<p class="hint" style="text-align:left">Ingen deltagere endnu.</p>';
+      const gi = gruppeInfo();
+      const gg = $('rum-gruppe');
+      if (gg) gg.textContent = gi.navn ? T('Gruppe: ', 'Group: ') + gi.navn : '';
+      const haRum = !!d.kode;
+      const medKode = med && med.kode ? String(med.kode) : '';
+      const visKode = haRum ? d.kode : (medKode || (window.HSRUM && window.HSRUM.kode) || '');
+      const jegErVaert = online ? !!(window.HSRUM && window.HSRUM.erVaert()) : (haRum && d.vaert === enhed);
+      const key = JSON.stringify([visKode, haRum, jegErVaert, !!med, travl, d.spillere.map(p => [p.navn, p.point || 0, p.enhed === enhed]), d.tur, d.spil]);
+      if (!tvang && key === sidsteNoegle) return;
+      sidsteNoegle = key;
+      const dlg = document.querySelector('.modal #rum-close');
+      const kodevis = $('rum-kodevis'), liste = $('rum-spillere'), vaert = $('rum-vaert'), mig = $('rum-mig');
+      if (!kodevis) return;
+      if (visKode && (haRum || jegErVaert || medKode)) {
+        kodevis.innerHTML = '<div class="rumkode">' + esc(visKode) + '</div>'
+          + '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="rum-copy" style="padding:8px 14px;border-radius:12px">📋 ' + T('Kopiér kode', 'Copy code') + '</button></div>'
+          + '<p class="hint" style="margin:6px 0 0">' + (jegErVaert ? T('Dit rum – del koden med de andre.', 'Your room – share the code with the others.') : (haRum ? T('Du er med i rummet.', 'You are in the room.') : T('Finder rummet…', 'Looking for the room…'))) + '</p>';
+        $('rum-copy').onclick = () => kopiér(visKode);
+      } else {
+        const navnValg = gi.ps.length > 1
+          ? '<label class="hint" style="display:block;text-align:left;margin:8px 0 2px">' + T('Du deltager som', 'You join as') + '</label>'
+            + '<select class="in" id="rum-vert-navn" style="font-size:16px;text-align:left;max-width:220px">'
+            + gi.ps.map(n => '<option' + (n === hostNavn ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>'
+          : (gi.ps.length === 1 ? '<p class="hint" style="text-align:left;margin:2px 0 8px">' + T('Du deltager som ', 'You join as ') + '<b>' + esc(gi.ps[0]) + '</b></p>' : '');
+        kodevis.innerHTML = '<div class="card" style="padding:14px;text-align:left;margin:10px 0">'
+          + '<b style="font-size:16px">' + T('Opret et rum', 'Create a room') + '</b>'
+          + '<p class="hint" style="text-align:left;margin:4px 0 10px">' + T('Du bliver vært og får en kode, som de andre kan deltage med.', 'You become host and get a code the others can join with.') + '</p>'
+          + navnValg
+          + '<button type="button" class="btn green" id="rum-nyt"' + (travl ? ' disabled' : '') + '>' + (travl ? T('Opretter rum…', 'Creating room…') : '➕ ' + T('Opret rum', 'Create room')) + '</button></div>';
+        $('rum-nyt').onclick = opretRum;
+        if ($('rum-vert-navn')) $('rum-vert-navn').onchange = e => { hostNavn = e.target.value; };
       }
-      const mig = $('rum-mig');
-      if (!mig) return;
+      if (haRum) {
+        liste.innerHTML = d.spillere.length ? d.spillere.map((p, i) =>
+          '<div class="r' + (p.enhed === enhed ? ' mig' : '') + '"><span class="n">' + (i + 1) + '</span>' + esc(p.navn)
+          + (d.tur === i ? ' <span style="opacity:.7">' + T('(tur)', '(turn)') + '</span>' : '') + '<span class="p">' + esc(p.point || 0) + ' ' + T('point', 'pts') + '</span></div>').join('')
+          : '<p class="hint" style="text-align:left;margin:4px 0">' + T('Ingen deltagere endnu – del koden.', 'No one has joined yet – share the code.') + '</p>';
+      } else liste.innerHTML = '';
+      if (haRum && jegErVaert) {
+        const iGang = !!d.fase && d.fase !== 'lobby';
+        vaert.innerHTML = '<div class="card" style="padding:12px 14px;text-align:left;margin:8px 0">'
+          + '<b>🎮 ' + (iGang ? T('Spil i gang', 'Game in progress') : T('Vælg spil på forsiden', 'Choose a game on the home screen')) + '</b>'
+          + '<p class="hint" style="text-align:left;margin:4px 0 8px">' + (iGang
+            ? T('Afslut spillet for at vælge et nyt. Du kan også lukke vinduet og se spillet.', 'End the game to choose a new one. You can also close this window and see the game.')
+            : T('Luk dette vindue, og tryk på et spilkort – så starter spillet på alle telefoner. Spørgsmålene går på omgang, og kun den, hvis tur det er, svarer.', 'Close this window and tap a game card – then the game starts on all phones. Questions take turns, and only the player whose turn it is answers.')) + '</p>'
+          + '<div class="row" style="justify-content:flex-start">'
+          + (iGang ? '<button type="button" class="btn ghost" id="rum-afslut" style="padding:8px 12px">' + T('Afslut spillet', 'End game') + '</button>' : '')
+          + '<button type="button" class="btn green" id="rum-vaelg" style="padding:8px 14px">' + (iGang ? T('Luk', 'Close') : T('Luk og vælg spil', 'Close and choose a game')) + '</button>'
+          + '</div></div>';
+        if ($('rum-vaelg')) $('rum-vaelg').onclick = ryd;
+        if ($('rum-afslut')) $('rum-afslut').onclick = () => {
+          kald({ handling: 'afslut' }).catch(e => toast(e.message)).finally(() => { const sp = document.getElementById('rumspil'); if (sp) sp.style.display = 'none'; ryd(); });
+        };
+      } else if (haRum) {
+        vaert.innerHTML = '<p class="hint" style="text-align:left;margin:6px 0">⏳ ' + T('Venter på at værten starter et spil… Du kan lukke vinduet og kigge rundt på forsiden imens.', 'Waiting for the host to start a game… You can close this window and browse the home screen meanwhile.') + '</p>';
+      } else vaert.innerHTML = '';
       if (med && med.kode) {
-        const medI = d.spillere.findIndex(p => p.enhed === enhed);
-        mig.innerHTML = '<p class="hint" style="text-align:left">Du er <b>' + esc(med.navn) + '</b> i rum <b>' + esc(med.kode) + '</b>'
-          + (medI < 0 ? ' – venter på at rummet findes…' : '') + '</p>'
-          + '<button class="rumbuzz" id="rum-buzz">JEG VED DET!</button>'
-          + '<div class="row" style="margin-top:8px"><button class="btn ghost" id="rum-forlad">Forlad rummet</button></div>';
+        mig.innerHTML = '<div class="card" style="padding:12px 14px;text-align:left;margin:10px 0"><b>' + esc(med.navn) + '</b> <span class="hint">' + T('– i rum ', '– in room ') + esc(med.kode) + '</span>'
+          + (!haRum ? '<div class="hint" style="margin-top:4px">' + T('Finder rummet…', 'Looking for the room…') + '</div>' : '')
+          + '<div class="row" style="justify-content:flex-start;margin-top:8px">'
+          + (jegErVaert ? '<button type="button" class="btn ghost" id="rum-luk" style="padding:7px 12px;font-size:13px">' + T('Luk rum', 'Close room') + '</button>' : '<button type="button" class="btn ghost" id="rum-forlad" style="padding:7px 12px;font-size:13px">' + T('Forlad rummet', 'Leave room') + '</button>')
+          + '</div></div>'
+          + '<details style="margin-top:6px"><summary class="hint" style="cursor:pointer">' + T('Buzzere', 'Buzzers') + '</summary>'
+          + '<div class="row" style="justify-content:flex-start;margin-top:6px"><button type="button" class="rumbuzz" id="rum-buzz" style="padding:16px 12px;font-size:18px">' + T('JEG VED DET!', 'I KNOW IT!') + '</button>'
+          + (jegErVaert ? '<button type="button" class="btn ghost" id="rum-ryd" style="padding:8px 12px">' + T('Ryd buzzere', 'Clear buzzers') + '</button>' : '') + '</div></details>';
         $('rum-buzz').onclick = () => {
           kald({ handling: 'buzz', kode: med.kode, navn: med.navn })
             .then(() => { biplyd(); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} })
-            .catch(() => toast('Kunne ikke sende'));
+            .catch(e => toast(e && e.message ? e.message : T('Kunne ikke sende', 'Could not send')));
         };
-        $('rum-forlad').onclick = () => { kald({ handling: 'forlad' }); gemMed(null); tegn(); };
-        if (medI < 0 && d.kode) kald({ handling: 'deltag', kode: d.kode, navn: med.navn }).catch(() => {});
+        if ($('rum-forlad')) $('rum-forlad').onclick = () => {
+          kald({ handling: 'forlad' }).catch(() => {}).finally(() => { if (window.HSRUM) { try { window.HSRUM.forlad(); } catch (e) {} } gemMed(null); travl = false; tegn(true); });
+        };
+        if ($('rum-luk')) $('rum-luk').onclick = () => {
+          kald({ handling: 'luk' }).catch(() => {}).finally(() => { if (window.HSRUM) { try { window.HSRUM.forlad(); } catch (e) {} } gemMed(null); ryd(); });
+        };
+        if ($('rum-ryd')) $('rum-ryd').onclick = () => kald({ handling: 'ryd' }).then(() => setTimeout(() => tegn(true), 200)).catch(e => toast(e.message));
       } else {
-        mig.innerHTML = '<div class="row" style="justify-content:flex-start">'
-          + '<input class="in" id="rum-kode" maxlength="9" placeholder="Rumkode" autocomplete="off" style="max-width:150px;text-align:center;text-transform:uppercase">'
-          + '<input class="in" id="rum-navn" maxlength="16" placeholder="Dit navn" style="max-width:170px">'
-          + '<button class="btn" id="rum-join">Deltag</button></div>';
-        $('rum-join').onclick = () => {
-          const kode = String($('rum-kode').value || '').trim(), navn = String($('rum-navn').value || '').trim();
-          if (!/^\d{3,8}$/.test(kode) && !/^[0-9]{4}-?[A-Za-z]{2}$/.test(kode)) return toast('Skriv koden fra værten');
-          if (!navn) return toast('Skriv dit navn');
-          gemMed({ kode, navn, enhed });
-          const send = (online && window.HSRUM && !window.HSRUM.erVaert())
-            ? window.HSRUM.deltag(kode, navn)
-            : kald({ handling: 'deltag', kode, navn });
-          Promise.resolve(send).then(() => tegn()).catch(e => toast(e.message));
-        };
+        const kn = kendteNavne();
+        const navnChips = kn.length
+          ? '<div class="hint" style="text-align:left;margin:8px 0 4px">' + T('Kendte personer – tryk for at vælge navn:', 'Known people – tap to choose a name:') + '</div>'
+            + '<div class="row" style="justify-content:flex-start">' + kn.map(n => '<button type="button" class="btn ghost rumnavn" data-navn="' + esc(n) + '" style="padding:6px 10px;border-radius:10px;font-size:13px">' + esc(n) + '</button>').join('') + '</div>'
+          : '';
+        mig.innerHTML = '<div class="card" style="padding:14px;text-align:left;margin:10px 0"><b style="font-size:16px">' + T('Har du en kode? Deltag i et rum', 'Have a code? Join a room') + '</b>'
+          + '<p class="hint" style="text-align:left;margin:4px 0 8px">' + T('Skriv koden fra værten og dit navn.', 'Enter the code from the host and your name.') + '</p>'
+          + '<div class="row" style="justify-content:flex-start"><input class="in" id="rum-kode" maxlength="9" placeholder="' + T('Rumkode', 'Room code') + '" autocomplete="off" style="max-width:150px;text-align:center;text-transform:uppercase;font-size:17px">'
+          + '<input class="in" id="rum-navn" maxlength="16" placeholder="' + T('Dit navn', 'Your name') + '" autocomplete="off" style="font-size:17px;flex:1;min-width:110px;max-width:190px">'
+          + '<button type="button" class="btn" id="rum-join"' + (travl ? ' disabled' : '') + '>' + (travl ? T('Deltager…', 'Joining…') : T('Deltag', 'Join')) + '</button></div>'
+          + navnChips + '</div>';
+        $('rum-join').onclick = joinRum;
+        if ($('rum-kode')) $('rum-kode').onkeydown = e => { if (e.key === 'Enter') joinRum(); };
+        if ($('rum-navn')) $('rum-navn').onkeydown = e => { if (e.key === 'Enter') joinRum(); };
+        el.querySelectorAll('.rumnavn').forEach(b => b.onclick = () => { const inp = $('rum-navn'); if (inp) { inp.value = b.dataset.navn; inp.focus(); } });
       }
     }
-    tegn();
-
-    $('rum-nyt').onclick = () => {
-      /* værten er automatisk med – med sit eget spillernavn */
-      const navn = (window.players && players[0] && players[0].n) || (window.HSLANG === 'en' ? 'Host' : 'Vært');
-      const efter = kode => {
-        gemMed({ kode: kode, navn: navn, enhed: enhed });
-        kald({ handling: 'deltag', kode: kode, navn: navn })
-          .then(() => { biplyd(); setTimeout(tegn, 300); })
-          .catch(e => toast(e.message));
-      };
-      if (online && window.HSRUM) {
-        window.HSRUM.opret().then(() => { const d = data() || {}; efter(d.kode || d.rum || ''); }).catch(e => toast(e.message));
-      } else {
-        const k = String(Math.floor(1000 + Math.random() * 9000));
-        kald({ handling: 'opret', kode: k }).then(() => efter(k)).catch(e => toast(e.message));
-      }
-    };
-    $('rum-ryd').onclick = () => kald({ handling: 'ryd' }).then(() => setTimeout(tegn, 250)).catch(e => toast(e.message));
-    $('rum-luk').onclick = () => kald({ handling: 'luk' }).then(() => setTimeout(() => el.remove(), 250)).catch(e => toast(e.message));
-    $('rum-start').onclick = () => {
-      if (!med) return toast('Deltag selv først');
-      kald({ handling: 'deltag', kode: (data() || {}).kode || '', navn: med.navn }).finally(naesteRunde);
-    };
-    $('rum-close').onclick = () => el.remove();
+    $('rum-close').onclick = ryd;
+    tegn(true);
+    const refresh = setInterval(() => { try { if (!travl) tegn(); } catch (e) {} }, 700);
+    /* Efter genstart: en gæst, der allerede var med i et rum, finder rummet igen. */
+    if (online && med && med.kode && window.HSRUM && !window.HSRUM.kode && !travl) {
+      travl = true; tegn(true);
+      window.HSRUM.deltag(med.kode, med.navn).then(() => { travl = false; tegn(true); })
+        .catch(e => { travl = false; toast(e && e.message ? e.message : T('Fandt ikke rummet', 'Room not found')); tegn(true); });
+    }
   }
 
   /* ---------------- altid opdateret ---------------- */
@@ -432,6 +569,18 @@
   }, 1200);
 
   window.hsRum = dialog;
+  window.hsRumInfo = () => {
+    try {
+      const d = data() || {};
+      return {
+        med: med ? { kode: med.kode, navn: med.navn } : null,
+        erVaert: erVaert(),
+        iAktivtRum: !!(med && med.kode && ((d && d.kode === med.kode) || (window.HSRUM && window.HSRUM.kode))),
+        kode: d.kode || (window.HSRUM && window.HSRUM.kode) || '',
+      };
+    } catch (e) { return null; }
+  };
+  window.hsRumNaeste = key => naesteRunde(key);
   const home0 = window.home;
   window.home = function () {
     const r = home0.apply(this, arguments);
@@ -439,14 +588,31 @@
       if (!med || !med.kode) return r;
       const m = document.getElementById('main');
       if (!m || document.getElementById('rumbanner')) return r;
+      const en = window.HSLANG === 'en', T = (da, e) => en ? e : da;
+      const d0 = data() || { spillere: [] };
+      const gi = gruppeInfo();
+      const online = !hass();
+      const iRum = (d0 && d0.kode === med.kode) || (window.HSRUM && window.HSRUM.kode);
+      const jegErVaert = online ? !!(window.HSRUM && window.HSRUM.erVaert()) : (d0 && d0.vaert === enhed);
+      const antal = d0.spillere ? d0.spillere.length : 0;
       const d = document.createElement('div');
       d.id = 'rumbanner'; d.className = 'card glass';
       d.style.cssText = 'margin:0 0 14px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap';
-      d.innerHTML = '<b>📱 ' + (window.HSLANG === 'en' ? 'Room ' : 'Rum ') + esc(med.kode) + '</b>'
-        + '<span class="hint" style="flex:1">' + (window.HSLANG === 'en' ? 'You are playing together' : 'I spiller sammen') + '</span>'
-        + '<button class="btn ghost" id="rum-banner-forlad">' + (window.HSLANG === 'en' ? 'Leave' : 'Forlad') + '</button>';
+      d.innerHTML = '<b>📱 ' + T('Rum ', 'Room ') + esc(med.kode) + '</b>'
+        + '<span class="hint" style="flex:1;min-width:140px;text-align:left">'
+        + (gi.navn ? esc(gi.navn) + ' · ' : '') + (iRum ? antal + ' ' + T('med', 'joined') + ' · ' : '')
+        + (jegErVaert ? T('Tryk på et spil nedenfor for at starte', 'Tap a game below to start') : T('Værten vælger spillet', 'The host chooses the game'))
+        + '</span>'
+        + '<button type="button" class="btn" id="rum-banner-open" style="padding:7px 12px;font-size:13px">' + T('Åbn rum', 'Open room') + '</button>'
+        + '<button type="button" class="btn ghost" id="rum-banner-forlad" style="padding:7px 12px;font-size:13px">' + (jegErVaert ? T('Luk rum', 'Close room') : T('Forlad', 'Leave')) + '</button>';
       m.insertBefore(d, m.firstChild);
-      d.querySelector('#rum-banner-forlad').onclick = () => { kald({ handling: 'forlad' }).finally(() => { gemMed(null); render(); }); };
+      d.querySelector('#rum-banner-open').onclick = () => dialog();
+      d.querySelector('#rum-banner-forlad').onclick = () => {
+        kald({ handling: jegErVaert ? 'luk' : 'forlad' }).catch(() => {}).finally(() => {
+          if (window.HSRUM) { try { window.HSRUM.forlad(); } catch (e) {} }
+          gemMed(null); render();
+        });
+      };
     } catch (e) {}
     return r;
   };
@@ -460,16 +626,19 @@
   const hs0 = window.hsStart;
   window.hsStart = function (id) {
     try {
-      if (med && erVaert()) {
+      const en = window.HSLANG === 'en';
+      const info = window.hsRumInfo ? window.hsRumInfo() : null;
+      if (info && info.iAktivtRum) {
         const g = (window.GAMES || []).find(x => x.id === id);
-        if (g && g.key && g.kind !== 'mix' && g.kind !== 'menu') {
-          let l = [];
-          try { l = pool(g.key); } catch (e) {}
-          if (l && l.length >= 10) { naesteRunde(g.key); return; }
+        let l = [];
+        try { if (g && g.key) l = pool(g.key) || []; } catch (e) {}
+        const kanDeles = !!(g && g.key && g.kind !== 'mix' && g.kind !== 'menu' && l.length >= 10);
+        if (info.erVaert) {
+          if (kanDeles) { if (window.hsRumNaeste) window.hsRumNaeste(g.key); return; }
+          toast(en ? 'This game cannot be played in the room – choose another' : 'Dette spil kan ikke spilles i rummet – vælg et andet');
+          return;
         }
-      }
-      if (med && !erVaert()) {
-        toast(window.HSLANG === 'en' ? 'You are in a room – the host starts the game' : 'Du er i et rum – værten starter spillet');
+        toast(en ? 'The host chooses the game – feel free to browse meanwhile' : 'Værten vælger spillet – du kan kigge rundt imens');
         return;
       }
     } catch (e) {}

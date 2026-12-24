@@ -30,7 +30,7 @@ Udvikleren modtager **ingen** af disse oplysninger. Der er ingen konto, ingen an
 - **Home Assistant-udgaven** henter kun spillets egne filer fra din egen Home Assistant-installation. Oplæsning kan valgfrit bruge Home Assistants lokale TTS-tjeneste.
 - **Android- og iOS-appen** henter spillets filer fra appen og virker uden internet. Appen bruger internettet til:
   - **annoncer** fra Google AdMob (kun Android-appen), jf. afsnit 4, og
-  - valgfri **fælles spil fra hver sin telefon**, hvor små, krypterede beskeder sendes gennem den åbne beskedtjeneste ntfy.sh. Indholdet krypteres med rumkoden, og der sendes kun et kaldenavn og et tilfældigt enheds-id. Uden et rum sendes intet, og
+  - valgfri **fælles spil fra hver sin telefon**, hvor små, krypterede beskeder sendes gennem åbne ntfy-kompatible beskedtjenester (ntfy.mzte.de, ntfy.adminforge.de eller ntfy.sh). Indholdet krypteres med rumkoden, og der sendes kun et kaldenavn og et tilfældigt enheds-id. Uden et rum sendes intet, og
   - i **Android-builds til lukket test** TwelveTesters SDK (se afsnit 5).
 - Eksterne links (fx GitHub) åbnes først i telefonens browser, når du selv trykker på dem.
 - Spillet bruger ikke internettet til at hente spørgsmål, musik eller opdateringer under spil.

@@ -1,7 +1,7 @@
 ﻿# 🃏 Hygge Games
 
 Hyggelige selskabsspil til familie og venner – i Home Assistant og som Android-app: quiz, gåder, ordspil og udfordringer til én fælles skærm, med en voksende engelsk sektion og en særskilt dansk sektion. Spil derhjemme med familien, eller tag spillet med på farten.
-Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den valgfrie tilstand med fælles spil fra hver sin telefon går gennem beskedtjenesten ntfy.sh – se «Privatliv» nedenfor.
+Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den valgfrie tilstand med fælles spil fra hver sin telefon går gennem åbne ntfy-kompatible beskedtjenester – se «Privatliv» nedenfor.
 
 **🇬🇧 [Read this page in English](README.md)** · Dette er den danske udgave.
 
@@ -117,8 +117,8 @@ egne automatiseringer. Tjenesten `hyggespil.rum` kan også kaldes manuelt (`opre
 `buzz`, `ryd`, `luk`, `start`, `svar`, `naeste`, `afslut`).
 
 **Fra hver sin telefon uden Home Assistant:** Tilstanden med fælles spil fra hver sin telefon
-(`rum-online.js`) forbinder telefonerne via den åbne beskedtjeneste **ntfy.sh**. Det sker kun, når
-du selv opretter eller deltager i et rum; indholdet krypteres med rumkoden, så ntfy.sh kun ser
+(`rum-online.js`) forbinder telefonerne via åbne **ntfy-kompatible** beskedtjenester (ntfy.mzte.de, ntfy.adminforge.de eller ntfy.sh). Det sker kun, når
+du selv opretter eller deltager i et rum; indholdet krypteres med rumkoden, så tjenesten kun ser
 krypteret tekst, og der sendes kun kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller
 telefonnummer. Uden et rum sendes intet, og almindeligt spil på én skærm virker helt lokalt.
 
@@ -222,7 +222,7 @@ udviklerens eget spil – ingen navne, point, svarede spørgsmål eller gemte sp
 - Spillernavne, aldre, point, grupper og egne spørgsmål gemmes kun i browseren på den enhed, I spiller på. Der er ingen konto og ingen server ud over din egen Home Assistant.
 - Spændingsmusik gemmes også kun på enheden (i browserens IndexedDB) og uploades ikke.
 - Spillets tilstand (spil, sekunder, puls) sendes kun til din egen Home Assistant via tjenesten `hyggespil.status` – aldrig ud af huset.
-- **Undtagelsen er fælles spil fra hver sin telefon:** Når du selv opretter eller deltager i et online-rum (fx fra Android-appen), går små beskeder gennem den åbne beskedtjeneste **ntfy.sh**. Indholdet krypteres med rumkoden, så ntfy.sh kun ser krypteret tekst, og der sendes kun kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller telefonnummer. Uden et rum sendes intet.
+- **Undtagelsen er fælles spil fra hver sin telefon:** Når du selv opretter eller deltager i et online-rum (fx fra Android-appen), går små beskeder gennem åbne **ntfy-kompatible** beskedtjenester (ntfy.mzte.de, ntfy.adminforge.de eller ntfy.sh). Indholdet krypteres med rumkoden, så tjenesten kun ser krypteret tekst, og der sendes kun kaldenavn og et tilfældigt enheds-id – ingen konto, e-mail eller telefonnummer. Uden et rum sendes intet.
 - Under almindeligt spil henter spillet intet fra internettet: ingen skrifttyper, statistik eller reklamer.
 - Spillets filer ligger på `/hyggespil_files/` i din Home Assistant og kan – ligesom filer i `/local/` – læses uden login af dem, der kan nå din Home Assistant. Filerne indeholder kun selve spillet, ingen oplysninger om jer.
 

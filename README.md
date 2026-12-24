@@ -1,7 +1,7 @@
 ﻿# 🃏 Hygge Games
 
 Cozy party games for family and friends – in Home Assistant and as an Android app: quizzes, riddles, word games and challenges for one shared screen, with a growing English section and a dedicated Danish section. Play at home with the family or bring the game on the go.
-The game runs locally inside your Home Assistant and needs no account or cloud. The optional shared-phone mode uses the ntfy.sh message service – see “Privacy” below.
+The game runs locally inside your Home Assistant and needs no account or cloud. The optional shared-phone mode uses open ntfy-compatible message services – see “Privacy” below.
 
 **🇩🇰 [Læs denne side på dansk](README.da.md)** · This is the English edition.
 
@@ -87,7 +87,7 @@ One phone (or tablet/TV) is the **board** where the game runs. The other phones 
 
 Everything goes through Home Assistant’s own connection – no external server, no account. The room lives in `sensor.hyggespil_spil` as the attributes `rum`, `rum_aktiv` and `rum_buzzere`, so it can be used in your own automations. The `hyggespil.rum` service can also be called manually (`opret`, `deltag`, `forlad`, `buzz`, `ryd`, `luk`, `start`, `svar`, `naeste`, `afslut`).
 
-**From separate phones without Home Assistant:** the shared-room mode (`rum-online.js`) connects the phones through the open **ntfy.sh** message service. This only happens when you create or join a room yourself; the content is encrypted with the room code, so ntfy.sh only sees encrypted text, and only a nickname and a random device ID are sent – no account, email or phone number. Without a room nothing is sent, and ordinary one-screen play is completely local.
+**From separate phones without Home Assistant:** the shared-room mode (`rum-online.js`) connects the phones through open **ntfy-compatible** message services (ntfy.mzte.de, ntfy.adminforge.de or ntfy.sh). This only happens when you create or join a room yourself; the content is encrypted with the room code, so the service only sees encrypted text, and only a nickname and a random device ID are sent – no account, email or phone number. Without a room nothing is sent, and ordinary one-screen play is completely local.
 
 **Shared quiz with your own screen (beta):** the host chooses a pool and presses **Start round**. Every participant then gets the question on their own phone, and the turn passes around:
 
@@ -175,7 +175,7 @@ A welcome window asks you to choose your own 🔞 code (4–8 digits) and shows 
 - Player names, ages, points, groups and your own questions are stored only in the browser on the device you play on. There is no account and no server other than your own Home Assistant.
 - Tension music is also stored only on the device (in the browser’s IndexedDB) and is not uploaded.
 - The game state (game, seconds, pulse) is sent only to your own Home Assistant through the `hyggespil.status` service – never outside your home.
-- **The exception is shared play from separate phones:** when you create or join an online room yourself (e.g. from the Android app), small messages go through the open **ntfy.sh** message service. The content is encrypted with the room code, so ntfy.sh only sees encrypted text, and only a nickname and a random device ID are sent – no account, email or phone number. Without a room nothing is sent.
+- **The exception is shared play from separate phones:** when you create or join an online room yourself (e.g. from the Android app), small messages go through open **ntfy-compatible** message services (ntfy.mzte.de, ntfy.adminforge.de or ntfy.sh). The content is encrypted with the room code, so the service only sees encrypted text, and only a nickname and a random device ID are sent – no account, email or phone number. Without a room nothing is sent.
 - During ordinary play the game fetches nothing from the internet: no fonts, statistics or ads.
 - The game files are under `/hyggespil_files/` in your Home Assistant and, like files in `/local/`, can be read without login by anyone who can reach your Home Assistant. The files contain only the game itself, no information about you.
 

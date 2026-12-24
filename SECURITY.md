@@ -45,7 +45,7 @@ Appen er en tynd WebView omkring de samme filer som Home Assistant-udgaven. Den 
 
 | Indstilling | Værdi | Hvorfor |
 |---|---|---|
-| Netværkstilladelse | kun til fælles rum | spillet virker offline; netværket bruges kun, når du selv opretter/deltager i et rum (krypteret via ntfy.sh) |
+| Netværkstilladelse | kun til fælles rum | spillet virker offline; netværket bruges kun, når du selv opretter/deltager i et rum (krypteret via åbne ntfy-kompatible tjenester) |
 | `allowBackup` | `false` | spillets data og aldersbekræftelsen skal ikke kopieres til skyen |
 | Filadgang | `allowFileAccess=false`, `allowContentAccess=false` | WebView kan ikke læse telefonens filer |
 | Mixed content | aldrig | ingen http-indhold |

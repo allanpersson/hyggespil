@@ -11,11 +11,17 @@
 (function () {
   if (window.HSRUM) return;
 
-  const BASE = 'https://ntfy.sh';
+  /* Flere åbne beskedtjenester med samme ntfy-protokol. ntfy.sh afviser i
+     perioder POST fra visse netværk, så vi prøver en stabil rækkefølge og
+     falder tilbage, hvis den første ikke kan svare. Alle rum bruger samme
+     valgte server, og gæsten finder den automatisk ud fra rumkoden. */
+  const BASER = ['https://ntfy.mzte.de', 'https://ntfy.adminforge.de', 'https://ntfy.sh'];
   /* På en lokal udviklingsserver (tools/serve.js) bruges dens eget lille relay,
      så fælles spil kan prøves uden en ekstern tjeneste. */
-  const LOKAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  const LOKAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && !window.HSRUM_TVING_ONLINE;
   const ENHED = 'hs_enhed', PRIV = 'hs_privn';
+  const netFejl = () => (window.HSLANG === 'en' ? 'Could not connect to the game server. Check your internet connection.' : 'Kunne ikke få forbindelse til spilserveren. Tjek din internetforbindelse.');
+  const rumFejl = () => (window.HSLANG === 'en' ? 'Room not found. Check the code and try again.' : 'Fandt ikke rummet. Tjek koden, og prøv igen.');
   let enhed = '', noegle = '';
   try { enhed = localStorage.getItem(ENHED) || ''; } catch (e) {}
   if (!enhed) { enhed = 'e' + Math.random().toString(36).slice(2, 10); try { localStorage.setItem(ENHED, enhed); } catch (e) {} }
@@ -25,7 +31,9 @@
   let rum = null;          // værternes lokale sandhed
   let offentlig = null;    // seneste offentlige tilstand
   let kode = '';
+  let base = '';           // valgt beskedserver (tom = lokal relay eller endnu ikke valgt)
   let wsS = null, wsA = null, hjerte = null, synkTimer = null;
+  let forbindelser = [];
 
   /* ---------- kryptering (samme RC4 som spillet bruger til private kort) ---------- */
   function rc4(key, bytes) {
@@ -67,34 +75,59 @@
   const emneA = () => 'hyggespil-' + kode.toLowerCase().replace(/[^a-z0-9]/g, '') + '-a';
   const kan = () => typeof navigator === 'undefined' || navigator.onLine !== false;
 
-  async function send(topic, objekt) {
+  async function sendBase(b, topic, objekt) {
     const krop = krypt(objekt);
-    if (LOKAL) {
-      const r = await fetch('/rum/pub?t=' + encodeURIComponent(topic), { method: 'POST', body: krop });
-      if (!r.ok) throw new Error('kunne ikke sende til rummet');
-      return;
-    }
-    const r = await fetch(BASE + '/' + topic, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Title': 'Hyggespil' },
-      body: krop,
-    });
-    if (!r.ok) throw new Error(r.status === 429 ? 'for mange beskeder lige nu – prøv igen om lidt' : 'kunne ikke sende (internettet?)');
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 8000) : null;
+    try {
+      const r = await fetch(b + '/' + topic, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Title': 'Hyggespil' },
+        body: krop,
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (!r.ok) throw new Error(r.status === 429
+        ? (window.HSLANG === 'en' ? 'Too many messages right now – try again in a moment.' : 'for mange beskeder lige nu – prøv igen om lidt')
+        : netFejl());
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw new Error(netFejl());
+      if (e && /Failed to fetch|NetworkError|Load failed/i.test(String(e.message || ''))) throw new Error(netFejl());
+      throw e;
+    } finally { if (tid) clearTimeout(tid); }
   }
-  /* Abonnerer på et emne og giver den rå (krypterede) tekst videre. */
-  function abonner(topic, cb, vedLuk) {
-    if (LOKAL) {
-      const es = new EventSource('/rum/sub?t=' + encodeURIComponent(topic));
-      es.onmessage = e => cb(e.data);
-      es.onerror = () => { try { es.close(); } catch (e) {} setTimeout(() => { if (vedLuk) vedLuk(); }, 2000); };
-      return es;
-    }
-    const w = new WebSocket('wss://ntfy.sh/' + topic + '/ws');
+  async function sendLokal(topic, objekt) {
+    const krop = krypt(objekt);
+    const r = await fetch('/rum/pub?t=' + encodeURIComponent(topic), { method: 'POST', body: krop });
+    if (!r.ok) throw new Error(window.HSLANG === 'en' ? 'Could not send to the room.' : 'Kunne ikke sende til rummet.');
+  }
+  async function send(topic, objekt) {
+    if (LOKAL) return sendLokal(topic, objekt);
+    if (!base) throw new Error(netFejl());
+    return sendBase(base, topic, objekt);
+  }
+  /* Abonnerer på et emne hos en bestemt server og giver den rå (krypterede) tekst videre. */
+  function abonnerBase(b, topic, cb, vedLuk) {
+    const w = new WebSocket(b.replace(/^http/, 'ws') + '/' + topic + '/ws');
     w.onmessage = e => {
       try { const m = JSON.parse(e.data); if (m.event === 'message' && m.message) cb(m.message); } catch (err) {}
     };
     w.onclose = () => { if (vedLuk) setTimeout(vedLuk, 2000); };
     return w;
+  }
+  function abonnerLokal(topic, cb, vedLuk) {
+    const es = new EventSource('/rum/sub?t=' + encodeURIComponent(topic));
+    es.onmessage = e => cb(e.data);
+    es.onerror = () => { try { es.close(); } catch (e) {} setTimeout(() => { if (vedLuk) vedLuk(); }, 2000); };
+    return es;
+  }
+  function lukForbindelser() {
+    for (const x of forbindelser) { try { x.ws && x.ws.close && x.ws.close(); } catch (e) {} }
+    forbindelser = [];
+  }
+  function lukAlle() {
+    try { wsS && wsS.close && wsS.close(); } catch (e) {}
+    try { wsA && wsA.close && wsA.close(); } catch (e) {}
+    wsS = wsA = null; lukForbindelser();
   }
 
   /* ---------- værternes spillogik (samme regler som HA-tjenesten) ---------- */
@@ -201,81 +234,172 @@
 
   /* ---------- lytning ---------- */
   function stopSynk() { if (synkTimer) { clearInterval(synkTimer); synkTimer = null; } }
-  /* Gæsten beder om den nyeste tilstand, indtil den første er modtaget.
-     Det dækker, at websocket-forbindelsen kan være lidt langsommere end join. */
-  /* Den offentlige beskedtjeneste har et dagligt loft, så vi sparer på beskederne:
-     gæsten spørger kun efter tilstanden ved join, når fanen bliver synlig igen,
-     og når en handling er sendt. Værten sender et hjerteslag hvert 25. sekund. */
   function synk() {
     if (!kode) return Promise.resolve();
-    return send(emneA(), { kode, enhed, handling: 'sync' }).catch(() => {});
+    const besked = { kode, enhed, handling: 'sync' };
+    if (LOKAL) return sendLokal(emneA(), besked).catch(() => {});
+    if (!base) return Promise.resolve();
+    return sendBase(base, emneA(), besked).catch(() => {});
   }
+  let synkLytter = false;
   function startSynk() {
     stopSynk();
+    if (synkLytter) return;
+    synkLytter = true;
     try {
       document.addEventListener('visibilitychange', () => { if (!document.hidden && kode) synk(); });
     } catch (e) {}
   }
-  function lytState() {
+  function lytStateLokal() {
     if (wsS || !kode) return;
-    wsS = abonner(emneS(), tekst => {
+    wsS = abonnerLokal(emneS(), tekst => {
       const d = afkrypt(tekst);
       if (d && d.kode === kode) offentlig = d;
-    }, () => { wsS = null; if (kode && !rum) lytState(); });
+    }, () => { wsS = null; if (kode && !rum) lytStateLokal(); });
+  }
+  function lytStateBase() {
+    if (wsS || !kode || !base || LOKAL) return;
+    wsS = abonnerBase(base, emneS(), tekst => {
+      const d = afkrypt(tekst);
+      if (d && d.kode === kode) offentlig = d;
+    }, () => { wsS = null; if (kode && !rum && base) setTimeout(() => { if (kode && !rum && base && !wsS) lytStateBase(); }, 1500); });
   }
   function lytAktioner() {
     if (wsA || !kode) return;
-    wsA = abonner(emneA(), tekst => {
+    if (LOKAL) {
+      wsA = abonnerLokal(emneA(), tekst => {
+        const a = afkrypt(tekst);
+        if (!a || a.kode !== kode) return;
+        if (a.handling === 'sync') { publicer().catch(() => {}); return; }
+        anvend(a);
+        publicer().catch(() => {});
+      }, () => { wsA = null; if (rum) lytAktioner(); });
+      return;
+    }
+    if (!base) return;
+    wsA = abonnerBase(base, emneA(), tekst => {
       const a = afkrypt(tekst);
       if (!a || a.kode !== kode) return;
-      if (a.handling === 'sync') { publicer(); return; }
+      if (a.handling === 'sync') { publicer().catch(() => {}); return; }
       anvend(a);
       publicer().catch(() => {});
-    }, () => { wsA = null; if (rum) lytAktioner(); });
+    }, () => { wsA = null; if (rum && kode && base) setTimeout(() => { if (rum && kode && base && !wsA) lytAktioner(); }, 1500); });
   }
   function startHjerte() {
     if (hjerte) return;
-    hjerte = setInterval(() => { if (rum) publicer().catch(() => {}); }, 25000);
+    hjerte = setInterval(() => { if (rum) publicer().catch(() => {}); }, 60000);
   }
 
   /* ---------- offentligt API til rum.js ---------- */
   function kald(data) {
-    if (!kan()) return Promise.reject(new Error('der er ingen internetforbindelse'));
-    if (rum) { anvend(Object.assign({ enhed, noegle }, data)); return publicer(); }
-    if (!kode) return Promise.reject(new Error('opret eller deltag i et rum først'));
-    return send(emneA(), Object.assign({ kode, enhed, noegle }, data)).then(() => {
+    if (!kan()) return Promise.reject(new Error(window.HSLANG === 'en' ? 'No internet connection' : 'der er ingen internetforbindelse'));
+    const besked = Object.assign({ kode, enhed, noegle }, data);
+    if (rum) {
+      anvend(Object.assign({ enhed, noegle }, data));
+      return publicer().catch(() => { throw new Error(netFejl()); });
+    }
+    if (!kode) return Promise.reject(new Error(window.HSLANG === 'en' ? 'Create or join a room first' : 'opret eller deltag i et rum først'));
+    if (LOKAL) return sendLokal(emneA(), besked).catch(() => { throw new Error(window.HSLANG === 'en' ? 'Could not send to the room.' : 'Kunne ikke sende til rummet.'); });
+    if (base) return sendBase(base, emneA(), besked).catch(() => { throw new Error(netFejl()); });
+    return Promise.allSettled(BASER.map(b => sendBase(b, emneA(), besked))).then(rs => {
+      if (rs.some(r => r.status === 'fulfilled')) return;
+      throw new Error(netFejl());
     });
   }
   function data() { return offentlig; }
+
+  async function opret(valgtKode) {
+    lukAlle();
+    if (hjerte) { clearInterval(hjerte); hjerte = null; }
+    stopSynk();
+    nulstil(valgtKode);
+    base = '';
+    const d = offentliggoer();
+    if (LOKAL) {
+      offentlig = d; lytAktioner(); startHjerte();
+      try { await sendLokal(emneS(), d); } catch (e) { rum = null; kode = ''; offentlig = null; throw e; }
+      return;
+    }
+    let sidsteFejl = null, valgt = '';
+    for (const b of BASER) {
+      try { await sendBase(b, emneS(), d); valgt = b; break; }
+      catch (e) { sidsteFejl = e; }
+    }
+    if (!valgt) {
+      rum = null; kode = ''; offentlig = null; base = '';
+      throw new Error(sidsteFejl && sidsteFejl.message && !/Failed to fetch/i.test(sidsteFejl.message) ? sidsteFejl.message : netFejl());
+    }
+    base = valgt; offentlig = d; lytAktioner(); startHjerte();
+  }
+
+  async function deltag(valgtKode, navn) {
+    if (rum) { kode = rum.kode; return kald({ handling: 'deltag', navn }); }
+    const nyKode = String(valgtKode || '').trim().toUpperCase();
+    if (nyKode !== kode) { kode = nyKode; offentlig = null; base = ''; lukAlle(); }
+    if (LOKAL) {
+      lytStateLokal(); startSynk();
+      await kald({ handling: 'deltag', navn });
+      return synk();
+    }
+    return new Promise((resolve, reject) => {
+      let færdig = false, sendtOk = 0, sendtFærdig = 0;
+      const givOp = fejl => {
+        if (færdig) return;
+        færdig = true; clearTimeout(timer);
+        lukForbindelser(); wsS = null; base = ''; offentlig = null; kode = '';
+        reject(new Error(fejl));
+      };
+      const timer = setTimeout(() => givOp(sendtFærdig >= BASER.length && sendtOk === 0 ? netFejl() : rumFejl()), 10000);
+      const vælg = (b, d, ws) => {
+        if (færdig) return;
+        færdig = true; clearTimeout(timer);
+        base = b; offentlig = d; wsS = ws;
+        for (const x of forbindelser) { if (x.ws !== ws) { try { x.ws.close(); } catch (e) {} } }
+        forbindelser = [];
+        resolve(d);
+      };
+      for (const b of BASER) {
+        const ws = abonnerBase(b, emneS(), tekst => {
+          let d = null; try { d = afkrypt(tekst); } catch (e) {}
+          if (!d || d.kode !== kode) return;
+          if (!færdig) vælg(b, d, ws);
+          else if (base === b) offentlig = d;
+        }, () => {
+          if (base === b && kode && !rum) {
+            wsS = null;
+            setTimeout(() => { if (kode && !rum && base && !wsS) lytStateBase(); }, 1500);
+          }
+        });
+        forbindelser.push({ base: b, ws });
+      }
+      for (const b of BASER) {
+        sendBase(b, emneA(), { kode, enhed, noegle, handling: 'deltag', navn })
+          .then(() => { sendtOk++; })
+          .catch(() => {})
+          .finally(() => {
+            sendtFærdig++;
+            if (!færdig && sendtFærdig >= BASER.length && sendtOk === 0) givOp(netFejl());
+          });
+      }
+    });
+  }
+
+  function forlad() {
+    const k = kode;
+    lukAlle();
+    if (hjerte) { clearInterval(hjerte); hjerte = null; }
+    stopSynk();
+    rum = null; offentlig = null; kode = ''; base = '';
+    return k;
+  }
 
   window.HSRUM = {
     kan, kald, data,
     get enhed() { return enhed; },
     get kode() { return kode; },
+    get base() { return base; },
     erVaert() { return !!rum && rum.vaert === enhed; },
-    opret(valgtKode) {
-      nulstil(valgtKode);
-      lytAktioner(); startHjerte();
-      return publicer();
-    },
-    deltag(valgtKode, navn) {
-      /* værten deltager i sit eget rum uden at abonnere på sig selv */
-      if (rum) { kode = rum.kode; return kald({ handling: 'deltag', navn }); }
-      kode = String(valgtKode || '').trim().toUpperCase();
-      offentlig = null;
-      lytState(); startSynk();
-      return kald({ handling: 'deltag', navn }).then(() => synk());
-    },
-    forlad() {
-      const k = kode;
-      try { wsS && wsS.close && wsS.close(); } catch (e) {}
-      try { wsA && wsA.close && wsA.close(); } catch (e) {}
-      wsS = wsA = null;
-      if (hjerte) { clearInterval(hjerte); hjerte = null; }
-      stopSynk();
-      rum = null; offentlig = null; kode = '';
-      return k;
-    },
-    sync() { return kald({ handling: 'sync' }); },
+    opret, deltag, forlad,
+    sync() { return synk(); },
   };
 })();
