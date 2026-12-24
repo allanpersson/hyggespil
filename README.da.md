@@ -11,9 +11,9 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.178<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.179<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.126<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.128<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
@@ -261,6 +261,10 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.179 – 2026-12-24
+
+- [kritisk] Ret Spil sammen: stabil forbindelse med reserveservere, nemmere rum koblet til grupper og personer, og vælg spil fra forsiden
+
 ### 0.2.178 – 2026-12-24
 
 - Gør gruppeoprettelse og spillertildeling mere intuitiv med sikker Tilbage og valg fra nuværende gruppe
@@ -353,14 +357,6 @@ en kop kaffe:
 **Tilføjet**
 - **199 nye spørgsmål og kort** fordelt på: ftl_andre (20), riddle (10), tf_en (10), taboo_en (10), deep_en (10), Dystre valg (10), Ordsprog (10), cifsym (10), cifvine (10), cifmors (10), cifked (10), ordsplit (10), omvendt (10), rim (10), roller (10), julesjov (10), spilnavn (10), gamingleg (10), julefilm (9).
 - Nye spørgsmål: 199
-
-### 0.2.171 – 2026-12-14
-
-**Tilføjet**
-- **206 nye spørgsmål og kort** fordelt på: Skøre rekorder (20), film80 (19), Hvad skete først? (10), riddle_en (10), Hvem i familien? (10), provw (10), ordkaede (10), langst (10), staveling (10), Græker eller sygdom (10), Dansk fodbold (10), mus80 (10), musdk (10), serier (10), julequiz (10), cult (10), film90 (9), film00 (9), gamingquiz (9).
-- Nye spørgsmål: 206
-- Noter til HA-workflow
-- Ret HA-workflow til Python 3.14
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->

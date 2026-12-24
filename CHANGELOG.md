@@ -3,6 +3,10 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.179 – 2026-12-24
+
+- [kritisk] Ret Spil sammen: stabil forbindelse med reserveservere, nemmere rum koblet til grupper og personer, og vælg spil fra forsiden
+
 ## 0.2.178 – 2026-12-24
 
 - Gør gruppeoprettelse og spillertildeling mere intuitiv med sikker Tilbage og valg fra nuværende gruppe
