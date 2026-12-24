@@ -15,6 +15,8 @@
   /* Android-appen kører filerne fra appassets; den har telefonens egen højtaler og
      skal ikke vise Home Assistant- eller Music Assistant-valg. */
   const ANDROID = window.HSPLATFORM === 'android';
+  const DA = (window.HSLANG || 'da') === 'da';
+  const L = (da, en) => DA ? da : en;
   /* index.html har LS som en global const (ikke window.LS). Brug den, ellers en lille lokal lagerhjælper. */
   const lager = (typeof window !== 'undefined' && window.LS && typeof window.LS.get === 'function') ? window.LS : {
     get(k, d) { try { const v = localStorage.getItem('hs_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -109,11 +111,14 @@
   /* Indbyggede lyde – filerne ligger i www/lyd og er lavet af tools/lav_lyde.py (egne, MIT).
      De sidste fire er loops; resten spiller én gang. */
   const LYDE = [
-    ['spaending', 'Dyb spænding'], ['fare', 'Fare på vej'], ['tikken', 'Ur der tikker (loop)'],
-    ['langsomt-ur', 'Langsomt ur (loop)'], ['hjerte', 'Hjerteslag (loop)'],
-    ['trommer', 'Krigstrommer'], ['sting', 'Drama-sting'], ['whoosh', 'Filmisk whoosh'],
-    ['forkert', 'Forkert svar'], ['vinder', 'Sejr'], ['fanfare', 'Fanfare'],
-    ['sirene', 'Tid er gået'],
+    ['spaending', 'Dyb spænding', 'Deep tension'], ['fare', 'Fare på vej', 'Danger ahead'],
+    ['tikken', 'Ur der tikker (loop)', 'Ticking clock (loop)'],
+    ['langsomt-ur', 'Langsomt ur (loop)', 'Slow clock (loop)'],
+    ['hjerte', 'Hjerteslag (loop)', 'Heartbeat (loop)'],
+    ['trommer', 'Krigstrommer', 'War drums'], ['sting', 'Drama-sting', 'Drama sting'],
+    ['whoosh', 'Filmisk whoosh', 'Cinematic whoosh'],
+    ['forkert', 'Forkert svar', 'Wrong answer'], ['vinder', 'Sejr', 'Victory'],
+    ['fanfare', 'Fanfare', 'Fanfare'], ['sirene', 'Tid er gået', 'Time’s up'],
   ];
   const LOOP = new Set(['tikken', 'langsomt-ur', 'hjerte']);
   const MUSIK_VOL = 0.85, DUK_VOL = 0.12;
@@ -228,7 +233,7 @@
         'box-shadow:0 8px 30px rgba(0,0,0,.45);font-weight:800;font-variant-numeric:tabular-nums';
       el.innerHTML = '<span id="hsv-ring" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:conic-gradient(#4cc9f0 0deg,#2b2358 0deg)">' +
         '<span style="width:26px;height:26px;border-radius:50%;background:#1c1442;display:grid;place-items:center" id="hsv-tal">0</span></span>' +
-        '<span id="hsv-tekst" style="font-size:13px;opacity:.9">klar</span>';
+        '<span id="hsv-tekst" style="font-size:13px;opacity:.9">' + L('klar', 'ready') + '</span>';
       document.body.appendChild(el);
     }
     return el;
@@ -246,7 +251,7 @@
     const farve = rest <= 0 ? '#ff3d6e' : andel < 0.25 ? '#ff5d8f' : andel < 0.55 ? '#ffb703' : '#4cc9f0';
     document.getElementById('hsv-tal').textContent = s;
     document.getElementById('hsv-ring').style.background = 'conic-gradient(' + farve + ' ' + (andel * 360) + 'deg,#2b2358 0deg)';
-    document.getElementById('hsv-tekst').textContent = rest <= 0 ? 'Tiden er gået' : (valg.bonus ? 'hurtigt svar: +' + valg.bonus : 'sek');
+    document.getElementById('hsv-tekst').textContent = rest <= 0 ? L('Tiden er gået', 'Time’s up') : (valg.bonus ? L('hurtigt svar: +', 'quick answer: +') + valg.bonus : L('sek', 'sec'));
   }
 
   function stopUr(behold) {
@@ -294,8 +299,8 @@
       if (aktiv && n > 0 && valg.bonus > 0 && !bonusBrugt.has(i) && valg.tid && rest > 0 &&
           (Date.now() - t0) <= valg.bonusInden * 1000) {
         bonusBrugt.add(i);
-        const navn = (spillere()[i] && spillere()[i].n) || 'Spiller';
-        visToast(navn + ' svarede hurtigt: +' + valg.bonus + ' point');
+        const navn = (spillere()[i] && spillere()[i].n) || L('Spiller', 'Player');
+        visToast(navn + L(' svarede hurtigt: +', ' answered quickly: +') + valg.bonus + L(' point', ' points'));
         bipper(880, 140, 0.14);
         return add0.call(this, i, n + valg.bonus);
       }
@@ -332,7 +337,7 @@
     }
     return [...set.values()]
       .sort((a, b) => a.navn.localeCompare(b.navn, 'da'))
-      .map(x => ({ id: x.id, navn: x.navn + (x.utilgaengelig ? ' (utilgængelig)' : '') }));
+      .map(x => ({ id: x.id, navn: x.navn + (x.utilgaengelig ? L(' (utilgængelig)', ' (unavailable)') : '') }));
   }
   /* Companion-appen kan tale i telefonens egen højtaler via notify.mobile_app_* */
   function notifyListe() {
@@ -348,7 +353,7 @@
     }
     const kendt = liste.some(x => x === nu);
     return '<select class="in" id="hsv-hanotify" style="max-width:260px;text-align:left">' +
-      '<option value="">Ingen</option>' +
+      '<option value="">' + L('Ingen', 'None') + '</option>' +
       liste.map(n => '<option value="' + esc(n) + '"' + (n === nu ? ' selected' : '') + '>' + esc(n.replace(/_/g, ' ').replace('mobile app ', '')) + '</option>').join('') +
       (nu && !kendt ? '<option value="' + esc(nu) + '" selected>' + esc(nu) + '</option>' : '') +
       '</select>';
@@ -362,13 +367,13 @@
     const kendt = liste.some(x => x.id === valgt);
     return '<select class="in" id="' + id + '" style="max-width:260px;text-align:left">' +
       '<option value="">' + esc(tomTekst) + '</option>' +
-      (valgt && !kendt ? '<option value="' + esc(valgt) + '" selected>' + esc(valgt) + ' (gemt)</option>' : '') +
+      (valgt && !kendt ? '<option value="' + esc(valgt) + '" selected>' + esc(valgt) + L(' (gemt)', ' (saved)') + '</option>' : '') +
       liste.map(x => '<option value="' + esc(x.id) + '"' + (x.id === valgt ? ' selected' : '') + '>' +
         esc(x.navn) + ' – ' + esc(x.id) + '</option>').join('') +
       '</select>';
   }
-  const ttsFelt = () => enhedsFelt('hsv-hatts', 'tts', valg.haTts, 'Ingen – brug browserens stemme');
-  const højttalerFelt = () => enhedsFelt('hsv-haplayer', 'media_player', valg.haPlayer, 'Ingen højttaler');
+  const ttsFelt = () => enhedsFelt('hsv-hatts', 'tts', valg.haTts, L('Ingen – brug browserens stemme', 'None – use the browser voice'));
+  const højttalerFelt = () => enhedsFelt('hsv-haplayer', 'media_player', valg.haPlayer, L('Ingen højttaler', 'No speaker'));
 
   function dialog() {
     return new Promise(res => {
@@ -388,61 +393,61 @@
       let omfang = førsteGang ? 'alle' : 'spil';
       iDialog = true;
       o.innerHTML = '<div class="mbox" style="width:min(560px,100%)">' +
-        '<h2 style="margin:0 0 4px">Indstillinger til ' + esc(spilNavn || 'spillet') + '</h2>' +
-        '<p class="hint" style="text-align:left;margin-top:0">Du kan altid ændre det igen med <b>⚙</b> i spillets bjælke.</p>' +
-        '<h3 style="margin:14px 0 6px">🎯 Hvad skal indstillingerne gælde for?</h3>' +
+        '<h2 style="margin:0 0 4px">' + esc(L('Indstillinger til ', 'Settings for ') + (spilNavn || L('spillet', 'the game'))) + '</h2>' +
+        '<p class="hint" style="text-align:left;margin-top:0">' + L('Du kan altid ændre det igen med <b>⚙</b> i spillets bjælke.', 'You can always change this again with <b>⚙</b> in the game’s bar.') + '</p>' +
+        '<h3 style="margin:14px 0 6px">🎯 ' + L('Hvad skal indstillingerne gælde for?', 'What should the settings apply to?') + '</h3>' +
         '<div class="row" style="justify-content:flex-start" id="hsv-omfang">' +
-        '<button class="btn" data-omfang="spil">Kun «' + esc(spilNavn || 'dette spil') + '»</button>' +
-        '<button class="btn ghost" data-omfang="alle">Alle spil</button></div>' +
-        '<h3 style="margin:16px 0 6px">⏱️ Tid pr. spørgsmål</h3>' +
-        '<div class="row" style="justify-content:flex-start" id="hsv-tid">' + knap(0, 'Ingen') + [30, 45, 60, 90, 120].map(s => knap(s, s + ' sek')).join('') +
-        '<input class="in" id="hsv-egen" type="number" min="5" max="600" placeholder="egen" style="width:90px;text-align:center" value="' + (valg.tid && [0, 30, 45, 60, 90, 120].indexOf(valg.tid) < 0 ? valg.tid : '') + '"></div>' +
-        '<h3 style="margin:16px 0 6px">⚡ Ekstra point for hurtigt svar</h3>' +
-        '<div class="row" style="justify-content:flex-start" id="hsv-bonus">' + [0, 1, 2, 3].map(b => '<button class="btn' + (valg.bonus === b ? '' : ' ghost') + '" data-bonus="' + b + '" style="padding:8px 14px;border-radius:12px">' + (b ? '+' + b : 'Ingen') + '</button>').join('') + '</div>' +
-        '<p class="hint" style="text-align:left;margin:6px 0 0">Pointene gives, hvis svaret kommer inden for ' +
-        '<input class="in" id="hsv-inden" type="number" min="3" max="300" value="' + valg.bonusInden + '" style="width:70px;text-align:center;padding:4px 8px"> sekunder.</p>' +
-        '<h3 style="margin:16px 0 6px">🎵 Spændingsmusik</h3>' +
+        '<button class="btn" data-omfang="spil">' + L('Kun «', 'Only «') + esc(spilNavn || L('dette spil', 'this game')) + '»</button>' +
+        '<button class="btn ghost" data-omfang="alle">' + L('Alle spil', 'All games') + '</button></div>' +
+        '<h3 style="margin:16px 0 6px">⏱️ ' + L('Tid pr. spørgsmål', 'Time per question') + '</h3>' +
+        '<div class="row" style="justify-content:flex-start" id="hsv-tid">' + knap(0, L('Ingen', 'None')) + [30, 45, 60, 90, 120].map(s => knap(s, s + L(' sek', ' sec'))).join('') +
+        '<input class="in" id="hsv-egen" type="number" min="5" max="600" placeholder="' + L('egen', 'custom') + '" style="width:90px;text-align:center" value="' + (valg.tid && [0, 30, 45, 60, 90, 120].indexOf(valg.tid) < 0 ? valg.tid : '') + '"></div>' +
+        '<h3 style="margin:16px 0 6px">⚡ ' + L('Ekstra point for hurtigt svar', 'Bonus points for a quick answer') + '</h3>' +
+        '<div class="row" style="justify-content:flex-start" id="hsv-bonus">' + [0, 1, 2, 3].map(b => '<button class="btn' + (valg.bonus === b ? '' : ' ghost') + '" data-bonus="' + b + '" style="padding:8px 14px;border-radius:12px">' + (b ? '+' + b : L('Ingen', 'None')) + '</button>').join('') + '</div>' +
+        '<p class="hint" style="text-align:left;margin:6px 0 0">' + L('Pointene gives, hvis svaret kommer inden for ', 'Points are awarded if the answer arrives within ') +
+        '<input class="in" id="hsv-inden" type="number" min="3" max="300" value="' + valg.bonusInden + '" style="width:70px;text-align:center;padding:4px 8px">' + L(' sekunder.', ' seconds.') + '</p>' +
+        '<h3 style="margin:16px 0 6px">🎵 ' + L('Spændingsmusik', 'Tension music') + '</h3>' +
         '<div class="row" style="justify-content:flex-start">' +
         '<select class="in" id="hsv-musik" style="max-width:280px;text-align:left">' +
-        '<option value="">Ingen musik</option>' +
-        '<optgroup label="Indbyggede lyde">' +
-        LYDE.map(l => '<option value="' + l[0] + '"' + (valg.musik === l[0] ? ' selected' : '') + '>' + esc(l[1]) + '</option>').join('') +
+        '<option value="">' + L('Ingen musik', 'No music') + '</option>' +
+        '<optgroup label="' + L('Indbyggede lyde', 'Built-in sounds') + '">' +
+        LYDE.map(l => '<option value="' + l[0] + '"' + (valg.musik === l[0] ? ' selected' : '') + '>' + esc(DA ? l[1] : (l[2] || l[1])) + '</option>').join('') +
         '</optgroup>' +
-        '<option value="egen"' + (valg.musik === 'egen' ? ' selected' : '') + '>Egen fil fra enheden…</option>' +
+        '<option value="egen"' + (valg.musik === 'egen' ? ' selected' : '') + '>' + L('Egen fil fra enheden…', 'Custom file from this device…') + '</option>' +
         '</select>' +
-        '<button class="btn ghost" id="hsv-lytmusik" style="padding:8px 14px;border-radius:12px">Prøv lyd</button>' +
-        '<label class="btn ghost" id="hsv-vaelefil" style="padding:8px 14px;border-radius:12px;cursor:pointer;display:none">Vælg fil<input type="file" id="hsv-fil" accept="audio/*" style="display:none"></label>' +
+        '<button class="btn ghost" id="hsv-lytmusik" style="padding:8px 14px;border-radius:12px">' + L('Prøv lyd', 'Test sound') + '</button>' +
+        '<label class="btn ghost" id="hsv-vaelefil" style="padding:8px 14px;border-radius:12px;cursor:pointer;display:none">' + L('Vælg fil', 'Choose file') + '<input type="file" id="hsv-fil" accept="audio/*" style="display:none"></label>' +
         '</div>' +
         '<p class="hint" id="hsv-filnavn" style="text-align:left;margin:6px 0 0">' + (valg.musikNavn ? esc(valg.musikNavn) : '') + '</p>' +
-        '<p class="hint" style="text-align:left;margin:6px 0 0">Spiller de sidste ' +
-        '<input class="in" id="hsv-start" type="number" min="3" max="120" value="' + valg.musikStart + '" style="width:70px;text-align:center;padding:4px 8px"> sekunder af nedtællingen (kræver en tid). Vælg «Ingen musik» for at slå det helt fra – også midt i spillet med 🎵-knappen.</p>' +
-        '<p class="hint" style="text-align:left;margin:2px 0 0;font-size:11px">Lyde fra OpenGameArt (CC0/CC-BY) og egen syntese – kreditering står i <code>lyd/CREDITS.txt</code>.</p>' +
-        '<h3 style="margin:16px 0 6px">🔊 Oplæsning af spørgsmål</h3>' +
+        '<p class="hint" style="text-align:left;margin:6px 0 0">' + L('Spiller de sidste ', 'Plays for the last ') +
+        '<input class="in" id="hsv-start" type="number" min="3" max="120" value="' + valg.musikStart + '" style="width:70px;text-align:center;padding:4px 8px"> ' + L('sekunder af nedtællingen (kræver en tid). Vælg «Ingen musik» for at slå det helt fra – også midt i spillet med 🎵-knappen.', 'seconds of the countdown (needs a timer). Choose “No music” to turn it off completely – also mid-game with the 🎵 button.') + '</p>' +
+        '<p class="hint" style="text-align:left;margin:2px 0 0;font-size:11px">' + L('Lyde fra OpenGameArt (CC0/CC-BY) og egen syntese – kreditering står i <code>lyd/CREDITS.txt</code>.', 'Sounds from OpenGameArt (CC0/CC-BY) and original synthesis – credits are in <code>lyd/CREDITS.txt</code>.') + '</p>' +
+        '<h3 style="margin:16px 0 6px">🔊 ' + L('Oplæsning af spørgsmål', 'Read questions aloud') + '</h3>' +
         '<label style="display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer">' +
-        '<input type="checkbox" id="hsv-oplaes"' + (valg.oplaes ? ' checked' : '') + '> Læs spørgsmålet op, når det vises</label>' +
+        '<input type="checkbox" id="hsv-oplaes"' + (valg.oplaes ? ' checked' : '') + '> ' + L('Læs spørgsmålet op, når det vises', 'Read the question aloud when it appears') + '</label>' +
         '<div class="row" style="justify-content:flex-start;margin-top:8px">' +
         '<select class="in" id="hsv-stemme" style="max-width:230px;text-align:left"></select>' +
-        '<input class="in" id="hsv-rate" type="number" min="0.5" max="2" step="0.1" value="' + valg.taleRate + '" title="Talehastighed" style="width:80px;text-align:center">' +
-        '<button class="btn ghost" id="hsv-prov" style="padding:8px 12px;border-radius:12px">Prøv</button>' +
-        (ANDROID ? '' : '<button class="btn ghost" id="hsv-opsaet" style="padding:8px 12px;border-radius:12px">Opsæt stemme</button>') +
+        '<input class="in" id="hsv-rate" type="number" min="0.5" max="2" step="0.1" value="' + valg.taleRate + '" title="' + L('Talehastighed', 'Speech rate') + '" style="width:80px;text-align:center">' +
+        '<button class="btn ghost" id="hsv-prov" style="padding:8px 12px;border-radius:12px">' + L('Prøv', 'Test') + '</button>' +
+        (ANDROID ? '' : '<button class="btn ghost" id="hsv-opsaet" style="padding:8px 12px;border-radius:12px">' + L('Opsæt stemme', 'Set up voice') + '</button>') +
         '</div>' +
-        '<p class="hint" style="text-align:left;margin:6px 0 0">' + (ANDROID ? 'Bruger telefonens egen højtaler og stemme – også uden Home Assistant.' : 'Bruger enhedens egne stemmer – ingen forbindelse til internettet.') + '</p>' +
+        '<p class="hint" style="text-align:left;margin:6px 0 0">' + (ANDROID ? L('Bruger telefonens egen højtaler og stemme – også uden Home Assistant.', 'Uses the phone’s own speaker and voice – even without Home Assistant.') : L('Bruger enhedens egne stemmer – ingen forbindelse til internettet.', 'Uses the device’s built-in voices – no internet connection.')) + '</p>' +
         (ANDROID ? '' : '<h3 style="margin:16px 0 6px">🎧 Music Assistant</h3>' +
-        '<p class="hint" style="text-align:left;margin:0 0 6px">Vælg den højttaler, «Hør og gæt» skal afspille på. Quizzen kræver, at Music Assistant er installeret. Telefonens egen højtaler kan kun vælges, hvis den findes som en media_player i Home Assistant (fx via Music Assistant-appen).</p>' +
+        '<p class="hint" style="text-align:left;margin:0 0 6px">' + L('Vælg den højttaler, «Hør og gæt» skal afspille på. Quizzen kræver, at Music Assistant er installeret. Telefonens egen højtaler kan kun vælges, hvis den findes som en media_player i Home Assistant (fx via Music Assistant-appen).', 'Choose the speaker “Listen and guess” should play on. The quiz requires Music Assistant to be installed. The phone’s own speaker can only be selected if it appears as a media_player in Home Assistant (e.g. via the Music Assistant app).') + '</p>' +
         '<div class="row" style="justify-content:flex-start">' +
-        '<select class="in" id="hsv-ma" style="max-width:260px;text-align:left"><option value="">Ingen</option>' +
+        '<select class="in" id="hsv-ma" style="max-width:260px;text-align:left"><option value="">' + L('Ingen', 'None') + '</option>' +
         ((enhedsListe('media_player') || []).map(x => '<option value="' + esc(x.id) + '"' + (valg.maPlayer === x.id ? ' selected' : '') + '>' + esc(x.navn) + '</option>').join('')) +
         '</select></div>' +
-        '<h3 style="margin:16px 0 6px">📱 Læs op på telefonen (Home Assistant-appen)</h3>' +
-        '<p class="hint" style="text-align:left;margin:0 0 6px">Appens indbyggede browser kan ikke tale selv. Vælg telefonens Companion-app her, og oplæsningen foregår i telefonens egen højtaler – mens lys-automationen stadig virker.</p>' +
+        '<h3 style="margin:16px 0 6px">📱 ' + L('Læs op på telefonen (Home Assistant-appen)', 'Read aloud on the phone (Home Assistant app)') + '</h3>' +
+        '<p class="hint" style="text-align:left;margin:0 0 6px">' + L('Appens indbyggede browser kan ikke tale selv. Vælg telefonens Companion-app her, og oplæsningen foregår i telefonens egen højtaler – mens lys-automationen stadig virker.', 'The app’s built-in browser cannot speak on its own. Choose the phone’s Companion app here, and read-aloud uses the phone’s own speaker – while the light automation still works.') + '</p>' +
         '<div class="row" style="justify-content:flex-start">' + notifyFelt() + '</div>' +
-        '<details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Læs op via en Home Assistant-højttaler i stedet</summary>' +
+        '<details style="margin-top:8px"><summary class="hint" style="cursor:pointer">' + L('Læs op via en Home Assistant-højttaler i stedet', 'Read aloud via a Home Assistant speaker instead') + '</summary>' +
         '<div class="row" style="justify-content:flex-start;margin-top:8px">' +
         ttsFelt() + højttalerFelt() +
-        '</div><p class="hint" style="text-align:left;margin:6px 0 0">Vælg begge for at bruge højttaleren. Ellers læses der op i browseren.</p></details>') +
-        '<div class="row" style="margin-top:18px"><button class="btn big green" id="hsv-startspil">Start spil</button>' +
-        '<button class="btn ghost" id="hsv-uden">Uden tid</button>' +
-        '<button class="btn ghost" id="hsv-tilmenu">← Alle spil</button></div></div>';
+        '</div><p class="hint" style="text-align:left;margin:6px 0 0">' + L('Vælg begge for at bruge højttaleren. Ellers læses der op i browseren.', 'Select both to use the speaker. Otherwise read-aloud uses the browser.') + '</p></details>') +
+        '<div class="row" style="margin-top:18px"><button class="btn big green" id="hsv-startspil">' + L('Start spil', 'Start game') + '</button>' +
+        '<button class="btn ghost" id="hsv-uden">' + L('Uden tid', 'Without a timer') + '</button>' +
+        '<button class="btn ghost" id="hsv-tilmenu">← ' + L('Alle spil', 'All games') + '</button></div></div>';
       document.body.appendChild(o);
       try{window.hsOversat&&hsOversat(o)}catch(e){};
       const $ = id => o.querySelector('#' + id);
@@ -469,7 +474,7 @@
       bind('hsv-lytmusik', 'onclick', () => {
         stopMusik();
         const id = valg.musik === 'egen' ? '' : valg.musik;
-        if (!id) { visToast('Vælg en lyd først'); return; }
+        if (!id) { visToast(L('Vælg en lyd først', 'Choose a sound first')); return; }
         const a = new Audio('lyd/' + id + '.mp3');
         a.volume = 0.9; a.loop = LOOP.has(id); a.play().catch(() => {});
         setTimeout(() => { try { a.pause(); } catch (e) {} }, 4000);
@@ -480,12 +485,12 @@
       if (selv) {
         selv.innerHTML = stemmer.length
           ? stemmer.map(s => '<option value="' + esc(s.voiceURI || s.name) + '"' + ((valg.stemme === (s.voiceURI || s.name)) ? ' selected' : '') + '>' + esc(s.name) + ' (' + esc(s.lang) + ')</option>').join('')
-          : '<option value="">Enhedens standardsstemme</option>';
+          : '<option value="">' + L('Enhedens standardsstemme', 'Device default voice') + '</option>';
         selv.onchange = e => { valg.stemme = e.target.value; gemValg(); };
       }
       bind('hsv-oplaes', 'onchange', e => { valg.oplaes = e.target.checked; gemValg(); });
       bind('hsv-rate', 'oninput', e => { const v = +e.target.value; if (v >= 0.5 && v <= 2) { valg.taleRate = v; gemValg(); } });
-      bind('hsv-prov', 'onclick', () => { if (window.HSTTS) window.HSTTS.tal('Om lidt bliver det din tur. Hvad er Danmarks hovedstad?', true); });
+      bind('hsv-prov', 'onclick', () => { if (window.HSTTS) window.HSTTS.tal(L('Om lidt bliver det din tur. Hvad er Danmarks hovedstad?', 'It will soon be your turn. What is the capital of Denmark?'), true); });
       bind('hsv-opsaet', 'onclick', () => { if (window.HSTTS && window.HSTTS.guide) window.HSTTS.guide(); });
       bind('hsv-hatts', 'oninput', e => { valg.haTts = e.target.value.trim(); gemValg(); });
       bind('hsv-haplayer', 'oninput', e => { valg.haPlayer = e.target.value.trim(); gemValg(); });
@@ -494,11 +499,11 @@
       bind('hsv-fil', 'onchange', async e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
-        if (f.size > 8 * 1024 * 1024) { visToast('Filen er over 8 MB - vælg en mindre'); return; }
+        if (f.size > 8 * 1024 * 1024) { visToast(L('Filen er over 8 MB - vælg en mindre', 'The file is over 8 MB – choose a smaller one')); return; }
         await gemMusik(f, f.name);
         valg.musik = 'egen'; gemValg();
         const navn = $('hsv-filnavn'); if (navn) navn.textContent = f.name;
-        visToast('Musik gemt på denne enhed');
+        visToast(L('Musik gemt på denne enhed', 'Music saved on this device'));
       });
       const gemOmfang = () => {
         try {
@@ -541,18 +546,18 @@
     try {
       const fraMenu = !spil;               // kun før et spil - ikke ved "Spil igen"
       spil = id || spil; spilNavn = '';
-      try { const x = window.hsSpil && window.hsSpil.gm ? window.hsSpil.gm(spil) : null; spilNavn = x ? x.t : spil; } catch (e) {}
+      try { const x = window.hsSpil && window.hsSpil.gm ? window.hsSpil.gm(spil) : null; spilNavn = x ? (window.hsNavn ? hsNavn(spil, 't', x.t) : x.t) : spil; } catch (e) {}
       anvend(spil);                        // spillets egne indstillinger (eller de fælles)
       if (fraMenu) {
         /* Indstillingerne vises kun én gang – ved det første spil.
            Bagefter huskes de, og de ændres med ⚙ i spillets bjælke. */
         if (lager.get(NSAT, false)) {
-          if (valg.tid) visToast(valg.tid + ' sek. pr. spørgsmål' + (valg.bonus ? ' · +' + valg.bonus + ' for hurtigt svar' : ''));
+          if (valg.tid) visToast(valg.tid + L(' sek. pr. spørgsmål', ' sec per question') + (valg.bonus ? ' · +' + valg.bonus + L(' for hurtigt svar', ' for a quick answer') : ''));
           return start0.apply(window, arguments);
         }
         dialog().then(startNu => {
           if (!startNu) return;              // «← Alle spil»: intet spil startes
-          if (valg.tid) visToast(valg.tid + ' sek. pr. spørgsmål' + (valg.bonus ? ' · +' + valg.bonus + ' for hurtigt svar' : ''));
+          if (valg.tid) visToast(valg.tid + L(' sek. pr. spørgsmål', ' sec per question') + (valg.bonus ? ' · +' + valg.bonus + L(' for hurtigt svar', ' for a quick answer') : ''));
           start0.apply(window, arguments);
         });
         return;
@@ -591,7 +596,7 @@
       if (bar && !document.getElementById('hsv-stil')) {
         const b = document.createElement('button');
         b.id = 'hsv-stil'; b.className = 'btn ghost'; b.textContent = '⚙';
-        b.title = 'Tid, hurtigt-svar-point og musik';
+        b.title = L('Tid, hurtigt-svar-point og musik', 'Timer, quick-answer points and music');
         b.onclick = () => dialog().then(ok => { if (ok) startUr(); });
         bar.appendChild(b);
       }
@@ -601,12 +606,12 @@
         m.id = 'hsv-musikknap'; m.className = 'btn ghost';
         const tegn = () => {
           m.textContent = musikAktiv() ? '🎵' : '🔇';
-          m.title = musikAktiv() ? 'Sluk musikken' : 'Tænd musikken';
+          m.title = musikAktiv() ? L('Sluk musikken', 'Turn music off') : L('Tænd musikken', 'Turn music on');
         };
         m.onclick = () => {
           if (musikAktiv()) { musikFra = true; stopMusik(); }
           else if (valg.musik) { musikFra = false; spilMusik(); }
-          else visToast('Ingen musik valgt – vælg en under ⚙');
+          else visToast(L('Ingen musik valgt – vælg en under ⚙', 'No music selected – choose one under ⚙'));
           tegn();
         };
         tegn();

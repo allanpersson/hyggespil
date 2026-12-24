@@ -225,14 +225,16 @@ function render(){
  if(view==='home')home();else game();
  bindModal();
  try{window.hsOversat&&hsOversat(document.getElementById('app'))}catch(e){}
- /* Spillet skal blive i billedet: skjul pointrækken og sørg for, at kortet står øverst,
-    uden at rykke siden, hvis det allerede er synligt. */
+ /* Spillet skal blive i billedet: skjul pointrækken og sørg for, at kortet står lige under
+    den faste værktøjslinje – også hvis siden ikke kan rulle længere ned. */
  const igang=view!=='home';
  document.body.classList.toggle('igang',igang);
  if(igang)requestAnimationFrame(function(){
    const c=document.querySelector('#main .card');if(!c)return;
+   const bar=document.querySelector('#main .bar');
+   const under=(bar?bar.getBoundingClientRect().bottom:0)+10;
    const top=c.getBoundingClientRect().top;
-   if(top<-20||top>120)window.scrollTo(0,Math.max(0,window.scrollY+top-8));
+   if(top<under||top>under+40)window.scrollTo(0,Math.max(0,window.scrollY+top-under));
  });
 }
 function renderScore(){const el=document.getElementById('score');if(!el)return;const mx=Math.max(0,...players.map(p=>p.s));el.innerHTML=players.map(p=>`<div class="sc ${p.s>0&&p.s===mx?'lead':''}"><div class="av" style="--c:${p.c}">${esc(p.n[0]||'?').toUpperCase()}</div><div>${esc(p.n)}</div><div class="pt">${p.s}</div></div>`).join('')}
@@ -401,7 +403,7 @@ function bindGame(){
  if(!g.done&&KINDS[x.kind]&&KINDS[x.kind].bind)KINDS[x.kind].bind();
 }
 function tick(){const el=document.getElementById('tm');if(!el||!g.tend)return;const s=Math.max(0,Math.ceil((g.tend-Date.now())/1000));el.textContent=s>0?'⏱ '+s+' sek':'⏰ Tiden er gået!';if(s<=0){clearInterval(tid)}}
-function refreshBoard(){const el=document.getElementById('board');if(!el)return game();el.innerHTML=boardHTML(g.b);bindDnd(document.getElementById('main'),g.b,refreshBoard)}
+function refreshBoard(){const el=document.getElementById('board');if(!el)return game();el.innerHTML=boardHTML(g.b);bindDnd(document.getElementById('main'),g.b,refreshBoard);try{window.hsOversat&&hsOversat(el)}catch(e){}}
 function awardChips(pts,exclude,also){return `<div class="row">${players.map((p,i)=>i===exclude?'':`<div class="chip aw" data-award="${i}" data-pts="${pts}" ${also!=null?`data-also="${also}"`:''} style="--c:${p.c}">${esc(p.n)} +${pts}</div>`).join('')}</div>`}
 
 function ffm(){
@@ -443,21 +445,21 @@ function est(){
 }
 function mysHead(it){return `<div class="tag">🔍 ${esc(it.t)}</div><div class="q" style="font-size:clamp(18px,2.6vw,26px)">${esc(it.s)}</div><div class="mid">${it.c.slice(0,g.cl).map((c,i)=>`<div class="opt glass">🔎 Spor ${i+1}: ${esc(c)}</div>`).join('')}</div>`}
 function choice(){
- const it=g.item;let q,zones,cor=null,pre='';
+ const it=g.item,en=window.HSLANG==='en';let q,zones,cor=null,pre='';
  const cb=CHOICE_BUILD[view];
  if(cb){const r=cb(it);q=r.q;zones=r.zones;cor=r.cor}
- else if(view==='tf'){q=it.s;zones=[{id:'t',l:'Sandt',e:'✅',c:'#2ec4b6'},{id:'f',l:'Falsk',e:'❌',c:'#ff5d8f'}];cor=it.t?'t':'f'}
- else if(view==='odd'){q='Hvilken påstand er LØGN?';const cs=['#ff5d8f','#ffb703','#2ec4b6','#8f6bff'];zones=it.o.map((t,i)=>({id:'o'+i,l:esc(t),e:'ABCD'[i],c:cs[i]}));cor='o'+it.a}
+ else if(view==='tf'){q=it.s;zones=[{id:'t',l:en?'True':'Sandt',e:'✅',c:'#2ec4b6'},{id:'f',l:en?'False':'Falsk',e:'❌',c:'#ff5d8f'}];cor=it.t?'t':'f'}
+ else if(view==='odd'){q=en?'Which statement is a LIE?':'Hvilken påstand er LØGN?';const cs=['#ff5d8f','#ffb703','#2ec4b6','#8f6bff'];zones=it.o.map((t,i)=>({id:'o'+i,l:esc(t),e:'ABCD'[i],c:cs[i]}));cor='o'+it.a}
  else if(view==='tl'){q=it.q;zones=[{id:'a',l:esc(it.a[0]),e:'🅰️',c:'#4cc9f0'},{id:'b',l:esc(it.a[1]),e:'🅱️',c:'#ff5d8f'}];cor=it.c===0?'a':'b'}
  else if(view==='mys'){const cs=['#ff5d8f','#ffb703','#2ec4b6','#8f6bff','#4cc9f0'];q=null;zones=it.p.map((t,i)=>({id:'o'+i,l:esc(t),e:'👤',c:cs[i%5]}));cor='o'+it.a;pre=mysHead(it);
   if(g.ph===0)return `<div class="card glass">${pre}<div class="row">${g.cl<it.c.length?'<button class="btn" id="clue">🔎 Næste spor</button>':''}<button class="btn green" id="vote">Stem på den skyldige →</button></div><p class="hint">Diskutér sporene, før I stemmer. Rigtigt svar giver 1 point.</p></div>`}
- else{q='Hvad ville du helst?';zones=[{id:'a',l:esc(it.a),e:'🅰️',c:'#ff5d8f'},{id:'b',l:esc(it.b),e:'🅱️',c:'#4cc9f0'}]}
+ else{q=en?'Would you rather?':'Hvad ville du helst?';zones=[{id:'a',l:esc(it.a),e:'🅰️',c:'#ff5d8f'},{id:'b',l:esc(it.b),e:'🅱️',c:'#4cc9f0'}]}
  g.b={judges:players.map((_,i)=>i),zones,reveal:g.reveal,correct:g.reveal?cor:null,correct0:cor};
  let o=`<div class="card glass">${pre}${q?`<div class="q">${esc(q)}</div>`:''}<div id="board">${boardHTML(g.b)}</div>`;
- if(!g.reveal)o+=`<div class="row"><button class="btn big" id="go">${cor?'Afslør!':'Vis fordeling'}</button></div>`;
- else{if(cor)o+=`<div class="res"><span>${g.sol.length?'✅ Point til: '+g.sol.map(i=>esc(players[i].n)).join(', '):'😅 Ingen havde ret'}</span></div>${it.e?`<p class="hint">${esc(it.e)}</p>`:''}`;
-  else{const c={};players.forEach((p,i)=>{const z=g.assign[i];if(z)c[z]=(c[z]||0)+1});o+=`<div class="res">${zones.map(z=>`<span>${z.e} ${c[z.id]||0} stemmer</span>`).join('')}</div>`}
-  o+=`<div class="row"><button class="btn big green" id="nx">Næste →</button></div>`}
+ if(!g.reveal)o+=`<div class="row"><button class="btn big" id="go">${cor?(en?'Reveal!':'Afslør!'):(en?'Show distribution':'Vis fordeling')}</button></div>`;
+ else{if(cor)o+=`<div class="res"><span>${g.sol.length?(en?'✅ Point to: ':'✅ Point til: ')+g.sol.map(i=>esc(players[i].n)).join(', '):(en?'😅 Nobody got it right':'😅 Ingen havde ret')}</span></div>${it.e?`<p class="hint">${esc(it.e)}</p>`:''}`;
+  else{const c={};players.forEach((p,i)=>{const z=g.assign[i];if(z)c[z]=(c[z]||0)+1});o+=`<div class="res">${zones.map(z=>`<span>${z.e} ${c[z.id]||0} ${en?'votes':'stemmer'}</span>`).join('')}</div>`}
+  o+=`<div class="row"><button class="btn big green" id="nx">${en?'Next →':'Næste →'}</button></div>`}
  return o+'</div>';
 }
 function qa(){
