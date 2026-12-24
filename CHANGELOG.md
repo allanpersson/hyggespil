@@ -3,6 +3,10 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.177 – 2026-12-24
+
+- [kritisk] Ret talformat, gentagne spørgsmål, enheder og spilskærm
+
 ## 0.2.176 – 2026-12-24
 
 ### Tilføjet

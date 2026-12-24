@@ -11,15 +11,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.176<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.177<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.120<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.124<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 48.415 spørgsmål, opgaver og kort<!-- tal:end -->, med en særskilt dansk sektion og en voksende engelsk sektion med 13 spil. Brugerfladen findes på dansk og engelsk.
+<!-- tal:start -->99 spil og 48.379 spørgsmål, opgaver og kort<!-- tal:end -->, med en særskilt dansk sektion og en voksende engelsk sektion med 13 spil. Brugerfladen findes på dansk og engelsk.
 
 | Gruppe | Spil |
 |---|---|
@@ -261,6 +261,10 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.177 – 2026-12-24
+
+- [kritisk] Ret talformat, gentagne spørgsmål, enheder og spilskærm
+
 ### 0.2.176 – 2026-12-24
 
 **Tilføjet**
@@ -362,12 +366,6 @@ en kop kaffe:
 - **Daglig Home Assistant-kompatibilitet.** En ny GitHub Action tester hver dag integrationen mod mindstekravet, nyeste stabile Home Assistant og nyeste beta, kører hassfest mod udviklingsbranchen og HACS-valideringen og opsummerer relevante breaking changes fra de nyeste HA-udgivelser.
 - Rene puljer, sikker rumvisning og engelsk README
 - Nye spørgsmål: 115
-
-### 0.2.169 – 2026-12-14
-
-**Tilføjet**
-- **146 nye spørgsmål og kort** fordelt på: film10 (23), julesange (23), disney (20), ftl_cykel (20), rather_en (10), never_en (10), cifcaes (10), Dansk reality (10), musma (10), harry (10).
-- Nye spørgsmål: 146
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->

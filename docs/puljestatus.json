@@ -1,7 +1,7 @@
 {
  "min": 2,
  "detaljer": {
-  "num": 237,
+  "num": 229,
   "tf": 222,
   "odd": 223,
   "rather": 319,
@@ -62,10 +62,10 @@
   "kodd:6-8": 444,
   "kodd:9-11": 401,
   "kodd:12-14": 402,
-  "kest:3-5": 398,
-  "kest:6-8": 399,
-  "kest:9-11": 406,
-  "kest:12-14": 417,
+  "kest:3-5": 390,
+  "kest:6-8": 396,
+  "kest:9-11": 398,
+  "kest:12-14": 408,
   "klik": 461,
   "prov": 208,
   "provw": 217,
@@ -194,5 +194,5 @@
  "over200": false,
  "over300": false,
  "spil": 99,
- "spoergsmaal": 48415
+ "spoergsmaal": 48379
 }
