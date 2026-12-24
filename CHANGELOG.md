@@ -3,6 +3,27 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.176 – 2026-12-24
+
+### Tilføjet
+- **1670 nye spørgsmål og kort** fordelt på: Hvad hører ikke til? (155), Hvad ville du helst? (børn) (115), t1tal (108), t1rak (108), t1est (108), t1proc (108), t1sans (108), t1ur (108), t1bog (108), Sandt eller falsk (børn) (89), Hvilket dyr er jeg? (87), Børnegåder (85), Tæl og gæt (84), t1reg (81), Børnequiz (35), Sandt eller falsk (10), Byer (10), Tal & gæt (8), Find løgnen (8), Hvad skete først? (8), Mærkelige ord (8), Hvilket sprog? (8), ftl_cykel (8), ftl_bil (8), ftl_fod (8), ftl_andre (8), Skøre rekorder (8), Hvem/hvad er jeg? (7), Love & regler (7), Hellere end (6), Jeg har aldrig (6), Mest sandsynlig (6), Udfordringer (6), Gæt og vis (6), Dybe samtaler (6), Destination (6), Forbudte ord (5), Gør som dyret (4), Mest sandsynlig (børn) (4), Stormester (4), zip (2), Dalgona (2), Dystre valg (2), Hvem i familien? (2), Ord og rim (2).
+- [kritisk] Rettelser: værktøjslinje og engelsk oversættelse i True/False og indstillinger
+- Nye spørgsmål: 1670
+- Beskrivelser: internationalt hygge-selskabsspil med dansk og engelsk sektion
+- Nye spørgsmål: 1670
+- Nye spørgsmål: 1670
+- Nye spørgsmål: 1670
+- Nye spørgsmål: 1615
+- Privatlivspolitik: TwelveTesters SDK i Android-builds til lukket test
+- Nye spørgsmål: 1410
+- Nye spørgsmål: 1338
+- Nye spørgsmål: 1313
+- Nye spørgsmål: 557
+- Nye spørgsmål: 406
+- Nye spørgsmål: 136
+- Nye spørgsmål: 79
+- Nye spørgsmål: 79
+
 ## 0.2.175 – 2026-12-22
 
 ### Tilføjet
