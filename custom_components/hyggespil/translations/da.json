@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Hyggespil",
-        "description": "Tilføjer Hyggespil i sidebjælken. Spillernavne, aldre og point gemmes kun i browseren på den enhed, I spiller på."
+        "description": "Tilføjer Hygge Games (hyggelige selskabsspil med en dansk og en engelsk sektion) i sidebjælken. Spillernavne, aldre og point gemmes kun i browseren på den enhed, I spiller på."
       }
     },
     "abort": {

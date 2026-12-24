@@ -1,6 +1,6 @@
 ﻿# 🃏 Hygge Games
 
-Danske selskabsspil til Home Assistant: quiz, gåder, lege og udfordringer til én fælles skærm – tablet, tv eller telefon.
+Hyggelige selskabsspil til familie og venner – i Home Assistant og som Android-app: quiz, gåder, ordspil og udfordringer til én fælles skærm, med en voksende engelsk sektion og en særskilt dansk sektion. Spil derhjemme med familien, eller tag spillet med på farten.
 Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den valgfrie tilstand med fælles spil fra hver sin telefon går gennem beskedtjenesten ntfy.sh – se «Privatliv» nedenfor.
 
 **🇬🇧 [Read this page in English](README.md)** · Dette er den danske udgave.
@@ -13,13 +13,13 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 **Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.175<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.096<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.120<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 46.745 spørgsmål, opgaver og kort<!-- tal:end --> på dansk:
+<!-- tal:start -->99 spil og 48.415 spørgsmål, opgaver og kort<!-- tal:end -->, med en særskilt dansk sektion og en voksende engelsk sektion med 13 spil. Brugerfladen findes på dansk og engelsk.
 
 | Gruppe | Spil |
 |---|---|

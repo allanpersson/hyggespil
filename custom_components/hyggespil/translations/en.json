@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Hyggespil",
-        "description": "Adds Hyggespil (Danish party games) to the sidebar. Player names, ages and scores are stored only in the browser on the device you play on."
+        "description": "Adds Hygge Games (cozy party games with an English and a Danish section) to the sidebar. Player names, ages and scores are stored only in the browser on the device you play on."
       }
     },
     "abort": {
