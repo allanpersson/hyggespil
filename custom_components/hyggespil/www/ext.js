@@ -359,36 +359,55 @@ function ensureSetup(){
  const C=window.COLORS||['#4cc9f0','#ff5d8f','#ffb703'];
  while(players.length<2)players.push({n:'Spiller '+(players.length+1),c:C[players.length%C.length],s:0,t:0});
  save();
- const d=document.createElement('div');d.className='modal';
  const da=(window.HSLANG||'da')==='da';
- d.innerHTML=`<div class="mbox" style="max-height:92vh;overflow:auto">
- <h2 style="margin-top:0">🃏 ${da?'Velkommen til Hygge Games':'Welcome to Hygge Games'}</h2>
- <p class="hint" style="text-align:left">${da?'Spillet kører helt hos dig selv: spillernavne, aldre, point og egne spørgsmål gemmes kun i browseren på denne enhed og forlader den aldrig. Ingen data fra udviklerens eget spil følger med.':'Everything runs on your own device: player names, ages, scores and your own questions are stored only in this browser and never leave it. No data from the developer’s game is included.'}</p>
- <h3 style="margin:14px 0 6px">${da?'Hvem spiller med?':'Who is playing?'}</h3>
- <p class="hint" style="text-align:left">${da?'To spillere er sat op i forvejen – du kan skrive navnene her eller ændre dem senere under 👥 Spillere.':'Two players are set up already – edit the names here or later under 👥 Players.'}</p>
- <input class="in" id="fn1" maxlength="16" placeholder="Spiller 1">
- <div style="height:6px"></div>
- <input class="in" id="fn2" maxlength="16" placeholder="Spiller 2">
- <p class="hint" id="fmsg" style="min-height:1.2em;color:#ffb703"></p>
- <div class="row" style="margin-top:16px"><button class="btn big green" id="fok">Start spillet</button></div>
- ${UDEN_VOKSEN?'':`<div class="card" style="margin-top:16px;padding:12px;text-align:left">
-  <div style="font-weight:900">🔞 ${da?'Afsnittet for voksne er slået fra':'The adults section is turned off'}</div>
-  <p class="hint" style="margin:6px 0 0">${da?'Vil du bruge det, skal du først bekræfte, at du er fyldt 18 år. Derefter vælger du selv en kode på 4–8 cifre; der findes ingen fælles kode.':'To use it, confirm that you are 18 or older. Then choose your own 4–8 digit code; there is no shared code.'}</p>
-  <div class="row" style="margin-top:10px"><button class="btn ghost" id="fx">${da?'Opsæt 🔞-kode':'Set up 🔞 code'}</button></div>
- </div>`}</div>`;
+ const L=(a,b)=>da?a:b;
+ let draft=null;try{draft=JSON.parse(localStorage.getItem('hs_onb_draft')||'null')}catch(e){}
+ const start=draft&&Array.isArray(draft.players)&&draft.players.length?draft.players:players.map(p=>({n:p.n||'',age:p.age||''}));
+ const st0={players:start.map(p=>({n:String(p.n||''),age:p.age?String(p.age):''})),gn:(draft&&draft.gn)||'Standard',oplaes:true,lyd:true};
+ if(!draft){try{const gv=window.HSV&&window.HSV.valg;if(gv){st0.oplaes=gv.oplaes!==false;st0.lyd=gv.lyd!==false}else{const sv=LS.get('valg',{})||{};if(typeof sv.oplaes==='boolean')st0.oplaes=sv.oplaes;if(typeof sv.lyd==='boolean')st0.lyd=sv.lyd}}catch(e){}}
+ if(!st0.players.length)st0.players=[{n:'Spiller 1',age:''},{n:'Spiller 2',age:''}];
+ if(st0.players.length<2&&!draft)while(st0.players.length<2)st0.players.push({n:'Spiller '+(st0.players.length+1),age:''});
+ if(!document.getElementById('hs-onb-css')){const cs=document.createElement('style');cs.id='hs-onb-css';cs.textContent='.onb{padding:18px}.onb-top{display:flex;gap:12px;align-items:center}.onb-logo{font-size:36px;line-height:1;flex:0 0 auto}.onb-sec{display:flex;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.onb-num{flex:0 0 26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#2ec4b6,#80ed99);color:#06221f;display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:2px}.onb-sec h3{font-size:16px;margin:0 0 2px}.onb-sec .hint{line-height:1.35}.onb-lang{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}.onb-lang .btn{padding:6px 10px;font-size:13px;border-radius:10px}.onb .frow{display:grid;grid-template-columns:minmax(0,1fr) 72px 32px;gap:6px;align-items:center;margin:6px 0}.onb .frow .in{font-size:16px;padding:9px 10px;border-radius:11px;width:100%}.onb .frow .fage{text-align:center;padding:9px 4px}.onb .frow .fdel{padding:0;width:32px;height:36px;border-radius:11px}.onb-check{display:flex;gap:8px;align-items:center;font-weight:600;margin:7px 0;cursor:pointer}.onb-check input{width:18px;height:18px;accent-color:#2ec4b6}.onb-adult{margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:left}.onb-adult summary{cursor:pointer;font-weight:700}.onb-adult p{margin:8px 0}.onb .fmsg{text-align:left;margin:6px 0 0;min-height:1.2em;color:#ffb703}@media(max-width:420px){.onb{padding:14px}.onb .frow{grid-template-columns:minmax(0,1fr) 68px 30px}.onb .frow .fdel{width:30px}}';document.head.appendChild(cs)}
+ const d=document.createElement('div');d.className='modal';d.id='hs-onboarding';
+ const rowHTML=(p,i)=>`<div class="frow"><input class="in fn" id="fn${i+1}" maxlength="16" placeholder="${L('Navn','Name')}" value="${esc(p.n||'')}" autocomplete="off"><input class="in fage" id="fa${i+1}" type="number" inputmode="numeric" min="1" max="120" placeholder="${L('Alder','Age')}" value="${esc(p.age||'')}" title="${L('Alder (valgfri)','Age (optional)')}"><button type="button" class="btn ghost fdel" title="${L('Fjern spiller','Remove player')}">✕</button></div>`;
+ d.innerHTML=`<div class="mbox onb" style="max-height:92vh;overflow:auto">
+ <div class="onb-top"><div class="onb-logo">🃏</div><div><h2 style="margin:0">${L('Velkommen til Hygge Games','Welcome to Hygge Games')}</h2><p class="hint" style="margin:4px 0 0;text-align:left">${L('Sæt gruppe, spillere og alder op på under et minut. Alt gemmes kun på denne enhed.','Set up your group, players and ages in under a minute. Everything is stored only on this device.')}</p></div></div>
+ <div class="onb-lang"><span class="hint">${L('Sprog','Language')}:</span><button type="button" class="btn ${da?'':'ghost'} onb-s" data-lang="da">🇩🇰 Dansk</button><button type="button" class="btn ${!da?'':'ghost'} onb-s" data-lang="en">🇬🇧 English</button></div>
+ <section class="onb-sec"><div class="onb-num">1</div><div style="flex:1"><h3>${L('Gruppe','Group')}</h3><p class="hint" style="text-align:left;margin:2px 0 6px">${L('Bruges til at skifte mellem fx familie og venner.','Used to switch between e.g. family and friends.')}</p><input class="in" id="fgname" maxlength="24" placeholder="${L('Fx Familien','E.g. Family')}" value="${esc(st0.gn)}" style="font-size:16px"></div></section>
+ <section class="onb-sec"><div class="onb-num">2</div><div style="flex:1"><h3>${L('Hvem spiller med?','Who is playing?')}</h3><p class="hint" style="text-align:left;margin:2px 0 6px">${L('Skriv alder på børn – så tilpasses spørgsmålene automatisk. Alder er valgfri.','Enter the age of children – questions adapt automatically. Age is optional.')}</p><div id="fplist">${st0.players.map(rowHTML).join('')}</div><button type="button" class="btn ghost" id="fadd" style="padding:7px 12px;font-size:14px">${L('+ Tilføj spiller','+ Add player')}</button><p class="hint fmsg" id="fmsg"></p></div></section>
+ <section class="onb-sec"><div class="onb-num">3</div><div style="flex:1"><h3>${L('Indstillinger','Preferences')}</h3>
+ <label class="onb-check"><input type="checkbox" id="fonb_oplaes" ${st0.oplaes?'checked':''}> ${L('Læs spørgsmålene højt','Read questions aloud')}</label>
+ <label class="onb-check"><input type="checkbox" id="fonb_lyd" ${st0.lyd?'checked':''}> ${L('Lyde i spillet','Game sounds')}</label>
+ <p class="hint" style="text-align:left;margin:6px 0 0">${L('Tid, musik og sprog kan ændres senere med ⚙ i et spil.','Time, music and language can be changed later with ⚙ in a game.')}</p></div></section>
+ <p class="hint" style="text-align:left;margin:12px 0 0;font-size:12px">${L('Spillernavne, aldre, point og egne spørgsmål gemmes kun i browseren på denne enhed og forlader den aldrig. Ingen data fra udviklerens eget spil følger med.','Player names, ages, scores and your own questions are stored only in this browser and never leave it. No data from the developer’s game is included.')}</p>
+ <div class="row" style="margin-top:14px"><button class="btn big green" id="fok">${L('Start spillet 🎲','Start the game 🎲')}</button></div>
+ ${UDEN_VOKSEN?'':`<details class="onb-adult"><summary>${L('🔞 Voksent afsnit (valgfrit)','🔞 Adults section (optional)')}</summary><p class="hint">${L('Afsnittet for voksne er slået fra. Vil du bruge det, skal du bekræfte, at du er fyldt 18 år og selv vælge en kode på 4–8 cifre.','The adults section is turned off. To use it, confirm you are 18 or older and choose your own 4–8 digit code.')}</p><div class="row"><button type="button" class="btn ghost" id="fx">${L('Opsæt 🔞-kode','Set up 🔞 code')}</button></div></details>`}
+ </div>`;
  document.body.appendChild(d);
- d.querySelector('#fn1').value=(players[0]&&players[0].n)||'Spiller 1';
- d.querySelector('#fn2').value=(players[1]&&players[1].n)||'Spiller 2';
+ const list=()=>d.querySelector('#fplist'), rows=()=>[...list().querySelectorAll('.frow')];
+ const msg=t=>{const el=d.querySelector('#fmsg');if(el)el.textContent=t||''};
+ const renum=()=>{rows().forEach((r,i)=>{const n=r.querySelector('.fn'),a=r.querySelector('.fage');if(n)n.id='fn'+(i+1);if(a)a.id='fa'+(i+1)});const del=rows().length<=1;rows().forEach(r=>{const b=r.querySelector('.fdel');if(b)b.style.display=del?'none':''})};
+ const bindDel=()=>rows().forEach(r=>{const b=r.querySelector('.fdel');if(b)b.onclick=()=>{if(rows().length<=1)return;r.remove();renum();msg('')}});
+ const addRow=()=>{if(rows().length>=12)return;const i=rows().length;const div=document.createElement('div');div.innerHTML=rowHTML({n:'',age:''},i);const r=div.firstElementChild;list().appendChild(r);renum();bindDel();const inp=r.querySelector('.fn');if(inp)inp.focus()};
+ renum();bindDel();
+ const collect=()=>rows().map(r=>({n:String(r.querySelector('.fn').value||'').trim(),age:String(r.querySelector('.fage').value||'').trim()}));
+ const saveDraft=()=>{try{localStorage.setItem('hs_onb_draft',JSON.stringify({gn:String(d.querySelector('#fgname').value||'').trim(),players:collect(),oplaes:d.querySelector('#fonb_oplaes').checked,lyd:d.querySelector('#fonb_lyd').checked}))}catch(e){}};
+ d.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{const l=b.dataset.lang;if(l===(da?'da':'en'))return;saveDraft();if(typeof hsSprog==='function')hsSprog(l);else{try{localStorage.setItem('hs_lang',l)}catch(e){};location.reload()}});
+ d.querySelector('#fadd').onclick=addRow;
  const gem=()=>{
-  const msg=t=>{const el=d.querySelector('#fmsg');if(el){el.textContent=t||''}};
-  const n1=String(d.querySelector('#fn1').value||'').trim(),n2=String(d.querySelector('#fn2').value||'').trim();
-  if(!n1||!n2){msg('Skriv navne på begge spillere.');return false}
-  if(players[0])players[0].n=n1;if(players[1])players[1].n=n2;save();
-  localStorage.setItem(FMT,'ja');
+  const rr=collect(),filled=rr.filter(x=>x.n);
+  if(!filled.length){msg(L('Skriv mindst ét navn.','Enter at least one name.'));return false}
+  const seen=new Set();for(const x of filled){const k=x.n.toLowerCase();if(seen.has(k)){msg(L('To spillere skal have forskellige navne.','Two players must have different names.'));return false}seen.add(k)}
+  const nw=filled.map((x,i)=>{const old=players.find(p=>String(p.n||'').trim().toLowerCase()===x.n.toLowerCase());const age=parseInt(x.age,10),a=(age>0&&age<121)?age:undefined;const p={n:x.n,c:(old&&old.c)||C[i%C.length],s:old?(old.s||0):0,t:old?(old.t||0):0};if(a)p.age=a;if(old&&old.lv)p.lv=old.lv;return p});
+  players.length=0;nw.forEach(p=>players.push(p));save();
+  const gn=String(d.querySelector('#fgname').value||'').trim().slice(0,24)||'Standard';
+  try{let o=LS.get('groups',null);if(!o||!Array.isArray(o.list)||!o.list.length){o={cur:'g0',list:[{id:'g0',name:gn,players:JSON.parse(JSON.stringify(players)),hist:[],nights:0}]}}else{const c=o.list.find(x=>x.id===o.cur)||o.list[0];c.name=gn;c.players=JSON.parse(JSON.stringify(players))}LS.set('groups',o);if(typeof window.hsGroupId==='string'&&!window.hsGroupId)window.hsGroupId=o.cur}catch(e){}
+  try{const op=d.querySelector('#fonb_oplaes').checked,ly=d.querySelector('#fonb_lyd').checked,cur=LS.get('valg',{})||{};cur.oplaes=op;cur.lyd=ly;LS.set('valg',cur);if(window.HSV&&window.HSV.valg){window.HSV.valg.oplaes=op;window.HSV.valg.lyd=ly}}catch(e){}
+  try{localStorage.removeItem('hs_onb_draft');localStorage.setItem(FMT,'ja')}catch(e){}
   d.remove();render();return true};
  d.querySelector('#fok').onclick=gem;
- d.querySelector('#fx').onclick=()=>{if(gem())gate()};
- d.querySelector('#fn1').focus()}
+ if(d.querySelector('#fx'))d.querySelector('#fx').onclick=()=>{if(gem())gate()};
+}
 const _render2=window.render;
 window.render=function(){const r=_render2.apply(this,arguments);try{if(frisk())ensureSetup()}catch(e){}return r};
 /* åbn start-boksen selvom render-kæden vrisser: når dokumentet er læst, eller 400 ms efter at filen er kørt */

@@ -69,14 +69,22 @@ const MEM={};
 const d0=window.draw;
 const K=x=>NZ(idOf(x));
 const PK=gk=>{try{return typeof hsPoolKey==='function'?hsPoolKey(gk):gk}catch(e){return gk}};
+const PN=p=>{const n=String((p&&p.n)||'').trim().toLowerCase();return n?'n:'+n:''};
 window.draw=function(gk,list){
  if(gk==='mys'){try{return window.HS_MYS()}catch(e){console.error('HS mys',e)}}
  const pk=PK(gk);
  let seen=MEM[pk];if(!seen){seen=MEM[pk]=new Set(SS.get(pk))}
  let fin=new Set();try{fin=new Set((LS.get('seen2_'+pk,[])||[]).map(x=>NZ(x)))}catch(e){}
- const ok=x=>!seen.has(K(x))&&!fin.has(K(x));
- let av=list.filter(ok);
- if(!av.length){seen.clear();fin.clear();try{LS.set('seen2_'+pk,[])}catch(e){}av=list.slice()}
+ const pids=[...new Set((typeof players!=='undefined'&&Array.isArray(players)?players:[]).map(PN).filter(Boolean))].slice(0,16);
+ const hist=pids.map(pid=>{try{return new Set((LS.get('set_'+pid,[])||[]).map(x=>NZ(x)))}catch(e){return new Set()}});
+ const pseen=x=>{const k=K(x);return hist.some(h=>h.has(k))};
+ let av=list.filter(x=>!seen.has(K(x))&&!fin.has(K(x))&&!pseen(x));
+ if(!av.length)av=list.filter(x=>!seen.has(K(x))&&!fin.has(K(x)));
+ if(!av.length){
+  seen.clear();fin.clear();try{LS.set('seen2_'+pk,[])}catch(e){}
+  av=list.filter(x=>!pseen(x));
+  if(!av.length)av=list.slice();
+ }
  const it=av[Math.random()*av.length|0];
  seen.add(K(it));SS.set(pk,[...seen].slice(-2000));
  return d0(gk,[it])};

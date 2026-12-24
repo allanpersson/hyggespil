@@ -17,6 +17,13 @@ const curG=o=>o.list.find(x=>x.id===o.cur)||o.list[0];
 const nn=n=>(n||0)+(window.HSLANG==='en'?(n===1?' evening':' evenings'):(n===1?' aften':' aftener'));
 window.hsGroupId=curG(getG()).id;
 players.forEach(p=>{if(p.t==null)p.t=p.s||0});save();
+const pkey=p=>String((p&&p.n)||'').trim().toLowerCase();
+function kendte(){
+ const o=getG(),m=new Map();
+ const add=ps=>{if(!Array.isArray(ps))return;ps.forEach(p=>{if(!p||!p.n)return;const k=pkey(p);if(!m.has(k))m.set(k,{k,n:p.n,age:p.age,c:p.c});else{const e=m.get(k);if(!e.age&&p.age)e.age=p.age;if(!e.c&&p.c)e.c=p.c}})};
+ add(players);o.list.forEach(x=>{if(x.id!==o.cur)add(x.players||[])});
+ return [...m.values()];
+}
 
 const add0=window.add;
 window.add=function(i,n){const r=add0.apply(this,arguments);try{const p=players[i];if(p){p.t=(p.t||0)+n;save()}}catch(e){}return r};
@@ -47,7 +54,7 @@ function grpHTML(){
  const tot=players.slice().sort((a,b)=>(b.t||0)-(a.t||0)).map((p,i)=>{const top=i===0&&(p.t||0)>0;return '<div class="rk '+(top?'w':'')+'"><span>'+(top?'👑':(i+1)+'.')+'</span><span class="n" style="color:'+p.c+'">'+esc(p.n)+'</span><span>'+(p.t||0)+'</span></div>'}).join('');
  const hist=(c.hist||[]).slice(0,5).map(h=>'<small style="display:block;opacity:.8;text-align:left">'+esc(h.d)+': '+h.r.map(r=>esc(r[0])+' '+r[1]).join(' · ')+'</small>').join('');
  return '<div class="modal"><div class="mbox" style="max-height:90vh;overflow:auto"><h2 style="margin-top:0">👨‍👩‍👧 Grupper &amp; løbende spil</h2>'
- +'<p class="hint" style="text-align:left">Hver gruppe har egne spillere, egne point og en <b>løbende stilling</b>, der fortsætter fra aften til aften (indtil du starter en ny sæson). Skift frit imellem grupper – fx en familiesæson over flere uger og en gæsteaften indimellem. «Ny aften» nulstiller kun aftenens point.</p>'
+ +'<p class="hint" style="text-align:left">Hver gruppe har egne spillere, egne point og en <b>løbende stilling</b>, der fortsætter fra aften til aften (indtil du starter en ny sæson). Skift frit imellem grupper – fx en familiesæson over flere uger og en gæsteaften indimellem. <b>Samme person kan være med i flere grupper:</b> når du opretter en ny gruppe, kan du vælge personen under 👥 Spillere. Spørgsmålshistorikken deles på navnet, så personen ikke får de samme spørgsmål igen. «Ny aften» nulstiller kun aftenens point.</p>'
  +'<div class="rsm">'+rows+'</div>'
  +'<div class="pl"><input class="in" id="gn" placeholder="Navn på ny gruppe, fx Gæster" maxlength="24" style="font-size:17px"><button class="btn" id="gadd" style="border-radius:14px;width:auto;height:auto">Opret</button></div>'
  +'<h3 style="margin:16px 0 6px">🏆 Løbende stilling – '+esc(c.name)+'</h3>'+(tot||'<p class="hint">Ingen spillere endnu.</p>')+(hist?'<p class="hint" style="margin-bottom:2px">Seneste aftener:</p>'+hist:'')
@@ -72,6 +79,11 @@ window.modalHTML=function(){
   h=h.replace('maxlength="16">','maxlength="16"><input class="in" id="npa" type="number" inputmode="numeric" min="1" max="120" placeholder="Alder" title="Alder (bruges til børnespil)" style="font-size:17px;width:92px">');
   players.forEach((p,i)=>{h=h.replace('<button data-del="'+i+'">','<input type="number" inputmode="numeric" min="1" max="120" data-age="'+i+'" value="'+(p.age||'')+'" placeholder="Alder" title="Alder" style="width:74px;background:#2a2060;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:6px"><button data-del="'+i+'">')});
   h=h.replace('<p class="hint">Mindst 2 spillere.','<p class="hint">Skriv alder, hvis børn spiller med – så får hvert barn spørgsmål på sit eget niveau, og niveauet følger med, hvis barnet svarer rigtigt (eller forkert) for ofte.<br>Mindst 2 spillere.');
+  const known=kendte().filter(p=>!players.some(q=>pkey(q)===p.k));
+  if(known.length){
+   const block='<div class="plpick" style="margin-top:10px"><div class="hint" style="text-align:left;margin-bottom:6px">👥 <b>Kendte personer fra andre grupper</b><br>Klik for at tilføje samme person – spørgsmålshistorikken deles, så personen ikke får de samme spørgsmål igen.</div><div class="row" style="justify-content:flex-start">'+known.map(p=>'<button type="button" class="btn ghost" data-pick="'+encodeURIComponent(p.n)+'" style="padding:7px 12px;border-radius:12px;font-size:14px">+ '+esc(p.n)+(p.age?' · '+p.age+' år':'')+'</button>').join('')+'</div></div>';
+   h=h.replace('<div class="row"><button class="btn green" id="closem"',block+'<div class="row"><button class="btn green" id="closem"');
+  }
  }
  return h;
 };
@@ -82,8 +94,9 @@ window.bindModal=function(){
   const $=id=>document.getElementById(id);
   document.querySelectorAll('[data-age]').forEach(inp=>inp.onchange=()=>{const v=parseInt(inp.value,10);players[+inp.dataset.age].age=(v>0&&v<121)?v:undefined;save()});
   const np=$('np'),npa=$('npa');
-  const addp=()=>{const v=np.value.trim();if(!v)return;const a=parseInt(npa&&npa.value,10);players.push({n:v,c:COLORS[players.length%COLORS.length],s:0,t:0,age:(a>0&&a<121)?a:undefined});save();render()};
+  const addp=()=>{const v=np.value.trim();if(!v)return;const a=parseInt(npa&&npa.value,10);const known=kendte().find(x=>x.k===pkey({n:v}));const p={n:known?known.n:v,c:(known&&known.c)||COLORS[players.length%COLORS.length],s:0,t:0};const age=(a>0&&a<121)?a:(known&&known.age);if(age)p.age=age;players.push(p);save();render()};
   $('addp').onclick=addp;np.onkeydown=e=>{if(e.key==='Enter')addp()};if(npa)npa.onkeydown=e=>{if(e.key==='Enter')addp()};
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const nm=decodeURIComponent(b.dataset.pick),known=kendte().find(x=>x.k===pkey({n:nm}));if(!known||players.some(q=>pkey(q)===known.k))return;const p={n:known.n,c:known.c||COLORS[players.length%COLORS.length],s:0,t:0};if(known.age)p.age=known.age;players.push(p);save();render()});
  }
  if(modal==='grp')bindGrp();
 };
@@ -116,6 +129,7 @@ const r0=window.render;
 window.render=function(){
  syncXMix();if(view==='home')MIX=null;
  const r=r0.apply(this,arguments);
+ try{const o=getG(),c=curG(o);c.players=JSON.parse(JSON.stringify(players));LS.set(GK,o);window.hsGroupId=c.id}catch(e){}
  try{const h=document.querySelector('header');
   window.hsGrupper=()=>{modal='grp';render()}; window.hsGruppeNavn=()=>curG(getG()).name;
  }catch(e){}
