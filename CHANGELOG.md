@@ -3,6 +3,11 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.178 – 2026-12-24
+
+- Gør gruppeoprettelse og spillertildeling mere intuitiv med sikker Tilbage og valg fra nuværende gruppe
+- Genbrug personer på tværs af grupper med delt spørgsmålshistorik og ny onboarding med gruppe, alder og indstillinger
+
 ## 0.2.177 – 2026-12-24
 
 - [kritisk] Ret talformat, gentagne spørgsmål, enheder og spilskærm
