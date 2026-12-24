@@ -123,9 +123,10 @@ window.onGo=function(){
  const x=gm(view);
  if(x&&x.kind==='est'&&g&&g.part&&!g.reveal){
   const el=k=>document.getElementById('e'+k);
-  const vals=g.part.map((_,k)=>parseNum(el(k).value));
+  const ans=g.item.a;
+  const vals=g.part.map((_,k)=>parseNumForAnswer(el(k).value,ans));
   if(vals.includes(null)){g.part.forEach((_,k)=>{if(vals[k]===null)el(k).classList.add('shake')});return}
-  const ans=g.item.a,ds=vals.map(z=>Math.abs(z-ans));let win;
+  const ds=vals.map(z=>Math.abs(z-ans));let win;
   if(vals.length===1){const yr=Math.abs(ans)>=1000&&Math.abs(ans)<=2100&&(g.item.u==='år'||/hvilket år/i.test(g.item.q||''));win=ds[0]<=(yr?5:Math.abs(ans)*.1)?[0]:[]}
   else{const md=Math.min.apply(null,ds);win=ds.map((d,k)=>d===md?k:-1).filter(k=>k>=0)}
   g.pvals=vals;g.pwin=win;win.forEach(k=>add(g.part[k],1));g.reveal=true;

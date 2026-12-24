@@ -142,10 +142,18 @@ function spillerHistorik(pid){
    Spørgsmålene trækkes i en tilfældig rækkefølge pr. pulje (shuffle-bag). */
 window.draw=function(gk,list){
  if(!Array.isArray(list)||!list.length)return list&&list[0];
+ const pk=(typeof hsPoolKey==='function')?hsPoolKey(gk):gk;
  const ids=list.map(idOf);
- const enhed=new Set(LS.get('seen2_'+gk,[]));
+ const enhed=new Set(LS.get('seen2_'+pk,[]));
  const navne=[...new Set((typeof players!=='undefined'&&Array.isArray(players)?players:[]).map(spillerNoegle).filter(Boolean))].slice(0,16);
  const hist=navne.map(spillerHistorik);
+ if(list.length===1){
+  const id=ids[0],it=list[0];
+  enhed.add(id);LS.set('seen2_'+pk,[...enhed].slice(-2000));
+  navne.forEach((pid,k)=>{const h=hist[k];h.add(id);LS.set('set_'+pid,[...h].slice(-1000))});
+  LAST[pk]=id;
+  return norm(gk,it);
+ }
  const fri=(i,medSpillere,medEnhed)=>(!medSpillere||hist.every(h=>!h.has(ids[i])))&&(!medEnhed||!enhed.has(ids[i]));
  let valg=[];
  for(const [medSpillere,medEnhed] of [[true,true],[true,false],[false,true]]){
@@ -154,16 +162,16 @@ window.draw=function(gk,list){
  }
  if(!valg.length){enhed.clear();valg=list.map((_,i)=>i)}
  const ok=new Set(valg);
- let bag=BAG[gk];
- if(!bag||!bag.length)bag=BAG[gk]=blandKort(ids.slice());
+ let bag=BAG[pk];
+ if(!bag||!bag.length)bag=BAG[pk]=blandKort(ids.slice());
  let id=null;
  while(bag.length){const k=bag.pop();const i=ids.indexOf(k);if(i>=0&&ok.has(i)){id=k;break}}
- if(!id){bag=BAG[gk]=blandKort(valg.map(i=>ids[i]));id=bag.pop()}
+ if(!id){bag=BAG[pk]=blandKort(valg.map(i=>ids[i]));id=bag.pop()}
  const it=list[Math.max(0,ids.indexOf(id))];
  enhed.add(id);
- LS.set('seen2_'+gk,[...enhed].slice(-2000));
+ LS.set('seen2_'+pk,[...enhed].slice(-2000));
  navne.forEach((pid,k)=>{const h=hist[k];h.add(id);LS.set('set_'+pid,[...h].slice(-1000))});
- LAST[gk]=id;
+ LAST[pk]=id;
  return norm(gk,it)};
 
 /* ---- fejlsikring: et defekt kort springes over ---- */

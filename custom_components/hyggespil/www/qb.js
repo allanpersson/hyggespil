@@ -21,6 +21,39 @@ window.HS_FINISH=function(){f0&&f0();
   for(const k in DATA){if(!Array.isArray(DATA[k])||SKIP.includes(k))continue;const seen=new Set();
    DATA[k]=DATA[k].map(i=>{const id=window.HS_ID(k,i),nk=NZ(id);if(rm.has(id)||seen.has(nk))return null;seen.add(nk);return fx[id]?fx[id]:i}).filter(Boolean)}
  }catch(e){console.error('HS vf',e)}
+ try{
+  for(const k of ['num','num_en','kest']){
+   if(!Array.isArray(DATA[k]))continue;
+   DATA[k]=DATA[k].map(it=>{
+    if(!it||typeof it!=='object')return it;
+    let o=it;
+    if(!o.u||!String(o.u).trim()){
+     const q=String(o.q||'');
+     const u=/^Hvilket år/i.test(q)?'år':(/^Hvad er atomnummeret/i.test(q)?'atomnummer':'');
+     if(u)o=Object.assign({},o,{u});
+    }
+    if(k==='num'){
+     const q=String(o.q||'');
+     if(/^Hvor mange dage varer et år på Mars/i.test(q))o=Object.assign({},o,{q:'Hvor mange jorddage varer et år på Mars cirka?',u:'jorddage',n:'Et Mars-år er næsten dobbelt så langt som et jordår.'});
+     else if(/^Hvor mange dage tager Merkur/i.test(q))o=Object.assign({},o,{q:'Hvor mange jorddage tager Merkur om at kredse om Solen?',u:'jorddage'});
+     else if(/^Hvor mange dage går der på Jorden/i.test(q))o=Object.assign({},o,{q:'Hvor mange jorddage tager Jorden om at kredse om Solen cirka?',u:'jorddage'});
+    }
+    return o;
+   }).filter(Boolean);
+   const stop=new Set(['hvor','mange','hvad','er','det','der','en','et','den','på','i','om','af','for','med','og','eller','cirka','ca','omtrent','har','til','fra','som','ved','være','bliver','blev','tager','at','man','kan','william','afrikansk','mest','hvilket','rundt','sin','sit','sine','egen','how','what','is','the','a','an','of','in','on','to','and','or','are','does','do','has','have','with','by','from','as','that','which','there','be','can']);
+   const kanon=it=>{
+    const s=String(it&&it.q||'').toLowerCase().replace(/[^a-zæøå0-9 ]/g,' ').replace(/\bmarathonløb\b/g,'maraton').replace(/\bmaratonløb\b/g,'maraton');
+    return [...new Set(s.split(/\s+/).filter(w=>w&&!stop.has(w)))].sort().join(' ');
+   };
+   const seen=new Set();
+   DATA[k]=DATA[k].filter(it=>{
+    const key=kanon(it);
+    if(!key)return true;
+    if(seen.has(key))return false;
+    seen.add(key);return true;
+   });
+  }
+ }catch(e){console.error('HS num-fix',e)}
  try{DATA.mys=Array.from({length:400},(_,n)=>({t:'Mysterie',s:'Mysterie '+(n+1),c:['x','y','z'],p:['a','b','c'],a:0,seed:n}))}catch(e){}};
 const e0=window.HS_EXTRA;
 window.HS_EXTRA=function(x){e0&&e0(x);
@@ -35,13 +68,17 @@ const SS={get(k){try{return JSON.parse(sessionStorage.getItem('hs_ses2_'+k)||'[]
 const MEM={};
 const d0=window.draw;
 const K=x=>NZ(idOf(x));
+const PK=gk=>{try{return typeof hsPoolKey==='function'?hsPoolKey(gk):gk}catch(e){return gk}};
 window.draw=function(gk,list){
  if(gk==='mys'){try{return window.HS_MYS()}catch(e){console.error('HS mys',e)}}
- let seen=MEM[gk];if(!seen){seen=MEM[gk]=new Set(SS.get(gk))}
- let av=list.filter(x=>!seen.has(K(x)));
- if(!av.length){seen.clear();av=list}
+ const pk=PK(gk);
+ let seen=MEM[pk];if(!seen){seen=MEM[pk]=new Set(SS.get(pk))}
+ let fin=new Set();try{fin=new Set((LS.get('seen2_'+pk,[])||[]).map(x=>NZ(x)))}catch(e){}
+ const ok=x=>!seen.has(K(x))&&!fin.has(K(x));
+ let av=list.filter(ok);
+ if(!av.length){seen.clear();fin.clear();try{LS.set('seen2_'+pk,[])}catch(e){}av=list.slice()}
  const it=av[Math.random()*av.length|0];
- seen.add(K(it));SS.set(gk,[...seen]);
+ seen.add(K(it));SS.set(pk,[...seen].slice(-2000));
  return d0(gk,[it])};
 
 /* ---- afslør først når ALLE dommere har valgt svar ---- */
