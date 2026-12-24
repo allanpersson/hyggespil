@@ -7,7 +7,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[
 const GRP_K='🧒 Børn & unge',GRP_X='🔞 XXX',GRP_R='🎲 Random';
 const CS=['#ff5d8f','#ffb703','#2ec4b6','#8f6bff'];
 const st=document.createElement('style');
-st.textContent='.ssr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);margin:6px 0}.ssr b{min-width:90px}.ssr .chip{cursor:pointer}';
+st.textContent='.ssr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);margin:6px 0}.ssr b{min-width:90px}.ssr .chip{cursor:pointer}.gchk{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin:6px 0;cursor:pointer}.gchk input{width:19px;height:19px;accent-color:#2ec4b6;margin-top:2px;flex:0 0 auto}.gchk b{display:block;font-weight:700}.gchk small{display:block;opacity:.75;margin-top:1px}.pl{flex-wrap:wrap;row-gap:6px}.plpick .btn{text-align:left}.rsr .rst small{line-height:1.35}';
 document.head.appendChild(st);
 
 /* ================= 1) Grupper + løbende sæson ================= */
@@ -18,11 +18,13 @@ const nn=n=>(n||0)+(window.HSLANG==='en'?(n===1?' evening':' evenings'):(n===1?'
 window.hsGroupId=curG(getG()).id;
 players.forEach(p=>{if(p.t==null)p.t=p.s||0});save();
 const pkey=p=>String((p&&p.n)||'').trim().toLowerCase();
+let grpView='list';
+const openGroups=()=>{grpView='list';modal='grp';render()};
 function kendte(){
  const o=getG(),m=new Map();
- const add=ps=>{if(!Array.isArray(ps))return;ps.forEach(p=>{if(!p||!p.n)return;const k=pkey(p);if(!m.has(k))m.set(k,{k,n:p.n,age:p.age,c:p.c});else{const e=m.get(k);if(!e.age&&p.age)e.age=p.age;if(!e.c&&p.c)e.c=p.c}})};
- add(players);o.list.forEach(x=>{if(x.id!==o.cur)add(x.players||[])});
- return [...m.values()];
+ const add=(ps,gn)=>{if(!Array.isArray(ps))return;ps.forEach(p=>{if(!p||!p.n)return;const k=pkey(p);let e=m.get(k);if(!e){e={k,n:p.n,age:p.age,c:p.c,g:p.g,groups:new Set()};m.set(k,e)}else{if(!e.age&&p.age)e.age=p.age;if(!e.c&&p.c)e.c=p.c;if(!e.g&&p.g)e.g=p.g}if(gn)e.groups.add(gn)})};
+ o.list.forEach(x=>add(x.id===o.cur?players:(x.players||[]),x.name));
+ return [...m.values()].map(x=>({k:x.k,n:x.n,age:x.age,c:x.c,g:x.g,groups:[...x.groups]}));
 }
 
 const add0=window.add;
@@ -47,41 +49,97 @@ window.ask=function(text,yes){
  return ask1.apply(this,arguments);
 };
 
+function newGroupHTML(c){
+ const en=window.HSLANG==='en',L=(a,b)=>en?b:a;
+ const curKeys=new Set(players.map(pkey));
+ const ks=kendte();
+ const rows=ks.map(k=>{
+  const isCur=curKeys.has(k.k),other=k.groups.filter(g=>g!==c.name);
+  const where=isCur?L('Fra nuværende gruppe – ',''):'';
+  const also=other.length?L('Også i ','Also in ')+other.join(', '):L('Kun i denne gruppe','Only in this group');
+  return '<label class="gchk"><input type="checkbox" class="gpp" value="'+encodeURIComponent(k.n)+'"'+(isCur?' checked':'')+'><span><b>'+esc(k.n)+(k.age?' · '+k.age+' '+L('år','years'):'')+'</b><small>'+esc(where+also)+'</small></span></label>';
+ }).join('')||'<p class="hint" style="text-align:left">'+L('Ingen kendte personer endnu.','No known people yet.')+'</p>';
+ return '<div class="modal"><div class="mbox" style="max-height:90vh;overflow:auto"><h2 style="margin-top:0">➕ '+L('Opret ny gruppe','Create new group')+'</h2>'
+ +'<p class="hint" style="text-align:left">'+L('Skriv et navn, og vælg hvem der skal med. Spillerne fra den nuværende gruppe er valgt på forvejen. Intet bliver oprettet, før du trykker «Opret og brug gruppen».','Type a name and choose who joins. Players from the current group are pre-selected. Nothing is created until you press “Create and use group”.')+'</p>'
+ +'<input class="in" id="gn" placeholder="'+L('Navn på gruppe, fx Gæster','Group name, e.g. Guests')+'" maxlength="24" autocomplete="off" style="font-size:17px;margin:8px 0 4px">'
+ +'<p class="hint" style="text-align:left;margin:8px 0 2px"><b>'+L('Hvem skal med i gruppen?','Who should join the group?')+'</b></p>'
+ +'<div class="gpplist">'+rows+'</div>'
+ +'<p class="hint fmsg" id="gmsg" style="text-align:left;min-height:1.2em;color:#ffb703;margin:6px 0 0"></p>'
+ +'<div class="row" style="margin-top:12px"><button type="button" class="btn ghost" id="gback">← '+L('Tilbage','Back')+'</button><button type="button" class="btn green" id="gcreate">'+L('Opret og brug gruppen','Create and use group')+'</button></div>'
+ +'<p class="hint" style="font-size:12px;margin-top:8px">'+L('Ingen gruppe oprettes, hvis du går tilbage.','No group is created if you go back.')+'</p></div></div>';
+}
 function grpHTML(){
- const o=getG(),c=curG(o);
- const rows=o.list.map(x=>{const ps=x.id===o.cur?players:(x.players||[]);const names=ps.map(p=>esc(p.n)).join(', ')||'<i>ingen spillere endnu</i>';
-  return '<div class="rsr"><div class="rst"><b>'+esc(x.name)+(x.id===o.cur?' ✅':'')+'</b><small>'+names+' · '+nn(x.nights)+'</small></div>'+(x.id===o.cur?'':'<button class="btn green" data-gs="'+x.id+'">Skift hertil</button><button class="btn ghost" data-gd="'+x.id+'" title="Slet gruppen">✕</button>')+'</div>'}).join('');
+ const o=getG(),c=curG(o),en=window.HSLANG==='en',L=(a,b)=>en?b:a;
+ if(grpView==='new')return newGroupHTML(c);
+ const rows=o.list.map(x=>{
+  const ps=x.id===o.cur?players:(x.players||[]);
+  const names=ps.map(p=>esc(p.n)).join(', ')||'<i>'+L('ingen spillere endnu','no players yet')+'</i>';
+  const isCur=x.id===o.cur;
+  const del=o.list.length>1?'<button class="btn ghost" data-gd="'+x.id+'" title="'+L('Slet gruppen','Delete group')+'">✕</button>':'';
+  const btn=isCur?'<button class="btn ghost" data-ged="1" style="font-size:14px;padding:7px 12px">👥 '+L('Rediger spillere','Edit players')+'</button>':'<button class="btn green" data-gs="'+x.id+'" style="font-size:14px;padding:8px 14px">'+L('Skift hertil','Switch here')+'</button>';
+  return '<div class="rsr"><div class="rst"><b>'+esc(x.name)+(isCur?' ✅':'')+'</b><small>'+names+' · '+nn(x.nights)+'</small></div>'+btn+del+'</div>';
+ }).join('');
  const tot=players.slice().sort((a,b)=>(b.t||0)-(a.t||0)).map((p,i)=>{const top=i===0&&(p.t||0)>0;return '<div class="rk '+(top?'w':'')+'"><span>'+(top?'👑':(i+1)+'.')+'</span><span class="n" style="color:'+p.c+'">'+esc(p.n)+'</span><span>'+(p.t||0)+'</span></div>'}).join('');
  const hist=(c.hist||[]).slice(0,5).map(h=>'<small style="display:block;opacity:.8;text-align:left">'+esc(h.d)+': '+h.r.map(r=>esc(r[0])+' '+r[1]).join(' · ')+'</small>').join('');
- return '<div class="modal"><div class="mbox" style="max-height:90vh;overflow:auto"><h2 style="margin-top:0">👨‍👩‍👧 Grupper &amp; løbende spil</h2>'
- +'<p class="hint" style="text-align:left">Hver gruppe har egne spillere, egne point og en <b>løbende stilling</b>, der fortsætter fra aften til aften (indtil du starter en ny sæson). Skift frit imellem grupper – fx en familiesæson over flere uger og en gæsteaften indimellem. <b>Samme person kan være med i flere grupper:</b> når du opretter en ny gruppe, kan du vælge personen under 👥 Spillere. Spørgsmålshistorikken deles på navnet, så personen ikke får de samme spørgsmål igen. «Ny aften» nulstiller kun aftenens point.</p>'
+ return '<div class="modal"><div class="mbox" style="max-height:90vh;overflow:auto"><h2 style="margin-top:0">👨‍👩‍👧 '+L('Grupper &amp; spillere','Groups &amp; players')+'</h2>'
+ +'<p class="hint" style="text-align:left">'+L('Hver gruppe har egne point og sin egen løbende stilling. Samme person kan være med i flere grupper – spørgsmålshistorikken deles på navnet, så personen ikke får de samme spørgsmål igen. «Ny aften» nulstiller kun aftenens point.','Each group has its own scores and running standings. The same person can join several groups – question history is shared by name, so they will not get the same questions again. “New evening” only resets tonight’s scores.')+'</p>'
  +'<div class="rsm">'+rows+'</div>'
- +'<div class="pl"><input class="in" id="gn" placeholder="Navn på ny gruppe, fx Gæster" maxlength="24" style="font-size:17px"><button class="btn" id="gadd" style="border-radius:14px;width:auto;height:auto">Opret</button></div>'
- +'<h3 style="margin:16px 0 6px">🏆 Løbende stilling – '+esc(c.name)+'</h3>'+(tot||'<p class="hint">Ingen spillere endnu.</p>')+(hist?'<p class="hint" style="margin-bottom:2px">Seneste aftener:</p>'+hist:'')
- +'<div class="row" style="margin-top:14px"><button class="btn ghost" id="gseason">Ny sæson (nulstil total)</button><button class="btn green" id="closem">Luk</button></div></div></div>';
+ +'<div class="row" style="margin-top:10px;justify-content:flex-start"><button type="button" class="btn green" id="gnew" style="font-size:15px;padding:10px 16px">➕ '+L('Ny gruppe','New group')+'</button><span class="hint" style="flex:1;min-width:150px;text-align:left">'+L('Tager udgangspunkt i spillerne i «'+esc(c.name)+'» – du kan ændre valget.','Starts from the players in “'+esc(c.name)+'” – you can change the selection.')+'</span></div>'
+ +'<h3 style="margin:16px 0 6px">🏆 '+L('Løbende stilling','Running standings')+' – '+esc(c.name)+'</h3>'+(tot||'<p class="hint">'+L('Ingen spillere endnu.','No players yet.')+'</p>')+(hist?'<p class="hint" style="margin-bottom:2px">'+L('Seneste aftener:','Recent evenings:')+'</p>'+hist:'')
+ +'<div class="row" style="margin-top:14px"><button class="btn ghost" id="gseason" style="font-size:14px;padding:8px 12px">'+L('Ny sæson (nulstil total)','New season (reset total)')+'</button><button class="btn green" id="closem">'+L('Luk','Close')+'</button></div></div></div>';
 }
 function bindGrp(){
- const $=id=>document.getElementById(id);
+ const $=id=>document.getElementById(id),en=window.HSLANG==='en',L=(a,b)=>en?b:a,msg=t=>{const el=$('gmsg');if(el)el.textContent=t||''};
+ if(grpView==='new'){
+  $('gback').onclick=()=>{grpView='list';render()};
+  const create=()=>{
+   const nm=String($('gn').value||'').trim();
+   if(!nm){msg(L('Skriv et navn til gruppen.','Enter a group name.'));$('gn').classList.add('shake');setTimeout(()=>$('gn').classList.remove('shake'),400);return}
+   const chosen=[...document.querySelectorAll('.gpp:checked')].map(cb=>decodeURIComponent(cb.value));
+   if(!chosen.length){msg(L('Vælg mindst én person til gruppen.','Choose at least one person for the group.'));return}
+   const all=kendte(),picked=[];
+   chosen.forEach(n=>{const k=all.find(x=>x.k===pkey({n}));if(!k)return;const p={n:k.n,c:k.c||COLORS[picked.length%COLORS.length],s:0,t:0};if(k.age)p.age=k.age;if(k.g)p.g=k.g;picked.push(p)});
+   const oo=getG(),cur=curG(oo);cur.players=JSON.parse(JSON.stringify(players));
+   const id='g'+Date.now();oo.list.push({id,name:nm.slice(0,24),players:JSON.parse(JSON.stringify(picked)),hist:[],nights:0});
+   oo.cur=id;window.hsGroupId=id;LS.set(GK,oo);
+   players=JSON.parse(JSON.stringify(picked));players.forEach(p=>{if(p.t==null)p.t=p.s||0});save();
+   grpView='list';clearInterval(tid);g={};view='home';modal=null;MIX=null;render();scrollTo(0,0);
+  };
+  $('gcreate').onclick=create;$('gn').onkeydown=e=>{if(e.key==='Enter')create()};
+  return;
+ }
+ $('gnew').onclick=()=>{grpView='new';render()};
  document.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>switchTo(b.dataset.gs));
- document.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{const o=getG(),x=o.list.find(z=>z.id===b.dataset.gd);
-  ask('Slet gruppen «'+(x?x.name:'')+'» med spillere og point?',()=>{o.list=o.list.filter(z=>z.id!==b.dataset.gd);LS.set(GK,o);render()})});
- const addG=()=>{const n=$('gn').value.trim();if(!n)return;const o=getG(),id='g'+Date.now();o.list.push({id,name:n,players:[],hist:[],nights:0});LS.set(GK,o);switchTo(id)};
- $('gadd').onclick=addG;$('gn').onkeydown=e=>{if(e.key==='Enter')addG()};
- $('gseason').onclick=()=>window.hsHold({title:'Ny sæson?',text:'Den løbende total og aftenhistorikken nulstilles for denne gruppe. Spillerne bliver.',keep:'Annuller',label:'Hold nede for at nulstille',yes:()=>{players.forEach(p=>p.t=0);const o=getG(),c=curG(o);c.hist=[];c.nights=0;LS.set(GK,o);save();render()}});
+ document.querySelectorAll('[data-ged]').forEach(b=>b.onclick=()=>{modal='pl';render()});
+ document.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{const x=getG().list.find(z=>z.id===b.dataset.gd);if(!x)return;
+  ask(L('Slet gruppen «'+x.name+'» med spillere og point?','Delete the group “'+x.name+'” with players and scores?'),()=>{
+   const oo=getG();if(oo.list.length<=1)return;
+   const isCur=oo.cur===x.id;oo.list=oo.list.filter(z=>z.id!==x.id);
+   if(isCur){const next=oo.list[0];oo.cur=next.id;window.hsGroupId=next.id;players=JSON.parse(JSON.stringify(next.players||[]));players.forEach(p=>{if(p.t==null)p.t=p.s||0});save();clearInterval(tid);g={};view='home';modal=null;MIX=null}
+   LS.set(GK,oo);render();
+  })});
+ $('gseason').onclick=()=>window.hsHold({title:L('Ny sæson?','New season?'),text:L('Den løbende total og aftenhistorikken nulstilles for denne gruppe. Spillerne bliver.','The running total and evening history are reset for this group. Players are kept.'),keep:L('Annuller','Cancel'),label:L('Hold nede for at nulstille','Hold to reset'),yes:()=>{players.forEach(p=>p.t=0);const o=getG(),c=curG(o);c.hist=[];c.nights=0;LS.set(GK,o);save();render()}});
 }
 
-/* ================= Alder i Spillere-dialogen ================= */
+/* ================= Spillere i gruppen ================= */
 const mh=window.modalHTML;
 window.modalHTML=function(){
  if(modal==='grp')return grpHTML();
+ const en=window.HSLANG==='en',L=(a,b)=>en?b:a;
  let h=mh.apply(this,arguments);
  if(modal==='pl'){
-  h=h.replace('maxlength="16">','maxlength="16"><input class="in" id="npa" type="number" inputmode="numeric" min="1" max="120" placeholder="Alder" title="Alder (bruges til børnespil)" style="font-size:17px;width:92px">');
-  players.forEach((p,i)=>{h=h.replace('<button data-del="'+i+'">','<input type="number" inputmode="numeric" min="1" max="120" data-age="'+i+'" value="'+(p.age||'')+'" placeholder="Alder" title="Alder" style="width:74px;background:#2a2060;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:6px"><button data-del="'+i+'">')});
-  h=h.replace('<p class="hint">Mindst 2 spillere.','<p class="hint">Skriv alder, hvis børn spiller med – så får hvert barn spørgsmål på sit eget niveau, og niveauet følger med, hvis barnet svarer rigtigt (eller forkert) for ofte.<br>Mindst 2 spillere.');
+  const c=curG(getG());
+  h=h.replace('<h2 style="margin-top:0">Hvem spiller med?</h2>','<h2 style="margin-top:0">👥 '+esc(c.name)+' – '+L('spillere','players')+'</h2><p class="hint" style="text-align:left;margin-top:0">'+L('Tilføj eller fjern spillere i denne gruppe. Samme person kan være med i flere grupper og deler spørgsmålshistorik på navnet.','Add or remove players in this group. The same person can join several groups and shares question history by name.')+'</p>');
+  if(players.length)h=h.replace('<div class="pl"><input type="color"','<p class="hint" style="text-align:left;margin:8px 0 4px"><b>'+L('Spillere i gruppen','Players in this group')+'</b></p><div class="pl"><input type="color"');
+  h=h.replace('<div class="pl"><input class="in" id="np"','<p class="hint" style="text-align:left;margin:14px 0 4px"><b>➕ '+L('Opret ny person','Create new person')+'</b></p><div class="pl"><input class="in" id="np"');
+  h=h.replace('maxlength="16">','maxlength="16"><input class="in" id="npa" type="number" inputmode="numeric" min="1" max="120" placeholder="'+L('Alder','Age')+'" title="'+L('Alder (valgfri)','Age (optional)')+'" style="font-size:17px;width:92px">');
+  h=h.replace('placeholder="Skriv navn og tryk Enter"','placeholder="'+L('Nyt navn','New name')+'"');
+  h=h.replace('>Tilføj</button>','>'+L('Opret og tilføj','Create and add')+'</button>');
+  players.forEach((p,i)=>{h=h.replace('<button data-del="'+i+'">','<input type="number" inputmode="numeric" min="1" max="120" data-age="'+i+'" value="'+(p.age||'')+'" placeholder="'+L('Alder','Age')+'" title="'+L('Alder','Age')+'" style="width:74px;background:#2a2060;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:6px"><button data-del="'+i+'">')});
+  h=h.replace('<p class="hint">'+(en?'At least 1 player. Some games need 2.':'Mindst 1 spiller. Nogle spil kræver 2.')+'</p>','<p class="hint" style="text-align:left">'+L('Alder er valgfri – bruges til at tilpasse børnespil. Mindst 1 spiller; de fleste spil kræver 2.','Age is optional – used to adapt children’s games. At least 1 player; most games need 2.')+'</p>');
   const known=kendte().filter(p=>!players.some(q=>pkey(q)===p.k));
   if(known.length){
-   const block='<div class="plpick" style="margin-top:10px"><div class="hint" style="text-align:left;margin-bottom:6px">👥 <b>Kendte personer fra andre grupper</b><br>Klik for at tilføje samme person – spørgsmålshistorikken deles, så personen ikke får de samme spørgsmål igen.</div><div class="row" style="justify-content:flex-start">'+known.map(p=>'<button type="button" class="btn ghost" data-pick="'+encodeURIComponent(p.n)+'" style="padding:7px 12px;border-radius:12px;font-size:14px">+ '+esc(p.n)+(p.age?' · '+p.age+' år':'')+'</button>').join('')+'</div></div>';
+   const block='<div class="plpick" style="margin-top:12px"><div class="hint" style="text-align:left;margin-bottom:6px">👥 <b>'+L('Kendte personer – tilføj til gruppen','Known people – add to this group')+'</b><br>'+L('Klik på en person for at tilføje dem til denne gruppe. Spørgsmålshistorikken deles på tværs af grupper.','Tap a person to add them to this group. Question history is shared across groups.')+'</div><div class="row" style="justify-content:flex-start">'+known.map(p=>'<button type="button" class="btn ghost" data-pick="'+encodeURIComponent(p.n)+'" style="padding:8px 12px;border-radius:12px;font-size:14px;display:flex;flex-direction:column;align-items:flex-start;gap:1px"><span>+ '+esc(p.n)+(p.age?' · '+p.age+' '+L('år','years'):'')+'</span><small style="font-weight:500;opacity:.75">'+esc(L('I ','In ')+p.groups.join(', '))+'</small></button>').join('')+'</div></div>';
    h=h.replace('<div class="row"><button class="btn green" id="closem"',block+'<div class="row"><button class="btn green" id="closem"');
   }
  }
@@ -94,12 +152,15 @@ window.bindModal=function(){
   const $=id=>document.getElementById(id);
   document.querySelectorAll('[data-age]').forEach(inp=>inp.onchange=()=>{const v=parseInt(inp.value,10);players[+inp.dataset.age].age=(v>0&&v<121)?v:undefined;save()});
   const np=$('np'),npa=$('npa');
-  const addp=()=>{const v=np.value.trim();if(!v)return;const a=parseInt(npa&&npa.value,10);const known=kendte().find(x=>x.k===pkey({n:v}));const p={n:known?known.n:v,c:(known&&known.c)||COLORS[players.length%COLORS.length],s:0,t:0};const age=(a>0&&a<121)?a:(known&&known.age);if(age)p.age=age;players.push(p);save();render()};
+  const addKnown=known=>{if(!known||players.some(q=>pkey(q)===known.k))return;const p={n:known.n,c:known.c||COLORS[players.length%COLORS.length],s:0,t:0};if(known.age)p.age=known.age;if(known.g)p.g=known.g;players.push(p);save();render()};
+  const addp=()=>{const v=np.value.trim();if(!v)return;if(players.some(q=>pkey(q)===pkey({n:v}))){np.classList.add('shake');setTimeout(()=>np.classList.remove('shake'),400);return}const a=parseInt(npa&&npa.value,10);const known=kendte().find(x=>x.k===pkey({n:v}));const p={n:known?known.n:v,c:(known&&known.c)||COLORS[players.length%COLORS.length],s:0,t:0};const age=(a>0&&a<121)?a:(known&&known.age);if(age)p.age=age;if(known&&known.g)p.g=known.g;players.push(p);save();render()};
   $('addp').onclick=addp;np.onkeydown=e=>{if(e.key==='Enter')addp()};if(npa)npa.onkeydown=e=>{if(e.key==='Enter')addp()};
-  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const nm=decodeURIComponent(b.dataset.pick),known=kendte().find(x=>x.k===pkey({n:nm}));if(!known||players.some(q=>pkey(q)===known.k))return;const p={n:known.n,c:known.c||COLORS[players.length%COLORS.length],s:0,t:0};if(known.age)p.age=known.age;players.push(p);save();render()});
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const nm=decodeURIComponent(b.dataset.pick);addKnown(kendte().find(x=>x.k===pkey({n:nm})))});
  }
  if(modal==='grp')bindGrp();
 };
+const hb0=window.hsTilbage;
+if(typeof hb0==='function')window.hsTilbage=function(){try{if(typeof modal!=='undefined'&&modal==='grp'&&grpView==='new'){grpView='list';render();return true}}catch(e){}return hb0.apply(this,arguments)};
 const kidAge=()=>{const a=players.map(p=>p.age).filter(x=>x>0);return a.length?Math.min.apply(null,a):8};
 
 /* ================= 2) Random-mix ================= */
@@ -131,7 +192,7 @@ window.render=function(){
  const r=r0.apply(this,arguments);
  try{const o=getG(),c=curG(o);c.players=JSON.parse(JSON.stringify(players));LS.set(GK,o);window.hsGroupId=c.id}catch(e){}
  try{const h=document.querySelector('header');
-  window.hsGrupper=()=>{modal='grp';render()}; window.hsGruppeNavn=()=>curG(getG()).name;
+  window.hsGrupper=openGroups; window.hsGruppeNavn=()=>curG(getG()).name;
  }catch(e){}
  return r;
 };
@@ -143,7 +204,7 @@ window.home=function(){
   const c=curG(getG()),tot=players.slice().sort((a,b)=>(b.t||0)-(a.t||0));
   const line=tot.some(p=>(p.t||0)>0)?tot.map(p=>'<b style="color:'+p.c+'">'+esc(p.n)+'</b> '+(p.t||0)).join(' · '):'ingen point endnu';
   m.insertAdjacentHTML('afterbegin','<div class="rsr" id="ssn" style="margin-bottom:14px"><div class="rst"><b>👨‍👩‍👧 '+esc(c.name)+' – '+t('running')+'</b><small>'+line+' · '+nn(c.nights)+'</small></div><button class="btn ghost" id="ssnb">'+t('groups')+'</button></div>');
-  document.getElementById('ssnb').onclick=()=>{modal='grp';render()};
+  document.getElementById('ssnb').onclick=openGroups;
   const hid=[...m.querySelectorAll('.grp')].find(e=>e.textContent.trim()==='__h');
   if(hid){const gr=hid.nextElementSibling;if(gr&&gr.classList.contains('grid'))gr.remove();hid.remove()}
   const kh=[...m.querySelectorAll('.grp')].find(e=>/Børn/.test(e.textContent));
