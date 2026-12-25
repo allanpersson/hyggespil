@@ -3,6 +3,10 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.181 – 2026-12-25
+
+- [kritisk] Vis enheder ved frie svar og lad alle gætte samtidig i Tættest på og Fugl, fisk eller midtimellem
+
 ## 0.2.180 – 2026-12-25
 
 - [kritisk] Ret frie svar i fælles spil og Næste-knappen, så puljen ikke bliver tom
