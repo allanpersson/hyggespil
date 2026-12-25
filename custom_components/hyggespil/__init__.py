@@ -15,6 +15,7 @@ import base64
 import hashlib
 import json
 import logging
+import math
 import random
 import re
 from datetime import UTC, datetime
@@ -97,6 +98,34 @@ def _svar_rigtigt(svar, facit) -> bool:
     return False
 
 
+def _afsloer_gaet(rum: dict) -> None:
+    """Afslører et fælles gæt og giver point til den eller dem, der er tættest på."""
+    if rum.get("fase") != "spoergsmaal":
+        return
+    sp = rum.get("spoergsmaal") or {}
+    if not isinstance(sp, dict) or sp.get("slags") != "gaet":
+        return
+    try:
+        facit = float(str(rum.get("korrekt")).replace(",", "."))
+    except (TypeError, ValueError):
+        facit = None
+    spillere = rum.get("spillere") or []
+    gyldige: list[tuple[int, float]] = []
+    for k, v in (rum.get("svarer") or {}).items():
+        try:
+            i, x = int(k), float(str(v).replace(",", "."))
+        except (TypeError, ValueError):
+            continue
+        if 0 <= i < len(spillere) and math.isfinite(x):
+            gyldige.append((i, x))
+    if facit is not None and math.isfinite(facit) and gyldige:
+        mindst = min(abs(x - facit) for _, x in gyldige)
+        for i, x in gyldige:
+            if abs(abs(x - facit) - mindst) < 1e-9:
+                spillere[i]["point"] = int(spillere[i].get("point", 0)) + 1
+    rum["fase"] = "afsloret"
+
+
 def _privat_kort(rum: dict) -> dict:
     """Krypterer hver spillers private kort med netop hans/hendes nøgle."""
     ud: dict = {}
@@ -153,6 +182,7 @@ async def _async_rum(hass: HomeAssistant, call: ServiceCall) -> None:
             "spoergsmaal": None,
             "korrekt": None,
             "svar": None,
+            "svarer": {},
             "privat": {},
             "privat_raw": {},
         })
@@ -198,6 +228,7 @@ async def _async_rum(hass: HomeAssistant, call: ServiceCall) -> None:
             "spoergsmaal": call.data.get("spoergsmaal") or None,
             "korrekt": call.data.get("korrekt"),
             "svar": None,
+            "svarer": {},
             "privat_raw": call.data.get("privat") or {},
         })
         rum["privat"] = _privat_kort(rum)
@@ -206,21 +237,34 @@ async def _async_rum(hass: HomeAssistant, call: ServiceCall) -> None:
     elif handling == "svar":
         if rum.get("fase") != "spoergsmaal" or not rum.get("spillere"):
             return
-        aktiv = rum["spillere"][rum.get("tur", 0)]
-        if aktiv.get("enhed") != enhed:
-            return                      # kun den spiller, hvis tur det er, må svare
         valg = call.data.get("svar")
         sp = rum.get("spoergsmaal") or {}
-        if isinstance(sp, dict) and sp.get("slags") == "svar":
-            svar = "" if valg is None else str(valg)
-            rum["svar"] = svar if svar.strip() else None
-            if svar.strip() and _svar_rigtigt(svar, rum.get("korrekt")):
-                aktiv["point"] = int(aktiv.get("point", 0)) + 1
+        if isinstance(sp, dict) and sp.get("slags") == "gaet":
+            idx = next((i for i, p in enumerate(rum.get("spillere", [])) if p.get("enhed") == enhed), -1)
+            if idx >= 0 and valg is not None and str(valg).strip():
+                rum.setdefault("svarer", {})[str(idx)] = str(valg)
+                spillere = rum.get("spillere", [])
+                if spillere and all(str(i) in rum["svarer"] and str(rum["svarer"][str(i)]).strip() for i in range(len(spillere))):
+                    _afsloer_gaet(rum)
         else:
-            rum["svar"] = valg
-            if valg is not None and int(valg) == int(rum.get("korrekt")):
-                aktiv["point"] = int(aktiv.get("point", 0)) + 1
-        rum["fase"] = "afsloret"
+            aktiv = rum["spillere"][rum.get("tur", 0)]
+            if aktiv.get("enhed") != enhed:
+                return                  # kun den spiller, hvis tur det er, må svare
+            if isinstance(sp, dict) and sp.get("slags") == "svar":
+                svar = "" if valg is None else str(valg)
+                rum["svar"] = svar if svar.strip() else None
+                if svar.strip() and _svar_rigtigt(svar, rum.get("korrekt")):
+                    aktiv["point"] = int(aktiv.get("point", 0)) + 1
+            else:
+                rum["svar"] = valg
+                if valg is not None and int(valg) == int(rum.get("korrekt")):
+                    aktiv["point"] = int(aktiv.get("point", 0)) + 1
+            rum["fase"] = "afsloret"
+    elif handling == "afsloer":
+        if (not rum.get("vaert") or enhed == rum.get("vaert")):
+            sp = rum.get("spoergsmaal") or {}
+            if isinstance(sp, dict) and sp.get("slags") == "gaet":
+                _afsloer_gaet(rum)
     elif handling == "naeste":
         if not rum.get("spillere") or (rum.get("vaert") and enhed != rum.get("vaert")):
             return
@@ -231,6 +275,7 @@ async def _async_rum(hass: HomeAssistant, call: ServiceCall) -> None:
             "spoergsmaal": call.data.get("spoergsmaal") or rum.get("spoergsmaal"),
             "korrekt": call.data.get("korrekt"),
             "svar": None,
+            "svarer": {},
             "privat_raw": call.data.get("privat") or {},
         })
         rum["privat"] = _privat_kort(rum)
@@ -243,7 +288,7 @@ async def _async_rum(hass: HomeAssistant, call: ServiceCall) -> None:
             rum["spillere"][idx]["point"] = int(rum["spillere"][idx].get("point", 0)) + 1
     elif handling == "afslut":
         rum.update({"fase": "lobby", "spoergsmaal": None, "korrekt": None, "svar": None,
-                    "spil": "", "privat": {}, "privat_raw": {}})
+                    "svarer": {}, "spil": "", "privat": {}, "privat_raw": {}})
 
     spillere = rum.get("spillere", [])
     tur = int(rum.get("tur", 0)) if spillere else None
@@ -261,6 +306,8 @@ async def _async_rum(hass: HomeAssistant, call: ServiceCall) -> None:
         "rum_spoergsmaal": rum.get("spoergsmaal") if rum.get("fase") in ("spoergsmaal", "afsloret") else None,
         "rum_korrekt": rum.get("korrekt") if afsloeret else None,
         "rum_svar": rum.get("svar") if afsloeret else None,
+        "rum_svarer": (rum.get("svarer") or {}) if afsloeret else {},
+        "rum_svaret": [int(k) for k in (rum.get("svarer") or {}) if str(k).isdigit() and int(k) < len(spillere)],
         "rum_privat": rum.get("privat") or {},
         "rum_opdateret": datetime.now(UTC).isoformat(),
     }

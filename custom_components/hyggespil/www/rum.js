@@ -116,6 +116,7 @@
         spillere: d.rum_spillere || [], tur: d.rum_tur, turNavn: d.rum_tur_navn || '',
         vaert: d.rum_vaert || '', fase: d.rum_fase || 'lobby', spil: d.rum_spil || '',
         spoergsmaal: d.rum_spoergsmaal || null, korrekt: d.rum_korrekt, svar: d.rum_svar,
+        svarer: d.rum_svarer || {}, svaret: d.rum_svaret || [],
         privat: d.rum_privat || {},
       };
     }
@@ -127,6 +128,7 @@
       spillere: a.rum_spillere || [], tur: a.rum_tur, turNavn: a.rum_tur_navn || '',
       vaert: a.rum_vaert || '', fase: a.rum_fase || 'lobby', spil: a.rum_spil || '',
       spoergsmaal: a.rum_spoergsmaal || null, korrekt: a.rum_korrekt, svar: a.rum_svar,
+      svarer: a.rum_svarer || {}, svaret: a.rum_svaret || [],
       privat: a.rum_privat || {},
     };
   }
@@ -230,21 +232,58 @@
         + '<div class="svar"><button disabled>A · ' + esc(q.a) + '</button><button disabled>B · ' + esc(q.b) + '</button></div>';
     } else if (q.slags === 'svar') {
       const en = window.HSLANG === 'en';
-      indhold = '<div class="q">' + esc(q.q) + '</div>';
+      indhold = '<div class="q">' + esc(q.q) + '</div>'
+        + (q.u ? '<div class="hint unit" style="text-align:center;margin:-6px 0 8px;font-weight:700;color:#ffe9b0">' + (en ? 'Unit: ' : 'Enhed: ') + esc(q.u) + '</div>' : '');
       if (afsloeret) {
         const facit = d.korrekt == null ? '' : String(d.korrekt);
         const svar = d.svar == null ? '' : String(d.svar);
         const harSvar = svar.trim() !== '';
         const rigtigt = harSvar && svarErRigtig(svar, facit);
+        const svarSpiller = d.spillere[d.tur];
+        const svarNavn = (svarSpiller && svarSpiller.navn) || d.turNavn || '';
+        const mitSvar = !!svarSpiller && svarSpiller.enhed === enhed;
+        const hvemSvar = mitSvar ? (en ? 'your answer: ' : 'dit svar: ') : (en ? svarNavn + "'s answer: " : 'svar fra ' + svarNavn + ': ');
         indhold += '<div class="ans">' + esc(facit) + (q.u ? ' ' + esc(q.u) : '') + '</div>'
           + '<p class="hint" style="text-align:center;margin-bottom:6px">' + (harSvar
-            ? (rigtigt ? (en ? '✅ Correct answer' : '✅ Rigtigt svar') : (en ? '❌ Wrong answer' : '❌ Forkert svar')) + ' – ' + (en ? 'your answer: ' : 'dit svar: ') + esc(svar)
+            ? (rigtigt ? (en ? '✅ Correct answer' : '✅ Rigtigt svar') : (en ? '❌ Wrong answer' : '❌ Forkert svar')) + ' – ' + esc(hvemSvar) + esc(svar) + (q.u ? ' ' + esc(q.u) : '')
             : (en ? 'No answer given' : 'Intet svar')) + '</p>';
       } else if (minTur) {
         indhold += '<p class="hint" style="text-align:center;margin:4px 0 8px">' + (en ? 'Write your answer below.' : 'Skriv dit svar herunder.') + '</p>'
-          + '<div class="row" style="justify-content:center;gap:8px"><input class="in" id="rum-svarfelt" autocomplete="off" placeholder="' + (en ? 'Your answer' : 'Dit svar') + '" style="max-width:300px;font-size:19px"><button type="button" class="btn green" id="rum-send">' + (en ? 'Answer' : 'Svar') + '</button></div>';
+          + '<div class="row" style="justify-content:center;gap:8px"><input class="in" id="rum-svarfelt" autocomplete="off" placeholder="' + (en ? 'Your answer' : 'Dit svar') + (q.u ? ' (' + esc(q.u) + ')' : '') + '" style="max-width:300px;font-size:19px"><button type="button" class="btn green" id="rum-send">' + (en ? 'Answer' : 'Svar') + '</button></div>';
       } else {
         indhold += '<p class="hint" style="text-align:center;margin:10px 0">⏳ ' + (en ? 'Waiting for ' : 'Vent på ') + esc(d.turNavn) + '…</p>';
+      }
+    } else if (q.slags === 'gaet') {
+      const en = window.HSLANG === 'en';
+      const mitIndex = d.spillere.findIndex(p => p.enhed === enhed);
+      const harSvaret = mitIndex >= 0 && (d.svaret || []).map(Number).includes(mitIndex);
+      const antalSvar = (d.svaret || []).length;
+      const visTal = v => { const n = Number(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) && typeof fmt === 'function' ? fmt(n) : String(v == null ? '' : v); };
+      indhold = '<div class="q">' + esc(q.q) + '</div>'
+        + (q.u ? '<div class="hint unit" style="text-align:center;margin:-6px 0 8px;font-weight:700;color:#ffe9b0">' + (en ? 'Unit: ' : 'Enhed: ') + esc(q.u) + '</div>' : '');
+      if (afsloeret) {
+        const facit = d.korrekt == null ? '' : String(d.korrekt);
+        const facitTal = Number(facit.replace(',', '.'));
+        const svarer = d.svarer || {};
+        let bedste = null;
+        if (isFinite(facitTal)) Object.values(svarer).forEach(v => { const n = Number(String(v).replace(',', '.')); if (isFinite(n)) { const dd = Math.abs(n - facitTal); if (bedste == null || dd < bedste) bedste = dd; } });
+        const rows = d.spillere.map((p, i) => {
+          const raw = svarer[i];
+          if (raw == null || String(raw).trim() === '') return '<div class="r"><span class="n">' + (i + 1) + '</span>' + esc(p.navn) + '<span class="p">–</span></div>';
+          const n = Number(String(raw).replace(',', '.'));
+          const vinder = bedste != null && isFinite(n) && Math.abs(Math.abs(n - facitTal) - bedste) < 1e-9;
+          return '<div class="r' + (i === mitIndex ? ' mig' : '') + '"><span class="n">' + (i + 1) + '</span>' + esc(p.navn) + (vinder ? ' 🏆' : '') + '<span class="p">' + esc(visTal(raw) + (q.u ? ' ' + q.u : '')) + '</span></div>';
+        }).join('');
+        indhold += '<div class="ans">' + esc(isFinite(facitTal) ? visTal(facit) : facit) + (q.u ? ' ' + esc(q.u) : '') + '</div>'
+          + '<div class="rumliste">' + rows + '</div>';
+      } else {
+        indhold += '<p class="hint" style="text-align:center;margin:2px 0 8px">' + (en ? 'Everyone guesses from their own phone. Closest guess wins.' : 'Alle gætter fra hver sin telefon. Tættest på vinder.') + '</p>';
+        if (mitIndex >= 0 && !harSvaret) {
+          indhold += '<div class="row" style="justify-content:center;gap:8px"><input class="in" id="rum-gaetfelt" autocomplete="off" inputmode="decimal" placeholder="' + (en ? 'Your guess' : 'Dit gæt') + (q.u ? ' (' + esc(q.u) + ')' : '') + '" style="max-width:280px;font-size:20px"><button type="button" class="btn green" id="rum-gaetknap">' + (en ? 'Guess' : 'Gæt') + '</button></div>';
+        } else if (mitIndex >= 0) {
+          indhold += '<div class="card glass" style="padding:12px;text-align:center;margin:8px 0"><b>✅ ' + (en ? 'Your guess is in' : 'Dit gæt er sendt') + '</b><div class="hint" style="margin-top:4px">' + (en ? 'Waiting for the others' : 'Venter på de andre') + ' (' + antalSvar + '/' + d.spillere.length + ')</div></div>';
+        }
+        if (erVaert()) indhold += '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="rum-afsloer" style="padding:8px 14px;font-size:14px">' + (en ? 'Reveal now' : 'Afslør nu') + '</button></div>';
       }
     } else {
       indhold = '<div class="q">' + esc(q.q) + '</div><div class="svar">' + (valg || []).map((t, i) => {
@@ -253,6 +292,12 @@
           + '<span class="k">' + (korrekt ? '✓' : fejl ? '✗' : 'ABCD'[i]) + '</span><span>' + esc(t) + '</span></button>';
       }).join('') + '</div>';
     }
+    const gammelGaet = (!afsloeret && q.slags === 'gaet') ? document.getElementById('rum-gaetfelt') : null;
+    const gaetVal = gammelGaet ? gammelGaet.value : '';
+    const gaetFokus = !!gammelGaet && document.activeElement === gammelGaet;
+    const gammelSvar = (!afsloeret && q.slags === 'svar') ? document.getElementById('rum-svarfelt') : null;
+    const svarVal = gammelSvar ? gammelSvar.value : '';
+    const svarFokus = !!gammelSvar && document.activeElement === gammelSvar;
     el.innerHTML = '<div class="rp"><div class="top">'
       + '<div class="sp">' + (function(){try{const gx=(window.gm?gm(d.spil):null);return gx?(window.hsNavn?hsNavn(gx.id,'t',gx.t):gx.t):(window.HSLANG==='en'?'Shared game':'Fælles spil')}catch(e){return window.HSLANG==='en'?'Shared game':'Fælles spil'}})() + '</div>'
       + '<span style="opacity:.7">' + (window.HSLANG === 'en' ? 'Room ' : 'Rum ') + esc(d.kode) + '</span>'
@@ -260,15 +305,25 @@
       + (erVaert() ? '<button class="btn ghost" id="rum-luk-spil">' + (window.HSLANG === 'en' ? 'End' : 'Afslut') + '</button>' : '')
       + (med ? '<button class="btn ghost" id="rum-forlad2">' + (window.HSLANG === 'en' ? 'Leave' : 'Forlad') + '</button>' : '')
       + '</div>'
-      + '<div class="hvem' + (minTur && !afsloeret ? ' mig' : '') + '">' + (afsloeret
-        ? (valg ? (d.svar === d.korrekt ? (window.HSLANG === 'en' ? '✅ Correct' : '✅ Rigtigt svar') : (window.HSLANG === 'en' ? '❌ Wrong' : '❌ Forkert svar'))
-          : (d.svar != null && String(d.svar).trim() ? (svarErRigtig(d.svar, d.korrekt) ? (window.HSLANG === 'en' ? '✅ Correct answer' : '✅ Rigtigt svar') : (window.HSLANG === 'en' ? '❌ Wrong answer' : '❌ Forkert svar')) : (window.HSLANG === 'en' ? 'Answer' : 'Svaret')))
-        : (minTur ? (window.HSLANG === 'en' ? '🎯 Your turn' : '🎯 Det er din tur') : '⏳ ' + (window.HSLANG === 'en' ? 'Waiting for ' : 'Det er ') + esc(d.turNavn) + (window.HSLANG === 'en' ? '' : 's tur'))) + '</div>'
+      + '<div class="hvem' + ((q.slags === 'gaet' || afsloeret) ? '' : (minTur ? ' mig' : '')) + '">' + (q.slags === 'gaet'
+        ? (afsloeret ? (window.HSLANG === 'en' ? 'Answer' : 'Svaret') : (window.HSLANG === 'en' ? '🎯 Everyone guesses at the same time' : '🎯 Alle gætter samtidig'))
+        : (afsloeret
+          ? (valg ? (d.svar === d.korrekt ? (window.HSLANG === 'en' ? '✅ Correct' : '✅ Rigtigt svar') : (window.HSLANG === 'en' ? '❌ Wrong' : '❌ Forkert svar'))
+            : (d.svar != null && String(d.svar).trim() ? (svarErRigtig(d.svar, d.korrekt) ? (window.HSLANG === 'en' ? '✅ Correct answer' : '✅ Rigtigt svar') : (window.HSLANG === 'en' ? '❌ Wrong answer' : '❌ Forkert svar')) : (window.HSLANG === 'en' ? 'Answer' : 'Svaret')))
+          : (minTur ? (window.HSLANG === 'en' ? '🎯 Your turn' : '🎯 Det er din tur') : '⏳ ' + (window.HSLANG === 'en' ? 'Waiting for ' : 'Det er ') + esc(d.turNavn) + (window.HSLANG === 'en' ? '' : 's tur')))) + '</div>'
       + indhold
       + '<div class="point">' + d.spillere.map((p, i) => '<span' + (i === d.tur ? ' style="outline:2px solid #ffb703"' : '') + '>' + esc(p.navn) + ': ' + esc(p.point) + '</span>').join('') + '</div>'
       + (erVaert() && q.slags === 'svar' && !afsloeret ? '<div class="row" style="margin-top:10px"><button class="btn ghost" id="rum-vis" style="padding:8px 14px;font-size:14px">' + (window.HSLANG === 'en' ? 'Skip' : 'Spring over') + '</button></div>' : '')
       + (erVaert() ? '<div class="row" style="margin-top:14px"><button class="btn big green" id="rum-naeste">' + (window.HSLANG === 'en' ? 'Next →' : 'Næste →') + '</button></div>' : '')
       + '</div>';
+    if (gammelGaet && gaetVal) {
+      const nyGaet = document.getElementById('rum-gaetfelt');
+      if (nyGaet) { nyGaet.value = gaetVal; if (gaetFokus) { nyGaet.focus(); try { nyGaet.setSelectionRange(gaetVal.length, gaetVal.length); } catch (e) {} } }
+    }
+    if (gammelSvar && svarVal) {
+      const nySvar = document.getElementById('rum-svarfelt');
+      if (nySvar) { nySvar.value = svarVal; if (svarFokus) { nySvar.focus(); try { nySvar.setSelectionRange(svarVal.length, svarVal.length); } catch (e) {} } }
+    }
     if (minTur && !afsloeret && valg) {
       el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
         kald({ handling: 'svar', svar: +b.dataset.s }).then(() => biplyd(560)).catch(e => toast(e.message));
@@ -279,11 +334,24 @@
       const sendSvar = () => {
         const val = inp ? inp.value.trim() : '';
         if (!val) return toast(window.HSLANG === 'en' ? 'Write an answer first' : 'Skriv et svar først');
-        kald({ handling: 'svar', svar: val }).then(() => biplyd(560)).catch(e => toast(e.message));
+        kald({ handling: 'svar', svar: val }).then(() => { tegnNu(); biplyd(560); }).catch(e => toast(e.message));
       };
       if (send) send.onclick = sendSvar;
       if (inp) inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); sendSvar(); } };
     }
+    if (!afsloeret && q.slags === 'gaet') {
+      const inp = document.getElementById('rum-gaetfelt'), send = document.getElementById('rum-gaetknap');
+      const sendGaet = () => {
+        const val = inp ? inp.value.trim() : '';
+        if (!val) return toast(window.HSLANG === 'en' ? 'Write a guess first' : 'Skriv et gæt først');
+        if (!/^-?[\d.,]+$/.test(val)) return toast(window.HSLANG === 'en' ? 'Write a number' : 'Skriv et tal');
+        kald({ handling: 'svar', svar: val }).then(() => { tegnNu(); biplyd(560); }).catch(e => toast(e.message));
+      };
+      if (send) send.onclick = sendGaet;
+      if (inp) inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); sendGaet(); } };
+    }
+    const afsloerKnap = document.getElementById('rum-afsloer');
+    if (afsloerKnap) afsloerKnap.onclick = () => kald({ handling: 'afsloer' }).catch(e => toast(e.message));
     const visSvar = document.getElementById('rum-vis');
     if (visSvar) visSvar.onclick = () => kald({ handling: 'svar', svar: (q.slags === 'svar' ? null : 0) }).catch(e => toast(e.message));
     const nx = document.getElementById('rum-naeste');
@@ -394,7 +462,11 @@
     } else if (sl === 'to') {
       spoergsmaal = { slags: 'to', q: it.q, o: it.a.map(String) }; korrekt = it.c;
     } else if (sl === 'svar') {
-      spoergsmaal = { slags: 'svar', q: it.q, u: it.u || '' };
+      if ((key === 'num' || key === 'kest') && typeof it.a === 'number') {
+        spoergsmaal = { slags: 'gaet', q: it.q, u: it.u || '' };
+      } else {
+        spoergsmaal = { slags: 'svar', q: it.q, u: it.u || '' };
+      }
       korrekt = String(it.a);
     } else if (sl === 'kort') {
       spoergsmaal = { slags: 'kort', tekst: String(it) };
@@ -602,10 +674,16 @@
   /* ---------------- altid opdateret ---------------- */
   let sidste = '';
   let sidsteBuzz = 0;
+  function tegnNu() {
+    const d = data();
+    if (!d) return;
+    sidste = '';
+    try { tegnSpil(d); } catch (e) {}
+  }
   setInterval(() => {
     const d = data();
     if (!d) return;
-    const nøgle = JSON.stringify([d.fase, d.tur, d.korrekt, d.svar, d.spillere.length, d.spil]);
+    const nøgle = JSON.stringify([d.fase, d.tur, d.korrekt, d.svar, d.spillere.length, d.spil, (d.svaret || []).join(',')]);
     if (nøgle !== sidste) {
       sidste = nøgle;
       try { tegnSpil(d); } catch (e) {}

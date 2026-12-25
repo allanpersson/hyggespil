@@ -152,7 +152,7 @@
       kode: valgtKode || (String(Math.floor(1000 + Math.random() * 9000)) + '-' +
         String.fromCharCode(65 + Math.floor(Math.random() * 26)) + String.fromCharCode(65 + Math.floor(Math.random() * 26))),
       aktiv: true, buzzere: [], spillere: [], vaert: enhed, spil: '', fase: 'lobby',
-      tur: 0, spoergsmaal: null, korrekt: null, svar: null, privat_raw: {},
+      tur: 0, spoergsmaal: null, korrekt: null, svar: null, svarer: {}, privat_raw: {},
     };
     kode = rum.kode;
   }
@@ -172,6 +172,8 @@
       rum_spoergsmaal: (rum.fase === 'spoergsmaal' || rum.fase === 'afsloret') ? rum.spoergsmaal : null,
       rum_korrekt: afsloeret ? rum.korrekt : null,
       rum_svar: afsloeret ? rum.svar : null,
+      rum_svarer: afsloeret ? (rum.svarer || {}) : {},
+      rum_svaret: Object.keys(rum.svarer || {}).filter(k => rum.spillere[Number(k)]).map(Number),
       rum_privat: privat,
     };
   }
@@ -182,6 +184,20 @@
     return send(emneS(), d);
   }
 
+  function afsloerGaet() {
+    if (!rum || rum.fase !== 'spoergsmaal' || !rum.spoergsmaal || rum.spoergsmaal.slags !== 'gaet') return;
+    const facit = Number(String(rum.korrekt == null ? '' : rum.korrekt).replace(',', '.'));
+    const svarer = rum.svarer || {};
+    if (isFinite(facit)) {
+      const gyldige = Object.keys(svarer).map(k => ({ i: Number(k), v: Number(String(svarer[k]).replace(',', '.')) }))
+        .filter(x => x.i >= 0 && x.i < rum.spillere.length && isFinite(x.v));
+      if (gyldige.length) {
+        const mindst = Math.min(...gyldige.map(x => Math.abs(x.v - facit)));
+        gyldige.forEach(x => { if (Math.abs(Math.abs(x.v - facit) - mindst) < 1e-9) rum.spillere[x.i].point = (rum.spillere[x.i].point || 0) + 1; });
+      }
+    }
+    rum.fase = 'afsloret';
+  }
   function anvend(a) {
     if (!rum) return;
     const navn = String(a.navn || '').slice(0, 24);
@@ -212,12 +228,22 @@
         rum.spil = String(a.spil || '');
         rum.fase = 'spoergsmaal'; rum.tur = 0;
         rum.spoergsmaal = a.spoergsmaal || null;
-        rum.korrekt = a.korrekt; rum.svar = null;
+        rum.korrekt = a.korrekt; rum.svar = null; rum.svarer = {};
         rum.privat_raw = a.privat || {};
         rum.spillere.forEach(p => { p.point = 0; });
         break;
       case 'svar': {
         if (rum.fase !== 'spoergsmaal' || !rum.spillere.length) break;
+        if (rum.spoergsmaal && rum.spoergsmaal.slags === 'gaet') {
+          const idx = rum.spillere.findIndex(p => p.enhed === a.enhed);
+          if (idx < 0) break;
+          const valg = a.svar == null ? '' : String(a.svar).trim();
+          if (!valg) break;
+          rum.svarer = rum.svarer || {};
+          if (rum.svarer[idx] == null) rum.svarer[idx] = valg;
+          if (rum.spillere.every((_, i) => rum.svarer[i] != null && String(rum.svarer[i]).trim() !== '')) afsloerGaet();
+          break;
+        }
         const aktiv = rum.spillere[rum.tur];
         if (!aktiv || aktiv.enhed !== a.enhed) break;
         if (rum.spoergsmaal && rum.spoergsmaal.slags === 'svar') {
@@ -231,13 +257,16 @@
         rum.fase = 'afsloret';
         break;
       }
+      case 'afsloer':
+        if ((!rum.vaert || a.enhed === rum.vaert) && rum.spoergsmaal && rum.spoergsmaal.slags === 'gaet') afsloerGaet();
+        break;
       case 'naeste':
         if (!rum.spillere.length || (rum.vaert && a.enhed !== rum.vaert)) break;
         rum.tur = (rum.tur + 1) % rum.spillere.length;
         rum.spil = String(a.spil || rum.spil || '');
         rum.fase = 'spoergsmaal';
         rum.spoergsmaal = a.spoergsmaal || rum.spoergsmaal;
-        rum.korrekt = a.korrekt; rum.svar = null;
+        rum.korrekt = a.korrekt; rum.svar = null; rum.svarer = {};
         rum.privat_raw = a.privat || {};
         break;
       case 'giv': {
@@ -247,7 +276,7 @@
         break;
       }
       case 'afslut':
-        rum.fase = 'lobby'; rum.spoergsmaal = null; rum.korrekt = null; rum.svar = null;
+        rum.fase = 'lobby'; rum.spoergsmaal = null; rum.korrekt = null; rum.svar = null; rum.svarer = {};
         rum.spil = ''; rum.privat_raw = {};
         break;
       default: break;

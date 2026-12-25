@@ -114,7 +114,7 @@ mangler. Nattens `ekspert`-job udfylder hullerne med kildekontrollerede spørgsm
 Alt går gennem Home Assistants egen forbindelse – ingen ekstern server, ingen konto. Rummet ligger i
 `sensor.hyggespil_spil` som attributterne `rum`, `rum_aktiv` og `rum_buzzere`, så det kan bruges i
 egne automatiseringer. Tjenesten `hyggespil.rum` kan også kaldes manuelt (`opret`, `deltag`, `forlad`,
-`buzz`, `ryd`, `luk`, `start`, `svar`, `naeste`, `afslut`).
+`buzz`, `ryd`, `luk`, `start`, `svar`, `afsloer`, `naeste`, `afslut`).
 
 **Fra hver sin telefon uden Home Assistant:** Tilstanden med fælles spil fra hver sin telefon
 (`rum-online.js`) forbinder telefonerne via åbne **ntfy-kompatible** beskedtjenester (ntfy.mzte.de, ntfy.adminforge.de eller ntfy.sh). Det sker kun, når
@@ -130,6 +130,10 @@ deltagere spørgsmålet på deres egen telefon, og turen går på omgang:
   i sensoren.
 - Pointene står på alles skærme, og værten trykker **Næste spørgsmål**. Hver telefon husker, hvilken
   spiller den er, så spørgsmål og point altid lander det rigtige sted.
+- Frie svar (fx gåder) skrives i et svarfelt, og enheden (fx km, kg eller meter) vises på spørgsmålet
+  og i facit.
+- I **Tættest på** og **Fugl, fisk eller midtimellem** gætter alle samtidig fra hver sin telefon. Når
+  alle har gættet – eller værten trykker **Afslør nu** – vises facit, og den tætteste får point.
 
 #### Sensor og automationer
 

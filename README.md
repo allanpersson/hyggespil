@@ -94,6 +94,8 @@ Everything goes through Home Assistant’s own connection – no external server
 - Only the player whose turn it is can press an answer – the others see “It is X’s turn”.
 - The correct answer is kept **only on the server** until the round is revealed, so nobody can cheat by looking at the sensor.
 - The points are shown on every screen, and the host presses **Next question**. Each phone remembers which player it is, so questions and points always land in the right place.
+- Free-text answers (e.g. riddles) are typed into an answer field, and the unit (e.g. km, kg or metres) is shown on the question and with the correct answer.
+- In **Closest guess** and **Bird, fish or in between** everyone guesses at the same time from their own phone. When everyone has guessed – or the host presses **Reveal now** – the correct answer is shown and the closest guess scores a point.
 
 #### Sensor and automations
 
