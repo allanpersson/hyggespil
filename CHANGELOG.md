@@ -3,6 +3,10 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.180 – 2026-12-25
+
+- [kritisk] Ret frie svar i fælles spil og Næste-knappen, så puljen ikke bliver tom
+
 ## 0.2.179 – 2026-12-24
 
 - [kritisk] Ret Spil sammen: stabil forbindelse med reserveservere, nemmere rum koblet til grupper og personer, og vælg spil fra forsiden

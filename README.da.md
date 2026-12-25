@@ -11,9 +11,9 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.179<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.180<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.128<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.131<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
@@ -261,6 +261,10 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.180 – 2026-12-25
+
+- [kritisk] Ret frie svar i fælles spil og Næste-knappen, så puljen ikke bliver tom
+
 ### 0.2.179 – 2026-12-24
 
 - [kritisk] Ret Spil sammen: stabil forbindelse med reserveservere, nemmere rum koblet til grupper og personer, og vælg spil fra forsiden
@@ -351,12 +355,6 @@ en kop kaffe:
 **Tilføjet**
 - **2 nye spørgsmål og kort** fordelt på: zip (2).
 - Nye spørgsmål: 2
-
-### 0.2.172 – 2026-12-15
-
-**Tilføjet**
-- **199 nye spørgsmål og kort** fordelt på: ftl_andre (20), riddle (10), tf_en (10), taboo_en (10), deep_en (10), Dystre valg (10), Ordsprog (10), cifsym (10), cifvine (10), cifmors (10), cifked (10), ordsplit (10), omvendt (10), rim (10), roller (10), julesjov (10), spilnavn (10), gamingleg (10), julefilm (9).
-- Nye spørgsmål: 199
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->
