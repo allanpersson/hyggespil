@@ -70,6 +70,22 @@
     let s = ''; b.forEach(x => s += String.fromCharCode(x));
     return btoa(s);
   }
+  function svarErRigtig(svar, facit) {
+    const txt = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,!?;:"'«»()\-–]/g, '');
+    const a = txt(svar), b = txt(facit);
+    if (!a) return false;
+    if (a === b) return true;
+    const tal = s => { const m = String(s == null ? '' : s).trim().replace(/\s/g, '').replace(',', '.').match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+    const ta = tal(svar), tb = tal(facit);
+    if (ta != null && tb != null && Math.abs(ta - tb) < 1e-9) return true;
+    try {
+      if (typeof parseNumForAnswer === 'function') {
+        const ref = Number(String(facit == null ? '' : facit).replace(',', '.'));
+        if (isFinite(ref)) { const v = parseNumForAnswer(String(svar == null ? '' : svar), ref); if (v != null && Math.abs(v - ref) < 1e-9) return true; }
+      }
+    } catch (e) {}
+    return false;
+  }
 
   const emneS = () => 'hyggespil-' + kode.toLowerCase().replace(/[^a-z0-9]/g, '') + '-s';
   const emneA = () => 'hyggespil-' + kode.toLowerCase().replace(/[^a-z0-9]/g, '') + '-a';
@@ -204,8 +220,14 @@
         if (rum.fase !== 'spoergsmaal' || !rum.spillere.length) break;
         const aktiv = rum.spillere[rum.tur];
         if (!aktiv || aktiv.enhed !== a.enhed) break;
-        rum.svar = a.svar;
-        if (a.svar != null && Number(a.svar) === Number(rum.korrekt)) aktiv.point = (aktiv.point || 0) + 1;
+        if (rum.spoergsmaal && rum.spoergsmaal.slags === 'svar') {
+          const svar = a.svar == null ? '' : String(a.svar);
+          rum.svar = svar.trim() ? svar : null;
+          if (svar.trim() && svarErRigtig(svar, rum.korrekt)) aktiv.point = (aktiv.point || 0) + 1;
+        } else {
+          rum.svar = a.svar;
+          if (a.svar != null && Number(a.svar) === Number(rum.korrekt)) aktiv.point = (aktiv.point || 0) + 1;
+        }
         rum.fase = 'afsloret';
         break;
       }

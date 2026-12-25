@@ -94,5 +94,30 @@ const anden = forklarer === 'vært' ? hg.tekst : hv.tekst;
 console.log('forklarer:', forklarer || '(ingen)', '| ord:', JSON.stringify(ord));
 console.log('den anden kan ikke se ordet:', !!ord && !anden.includes(ord));
 
+/* Frit svar-spil: svarfelt, point og Næste uden «puljen er tom» */
+await vært.p.click('#rum-luk-spil');
+await vært.p.waitForTimeout(1600);
+await vært.p.locator('.gc').filter({ hasText: /Tættest på/ }).first().click();
+await vært.p.waitForTimeout(1600);
+if (!(await vært.p.locator('#rum-svarfelt').count())) fejl.push('frit svar: værtens svarfelt mangler');
+const q1 = (await vært.p.locator('#rumspil .q').innerText()).trim();
+const a1 = await vært.p.evaluate(q => (pool('num').find(x => x.q === q) || {}).a, q1);
+if (a1 != null) { await vært.p.fill('#rum-svarfelt', String(a1).replace('.', ',')); await vært.p.click('#rum-send'); await vært.p.waitForTimeout(1700); }
+const efter1 = await tekst(vært.p);
+console.log('svar 1:', q1, '=>', a1, '|', efter1.slice(0, 110));
+if (!/Rigtigt svar/.test(efter1)) fejl.push('frit svar: rigtigt svar gav ikke point');
+await vært.p.click('#rum-naeste');
+await vært.p.waitForTimeout(1300);
+const toastTom = await vært.p.evaluate(() => [...document.querySelectorAll('div')].some(d => /Puljen er tom|The pool is empty/.test(d.textContent || '')));
+if (toastTom) fejl.push('næste: puljen er tom');
+await gæst.p.waitForSelector('#rum-svarfelt', { timeout: 4000 }).catch(() => {});
+if (!(await gæst.p.locator('#rum-svarfelt').count())) fejl.push('frit svar: gæstens svarfelt mangler på egen tur');
+const q2 = (await gæst.p.locator('#rumspil .q').innerText()).trim();
+const a2 = await gæst.p.evaluate(q => (pool('num').find(x => x.q === q) || {}).a, q2);
+if (a2 != null && await gæst.p.locator('#rum-svarfelt').count()) { await gæst.p.fill('#rum-svarfelt', String(a2).replace('.', ',')); await gæst.p.click('#rum-send'); await gæst.p.waitForTimeout(1700); }
+const efter2 = await tekst(gæst.p);
+console.log('svar 2:', q2, '=>', a2, '|', efter2.slice(0, 110));
+if (!/Rigtigt svar/.test(efter2)) fejl.push('frit svar: gæstens rigtige svar gav ikke point');
+
 console.log('fejl:', JSON.stringify(fejl.slice(0, 4)));
 await browser.close();

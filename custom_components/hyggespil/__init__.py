@@ -16,6 +16,7 @@ import hashlib
 import json
 import logging
 import random
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -73,6 +74,27 @@ def _krypt_privat(noegle: str, indhold: dict) -> str:
         return ""
     data = json.dumps(indhold, ensure_ascii=False).encode("utf-8")
     return base64.b64encode(_rc4(noegle, data)).decode("ascii")
+
+
+def _svar_rigtigt(svar, facit) -> bool:
+    """Sammenligner et frit svar med facit (tekst eller tal, komma/punktum)."""
+    def txt(x) -> str:
+        return re.sub(r"[.,!?;:\"'«»()\-–]", "", re.sub(r"\s+", " ", str(x or "").strip().lower()))
+    a, b = txt(svar), txt(facit)
+    if not a:
+        return False
+    if a == b:
+        return True
+    try:
+        def tal(x):
+            m = re.search(r"-?\d+(?:\.\d+)?", str(x or "").replace(" ", "").replace(",", "."))
+            return float(m.group(0)) if m else None
+        ta, tb = tal(svar), tal(facit)
+        if ta is not None and tb is not None and abs(ta - tb) < 1e-9:
+            return True
+    except Exception:
+        pass
+    return False
 
 
 def _privat_kort(rum: dict) -> dict:
@@ -188,9 +210,16 @@ async def _async_rum(hass: HomeAssistant, call: ServiceCall) -> None:
         if aktiv.get("enhed") != enhed:
             return                      # kun den spiller, hvis tur det er, må svare
         valg = call.data.get("svar")
-        rum["svar"] = valg
-        if valg is not None and int(valg) == int(rum.get("korrekt")):
-            aktiv["point"] = int(aktiv.get("point", 0)) + 1
+        sp = rum.get("spoergsmaal") or {}
+        if isinstance(sp, dict) and sp.get("slags") == "svar":
+            svar = "" if valg is None else str(valg)
+            rum["svar"] = svar if svar.strip() else None
+            if svar.strip() and _svar_rigtigt(svar, rum.get("korrekt")):
+                aktiv["point"] = int(aktiv.get("point", 0)) + 1
+        else:
+            rum["svar"] = valg
+            if valg is not None and int(valg) == int(rum.get("korrekt")):
+                aktiv["point"] = int(aktiv.get("point", 0)) + 1
         rum["fase"] = "afsloret"
     elif handling == "naeste":
         if not rum.get("spillere") or (rum.get("vaert") and enhed != rum.get("vaert")):
