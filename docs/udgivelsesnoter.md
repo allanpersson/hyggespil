@@ -1,2 +1,0 @@
-### Tilføjet
-- **169 nye spørgsmål og kort** fordelt på: Tæl og gæt (52), Hellere end (9), Jeg har aldrig (9), Mest sandsynlig (9), Udfordringer (9), Gæt og vis (9), Dybe samtaler (9), Forbudte ord (8), Gør som dyret (6), Børnegåder (6), Hvad ville du helst? (børn) (6), Mest sandsynlig (børn) (6), Stormester (6), Børnequiz (5), zip (4), Sandt eller falsk (børn) (4), Dalgona (3), Dystre valg (3), Hvem i familien? (3), Ord og rim (3).

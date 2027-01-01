@@ -11,15 +11,15 @@ Spillet kører lokalt i din Home Assistant og bruger ingen konto eller sky. Den 
 
 *Hygge is the Danish tradition of being together at an easy pace – with no pressure to perform, time for each other, something good to eat and room to laugh. Hygge Games is built around exactly that: one screen, everyone can join in, and the time together matters more than the score.*
 
-**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.181<!-- version:end -->
+**Udvikler:** Allan Persson · **Licens:** MIT <!-- version:start -->· **Version:** 0.2.182<!-- version:end -->
 
-**Hentet fra GitHub:** <!-- downloads:start -->1.132<!-- downloads:end --> gange
+**Hentet fra GitHub:** <!-- downloads:start -->1.175<!-- downloads:end --> gange
 
 ![Forsiden med spiloversigten](docs/forside.jpg)
 
 ## Indhold
 
-<!-- tal:start -->99 spil og 48.379 spørgsmål, opgaver og kort<!-- tal:end -->, med en særskilt dansk sektion og en voksende engelsk sektion med 13 spil. Brugerfladen findes på dansk og engelsk.
+<!-- tal:start -->99 spil og 48.548 spørgsmål, opgaver og kort<!-- tal:end -->, med en særskilt dansk sektion og en voksende engelsk sektion med 13 spil. Brugerfladen findes på dansk og engelsk.
 
 | Gruppe | Spil |
 |---|---|
@@ -265,6 +265,34 @@ en kop kaffe:
 ## Nyheder
 
 <!-- nyheder:start -->
+### 0.2.182 – 2027-01-01
+
+**Tilføjet**
+- **169 nye spørgsmål og kort** fordelt på: Tæl og gæt (52), Hellere end (9), Jeg har aldrig (9), Mest sandsynlig (9), Udfordringer (9), Gæt og vis (9), Dybe samtaler (9), Forbudte ord (8), Gør som dyret (6), Børnegåder (6), Hvad ville du helst? (børn) (6), Mest sandsynlig (børn) (6), Stormester (6), Børnequiz (5), zip (4), Sandt eller falsk (børn) (4), Dalgona (3), Dystre valg (3), Hvem i familien? (3), Ord og rim (3).
+- Nye spørgsmål: 169
+- Nye spørgsmål: 169
+- Nye spørgsmål: 134
+- Nye spørgsmål: 134
+- Nye spørgsmål: 134
+- Nye spørgsmål: 134
+- Nye spørgsmål: 134
+- Nye spørgsmål: 132
+- Nye spørgsmål: 132
+- Nye spørgsmål: 132
+- Nye spørgsmål: 46
+- Nye spørgsmål: 46
+- Nye spørgsmål: 2
+- Nye spørgsmål: 2
+- Nye spørgsmål: 2
+- Nye spørgsmål: 2
+- Nye spørgsmål: 2
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+
 ### 0.2.181 – 2026-12-25
 
 - [kritisk] Vis enheder ved frie svar og lad alle gætte samtidig i Tættest på og Fugl, fisk eller midtimellem
@@ -351,12 +379,6 @@ en kop kaffe:
 - Nye spørgsmål: 186
 - Ret udgivelsesworkflow
 - Tastatur og ugentlig kadence
-
-### 0.2.174 – 2026-12-15
-
-**Tilføjet**
-- **190 nye spørgsmål og kort** fordelt på: who_en (10), rather_en (10), never_en (10), likely_en (10), Dalgona (10), cifbrl (10), cifcol (10), cifcaes (10), cifspjl (10), ordtrappe (10), stavboks (10), International fodbold (10), Dansk reality (10), mus60 (10), mus00 (10), musma (10), harry (10), gamingquiz (10), cult (10).
-- Nye spørgsmål: 190
 
 Ældre versioner (beta) og hele historikken: [CHANGELOG.md](CHANGELOG.md) · [alle udgivelser](https://github.com/allanpersson/hyggespil/releases)
 <!-- nyheder:end -->

@@ -3,6 +3,34 @@
 Versionerne følger [Semantic Versioning](https://semver.org/lang/da/).
 
 
+## 0.2.182 – 2027-01-01
+
+### Tilføjet
+- **169 nye spørgsmål og kort** fordelt på: Tæl og gæt (52), Hellere end (9), Jeg har aldrig (9), Mest sandsynlig (9), Udfordringer (9), Gæt og vis (9), Dybe samtaler (9), Forbudte ord (8), Gør som dyret (6), Børnegåder (6), Hvad ville du helst? (børn) (6), Mest sandsynlig (børn) (6), Stormester (6), Børnequiz (5), zip (4), Sandt eller falsk (børn) (4), Dalgona (3), Dystre valg (3), Hvem i familien? (3), Ord og rim (3).
+- Nye spørgsmål: 169
+- Nye spørgsmål: 169
+- Nye spørgsmål: 134
+- Nye spørgsmål: 134
+- Nye spørgsmål: 134
+- Nye spørgsmål: 134
+- Nye spørgsmål: 134
+- Nye spørgsmål: 132
+- Nye spørgsmål: 132
+- Nye spørgsmål: 132
+- Nye spørgsmål: 46
+- Nye spørgsmål: 46
+- Nye spørgsmål: 2
+- Nye spørgsmål: 2
+- Nye spørgsmål: 2
+- Nye spørgsmål: 2
+- Nye spørgsmål: 2
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+- Nye spørgsmål: 1
+
 ## 0.2.181 – 2026-12-25
 
 - [kritisk] Vis enheder ved frie svar og lad alle gætte samtidig i Tættest på og Fugl, fisk eller midtimellem
